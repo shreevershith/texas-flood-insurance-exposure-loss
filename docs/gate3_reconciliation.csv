@@ -1,0 +1,186 @@
+check,year,measure,expected,actual,difference
+exposure model vs raw recompute,2014,rows,584477,584477,0
+exposure model vs raw recompute,2014,in_force_days,100531201,100531201,0
+exposure model vs raw recompute,2014,earned_premium_proxy,172252268.881775,172252268.881775,0
+exposure model vs raw recompute,2014,earned_premium_proxy_b,177503998.779513,177503998.779513,0
+exposure model vs raw recompute,2015,rows,1146694,1146694,0
+exposure model vs raw recompute,2015,in_force_days,207895134,207895134,0
+exposure model vs raw recompute,2015,earned_premium_proxy,347500263.863667,347500263.863667,0
+exposure model vs raw recompute,2015,earned_premium_proxy_b,353501946.843774,353501946.843774,0
+exposure model vs raw recompute,2016,rows,1151401,1151401,0
+exposure model vs raw recompute,2016,in_force_days,209817153,209817153,0
+exposure model vs raw recompute,2016,earned_premium_proxy,337225593.156166,337225593.156166,0
+exposure model vs raw recompute,2016,earned_premium_proxy_b,342620025.078692,342620025.078692,0
+exposure model vs raw recompute,2017,rows,1224382,1224382,0
+exposure model vs raw recompute,2017,in_force_days,213808808,213808808,0
+exposure model vs raw recompute,2017,earned_premium_proxy,347349108.366400,347349108.366400,0
+exposure model vs raw recompute,2017,earned_premium_proxy_b,353321001.402858,353321001.402858,0
+exposure model vs raw recompute,2018,rows,1361232,1361232,0
+exposure model vs raw recompute,2018,in_force_days,251502008,251502008,0
+exposure model vs raw recompute,2018,earned_premium_proxy,391688008.592294,391688008.592294,0
+exposure model vs raw recompute,2018,earned_premium_proxy_b,398323949.355700,398323949.355700,0
+exposure model vs raw recompute,2019,rows,1458899,1458899,0
+exposure model vs raw recompute,2019,in_force_days,265588161,265588161,0
+exposure model vs raw recompute,2019,earned_premium_proxy,419425809.577802,419425809.577802,0
+exposure model vs raw recompute,2019,earned_premium_proxy_b,425985543.066439,425985543.066439,0
+exposure model vs raw recompute,2020,rows,1507848,1507848,0
+exposure model vs raw recompute,2020,in_force_days,275659861,275659861,0
+exposure model vs raw recompute,2020,earned_premium_proxy,449212601.371935,449212601.371935,0
+exposure model vs raw recompute,2020,earned_premium_proxy_b,457151882.766545,457151882.766545,0
+exposure model vs raw recompute,2021,rows,1517181,1517181,0
+exposure model vs raw recompute,2021,in_force_days,276225329,276225329,0
+exposure model vs raw recompute,2021,earned_premium_proxy,476082735.836052,476082735.836052,0
+exposure model vs raw recompute,2021,earned_premium_proxy_b,485361564.380690,485361564.380690,0
+exposure model vs raw recompute,2022,rows,1429589,1429589,0
+exposure model vs raw recompute,2022,in_force_days,260268315,260268315,0
+exposure model vs raw recompute,2022,earned_premium_proxy,477692116.045785,477692116.045785,0
+exposure model vs raw recompute,2022,earned_premium_proxy_b,483802135.993729,483802135.993729,0
+exposure model vs raw recompute,2023,rows,1317109,1317109,0
+exposure model vs raw recompute,2023,in_force_days,239744740,239744740,0
+exposure model vs raw recompute,2023,earned_premium_proxy,470749581.568203,470749581.568203,0
+exposure model vs raw recompute,2023,earned_premium_proxy_b,476010251.190983,476010251.190983,0
+exposure model vs raw recompute,2024,rows,1248276,1248276,0
+exposure model vs raw recompute,2024,in_force_days,228120828,228120828,0
+exposure model vs raw recompute,2024,earned_premium_proxy,505766992.777398,505766992.777398,0
+exposure model vs raw recompute,2024,earned_premium_proxy_b,511235501.690295,511235501.690295,0
+exposure model vs raw recompute,2025,rows,1177950,1177950,0
+exposure model vs raw recompute,2025,in_force_days,214858125,214858125,0
+exposure model vs raw recompute,2025,earned_premium_proxy,528627300.681963,528627300.681963,0
+exposure model vs raw recompute,2025,earned_premium_proxy_b,534303427.993279,534303427.993279,0
+exposure model vs raw recompute,2026,rows,1079283,1079283,0
+exposure model vs raw recompute,2026,in_force_days,198387331,198387331,0
+exposure model vs raw recompute,2026,earned_premium_proxy,536015369.891928,536015369.891928,0
+exposure model vs raw recompute,2026,earned_premium_proxy_b,539656089.377423,539656089.377423,0
+exposure model vs Gate 1A formula A,2015,earned_premium_proxy,347500263.863667,347500263.863667,0
+exposure model vs Gate 1A formula A,2016,earned_premium_proxy,337225593.156166,337225593.156166,0
+exposure model vs Gate 1A formula A,2017,earned_premium_proxy,347349108.366400,347349108.366400,0
+exposure model vs Gate 1A formula A,2018,earned_premium_proxy,391688008.592294,391688008.592294,0
+exposure model vs Gate 1A formula A,2019,earned_premium_proxy,419425809.577802,419425809.577802,0
+exposure model vs Gate 1A formula A,2020,earned_premium_proxy,449212601.371935,449212601.371935,0
+exposure model vs Gate 1A formula A,2021,earned_premium_proxy,476082735.836052,476082735.836052,0
+exposure model vs Gate 1A formula A,2022,earned_premium_proxy,477692116.045785,477692116.045785,0
+exposure model vs Gate 1A formula A,2023,earned_premium_proxy,470749581.568203,470749581.568203,0
+exposure model vs Gate 1A formula A,2024,earned_premium_proxy,505766992.777398,505766992.777398,0
+exposure model vs Gate 1A formula A,2025,earned_premium_proxy,528627300.681963,528627300.681963,0
+exposure model vs Gate 1A formula B,2015,earned_premium_proxy_b,353501946.843774,353501946.843774,0
+exposure model vs Gate 1A formula B,2016,earned_premium_proxy_b,342620025.078692,342620025.078692,0
+exposure model vs Gate 1A formula B,2017,earned_premium_proxy_b,353321001.402858,353321001.402858,0
+exposure model vs Gate 1A formula B,2018,earned_premium_proxy_b,398323949.355700,398323949.355700,0
+exposure model vs Gate 1A formula B,2019,earned_premium_proxy_b,425985543.066439,425985543.066439,0
+exposure model vs Gate 1A formula B,2020,earned_premium_proxy_b,457151882.766545,457151882.766545,0
+exposure model vs Gate 1A formula B,2021,earned_premium_proxy_b,485361564.380690,485361564.380690,0
+exposure model vs Gate 1A formula B,2022,earned_premium_proxy_b,483802135.993729,483802135.993729,0
+exposure model vs Gate 1A formula B,2023,earned_premium_proxy_b,476010251.190983,476010251.190983,0
+exposure model vs Gate 1A formula B,2024,earned_premium_proxy_b,511235501.690295,511235501.690295,0
+exposure model vs Gate 1A formula B,2025,earned_premium_proxy_b,534303427.993279,534303427.993279,0
+exposure cells vs exposure rows,2014,insured_units_active,611855,611855,0
+exposure cells vs exposure rows,2014,earned_unit_years,289606.86026350,289606.86026350,0
+exposure cells vs exposure rows,2014,earned_premium_proxy,172252268.881775,172252268.881775,0
+exposure cells vs exposure rows,2015,insured_units_active,1201087,1201087,0
+exposure cells vs exposure rows,2015,earned_unit_years,596542.86026504,596542.86026504,0
+exposure cells vs exposure rows,2015,earned_premium_proxy,347500263.863667,347500263.863667,0
+exposure cells vs exposure rows,2016,insured_units_active,1205238,1205238,0
+exposure cells vs exposure rows,2016,earned_unit_years,600222.79782384,600222.79782384,0
+exposure cells vs exposure rows,2016,earned_premium_proxy,337225593.156166,337225593.156166,0
+exposure cells vs exposure rows,2017,insured_units_active,1276850,1276850,0
+exposure cells vs exposure rows,2017,earned_unit_years,611989.69037485,611989.69037485,0
+exposure cells vs exposure rows,2017,earned_premium_proxy,347349108.366400,347349108.366400,0
+exposure cells vs exposure rows,2018,insured_units_active,1414018,1414018,0
+exposure cells vs exposure rows,2018,earned_unit_years,715585.01370981,715585.01370981,0
+exposure cells vs exposure rows,2018,earned_premium_proxy,391688008.592294,391688008.592294,0
+exposure cells vs exposure rows,2019,insured_units_active,1512792,1512792,0
+exposure cells vs exposure rows,2019,earned_unit_years,754641.72603001,754641.72603001,0
+exposure cells vs exposure rows,2019,earned_premium_proxy,419425809.577802,419425809.577802,0
+exposure cells vs exposure rows,2020,insured_units_active,1564277,1564277,0
+exposure cells vs exposure rows,2020,earned_unit_years,781598.59017518,781598.59017518,0
+exposure cells vs exposure rows,2020,earned_premium_proxy,449212601.371935,449212601.371935,0
+exposure cells vs exposure rows,2021,insured_units_active,1573504,1573504,0
+exposure cells vs exposure rows,2021,earned_unit_years,784923.97534830,784923.97534830,0
+exposure cells vs exposure rows,2021,earned_premium_proxy,476082735.836052,476082735.836052,0
+exposure cells vs exposure rows,2022,insured_units_active,1485394,1485394,0
+exposure cells vs exposure rows,2022,earned_unit_years,740809.43014201,740809.43014201,0
+exposure cells vs exposure rows,2022,earned_premium_proxy,477692116.045785,477692116.045785,0
+exposure cells vs exposure rows,2023,insured_units_active,1375348,1375348,0
+exposure cells vs exposure rows,2023,earned_unit_years,685787.31780788,685787.31780788,0
+exposure cells vs exposure rows,2023,earned_premium_proxy,470749581.568203,470749581.568203,0
+exposure cells vs exposure rows,2024,insured_units_active,1306940,1306940,0
+exposure cells vs exposure rows,2024,earned_unit_years,652812.71038123,652812.71038123,0
+exposure cells vs exposure rows,2024,earned_premium_proxy,505766992.777398,505766992.777398,0
+exposure cells vs exposure rows,2025,insured_units_active,1236031,1236031,0
+exposure cells vs exposure rows,2025,earned_unit_years,617649.18904232,617649.18904232,0
+exposure cells vs exposure rows,2025,earned_premium_proxy,528627300.681963,528627300.681963,0
+exposure cells vs exposure rows,2026,insured_units_active,1135657,1135657,0
+exposure cells vs exposure rows,2026,earned_unit_years,572261.73150916,572261.73150916,0
+exposure cells vs exposure rows,2026,earned_premium_proxy,536015369.891928,536015369.891928,0
+claim model vs raw,2015,claims,12576,12576,0
+claim model vs raw,2015,net_paid_incl_icc,581380416.38,581380416.38,0
+claim model vs raw,2015,net_paid_excl_icc,578257047.11,578257047.11,0
+claim model vs raw,2016,claims,13928,13928,0
+claim model vs raw,2016,net_paid_incl_icc,702173030.60,702173030.60,0
+claim model vs raw,2016,net_paid_excl_icc,700275194.99,700275194.99,0
+claim model vs raw,2017,claims,93589,93589,0
+claim model vs raw,2017,net_paid_incl_icc,9068619017.11,9068619017.11,0
+claim model vs raw,2017,net_paid_excl_icc,9052688399.56,9052688399.56,0
+claim model vs raw,2018,claims,3280,3280,0
+claim model vs raw,2018,net_paid_incl_icc,120935249.57,120935249.57,0
+claim model vs raw,2018,net_paid_excl_icc,120672940.50,120672940.50,0
+claim model vs raw,2019,claims,13982,13982,0
+claim model vs raw,2019,net_paid_incl_icc,871425281.83,871425281.83,0
+claim model vs raw,2019,net_paid_excl_icc,870384164.34,870384164.34,0
+claim model vs raw,2020,claims,2286,2286,0
+claim model vs raw,2020,net_paid_incl_icc,44362854.45,44362854.45,0
+claim model vs raw,2020,net_paid_excl_icc,44362854.45,44362854.45,0
+claim model vs raw,2021,claims,2532,2532,0
+claim model vs raw,2021,net_paid_incl_icc,46017617.20,46017617.20,0
+claim model vs raw,2021,net_paid_excl_icc,45897617.20,45897617.20,0
+claim model vs raw,2022,claims,690,690,0
+claim model vs raw,2022,net_paid_incl_icc,18133914.79,18133914.79,0
+claim model vs raw,2022,net_paid_excl_icc,18133914.79,18133914.79,0
+claim model vs raw,2023,claims,565,565,0
+claim model vs raw,2023,net_paid_incl_icc,14748184.58,14748184.58,0
+claim model vs raw,2023,net_paid_excl_icc,14748184.58,14748184.58,0
+claim model vs raw,2024,claims,4719,4719,0
+claim model vs raw,2024,net_paid_incl_icc,162579487.64,162579487.64,0
+claim model vs raw,2024,net_paid_excl_icc,162360372.89,162360372.89,0
+claim model vs raw,2025,claims,2426,2426,0
+claim model vs raw,2025,net_paid_incl_icc,158719202.05,158719202.05,0
+claim model vs raw,2025,net_paid_excl_icc,158702902.05,158702902.05,0
+claim model vs raw,2026,claims,709,709,0
+claim model vs raw,2026,net_paid_incl_icc,30816257.15,30816257.15,0
+claim model vs raw,2026,net_paid_excl_icc,30816257.15,30816257.15,0
+loss cells vs raw,2015,claims,12576,12576,0
+loss cells vs raw,2015,net_paid_incl_icc,581380416.38,581380416.38,0
+loss cells vs raw,2015,net_paid_excl_icc,578257047.11,578257047.11,0
+loss cells vs raw,2016,claims,13928,13928,0
+loss cells vs raw,2016,net_paid_incl_icc,702173030.60,702173030.60,0
+loss cells vs raw,2016,net_paid_excl_icc,700275194.99,700275194.99,0
+loss cells vs raw,2017,claims,93589,93589,0
+loss cells vs raw,2017,net_paid_incl_icc,9068619017.11,9068619017.11,0
+loss cells vs raw,2017,net_paid_excl_icc,9052688399.56,9052688399.56,0
+loss cells vs raw,2018,claims,3280,3280,0
+loss cells vs raw,2018,net_paid_incl_icc,120935249.57,120935249.57,0
+loss cells vs raw,2018,net_paid_excl_icc,120672940.50,120672940.50,0
+loss cells vs raw,2019,claims,13982,13982,0
+loss cells vs raw,2019,net_paid_incl_icc,871425281.83,871425281.83,0
+loss cells vs raw,2019,net_paid_excl_icc,870384164.34,870384164.34,0
+loss cells vs raw,2020,claims,2286,2286,0
+loss cells vs raw,2020,net_paid_incl_icc,44362854.45,44362854.45,0
+loss cells vs raw,2020,net_paid_excl_icc,44362854.45,44362854.45,0
+loss cells vs raw,2021,claims,2532,2532,0
+loss cells vs raw,2021,net_paid_incl_icc,46017617.20,46017617.20,0
+loss cells vs raw,2021,net_paid_excl_icc,45897617.20,45897617.20,0
+loss cells vs raw,2022,claims,690,690,0
+loss cells vs raw,2022,net_paid_incl_icc,18133914.79,18133914.79,0
+loss cells vs raw,2022,net_paid_excl_icc,18133914.79,18133914.79,0
+loss cells vs raw,2023,claims,565,565,0
+loss cells vs raw,2023,net_paid_incl_icc,14748184.58,14748184.58,0
+loss cells vs raw,2023,net_paid_excl_icc,14748184.58,14748184.58,0
+loss cells vs raw,2024,claims,4719,4719,0
+loss cells vs raw,2024,net_paid_incl_icc,162579487.64,162579487.64,0
+loss cells vs raw,2024,net_paid_excl_icc,162360372.89,162360372.89,0
+loss cells vs raw,2025,claims,2426,2426,0
+loss cells vs raw,2025,net_paid_incl_icc,158719202.05,158719202.05,0
+loss cells vs raw,2025,net_paid_excl_icc,158702902.05,158702902.05,0
+loss cells vs raw,2026,claims,709,709,0
+loss cells vs raw,2026,net_paid_incl_icc,30816257.15,30816257.15,0
+loss cells vs raw,2026,net_paid_excl_icc,30816257.15,30816257.15,0

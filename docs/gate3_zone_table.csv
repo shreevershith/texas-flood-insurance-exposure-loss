@@ -1,0 +1,62 @@
+rated_flood_zone,proposed_group,official_meaning,policy_rows,premium_total,claim_rows,net_paid_total
+A,A,Special Flood with no Base Flood Elevation on FIRM,180032,191731701,4056,232005765.71
+A01,AE,Special Flood with Base Flood Elevation on FIRM,8554,7452906,156,7364737.37
+A02,AE,Special Flood with Base Flood Elevation on FIRM,4213,3617861,119,9939673.20
+A03,AE,Special Flood with Base Flood Elevation on FIRM,9567,7643366,174,15488676.44
+A04,AE,Special Flood with Base Flood Elevation on FIRM,4410,3411535,226,29951076.38
+A05,AE,Special Flood with Base Flood Elevation on FIRM,1491,1402933,39,3889915.18
+A06,AE,Special Flood with Base Flood Elevation on FIRM,4911,3979320,265,35410963.44
+A07,AE,Special Flood with Base Flood Elevation on FIRM,2976,2632471,112,4438775.89
+A08,AE,Special Flood with Base Flood Elevation on FIRM,8987,8787108,453,31733904.90
+A09,AE,Special Flood with Base Flood Elevation on FIRM,1279,1084943,13,756054.73
+A10,AE,Special Flood with Base Flood Elevation on FIRM,1818,1985636,51,1871114.16
+A11,AE,Special Flood with Base Flood Elevation on FIRM,5881,5113709,89,2512752.16
+A12,AE,Special Flood with Base Flood Elevation on FIRM,8646,7847888,281,10735572.42
+A13,AE,Special Flood with Base Flood Elevation on FIRM,48740,44304573,432,4383573.49
+A14,AE,Special Flood with Base Flood Elevation on FIRM,6844,6479047,135,5261784.92
+A15,AE,Special Flood with Base Flood Elevation on FIRM,5371,4716832,204,17183886.71
+A16,AE,Special Flood with Base Flood Elevation on FIRM,2207,1390911,34,898185.58
+A17,AE,Special Flood with Base Flood Elevation on FIRM,2034,1836058,22,291649.76
+A18,AE,Special Flood with Base Flood Elevation on FIRM,6156,7950748,69,862659.56
+A19,AE,Special Flood with Base Flood Elevation on FIRM,10,3542,0,0.00
+A20,AE,Special Flood with Base Flood Elevation on FIRM,238,217530,1,101342.07
+A21,AE,Special Flood with Base Flood Elevation on FIRM,111,158017,0,0.00
+A22,AE,Special Flood with Base Flood Elevation on FIRM,298,262161,2,2380.15
+A23,AE,Special Flood with Base Flood Elevation on FIRM,81,51056,0,0.00
+A24,AE,Special Flood with Base Flood Elevation on FIRM,205,166788,0,0.00
+A25,AE,Special Flood with Base Flood Elevation on FIRM,27,24801,1,19875.33
+A28,AE,Special Flood with Base Flood Elevation on FIRM,6,1986,0,0.00
+A30,AE,Special Flood with Base Flood Elevation on FIRM,146,81819,4,21397.53
+A99,A99,Special Flood with Protection Zone,85,106766,4,349396.29
+AE,AE,Special Flood with Base Flood Elevation on FIRM,1911703,2076701361,57439,5024616970.04
+AH,AH,Special Flood with Shallow Ponding,70732,49298831,1507,158141885.33
+AHB,AH,"Special Flood with Shallow Ponding (dictionary note: not a risk zone shown on a map, an acceptable value for rating)",20306,7884138,640,61788054.40
+AO,AO,Special Flood with Sheet Flow,44931,38135951,794,43296130.04
+AOB,AO,"Special Flood with Sheet Flow (dictionary note: not a risk zone shown on a map, an acceptable value for rating)",8463,3194000,214,13885084.11
+AR,AR,A Special Flood Hazard Area that results from the decertification of a previously accredited flood protection system that is determined to be in the process of being restored to provide base flood protection,6,4083,1,135535.86
+B,X,Moderate Flood from primary water source.  Pockets of areas subject to drainage problems,219424,118915540,6761,537294514.26
+C,X,Minimal Flood from primary water source.  Pockets of areas subject to drainage problems,255876,125860156,5485,405423479.49
+D,D,Possible Flood,419,580837,42,5157144.05
+V,V,Velocity Flood with no Base Flood Elevation on FIRM,51,83423,0,0.00
+V02,VE,Velocity Flood with Base Flood Elevation on FIRM,3,12384,0,0.00
+V05,VE,Velocity Flood with Base Flood Elevation on FIRM,3,2470,0,0.00
+V06,VE,Velocity Flood with Base Flood Elevation on FIRM,14,31533,0,0.00
+V07,VE,Velocity Flood with Base Flood Elevation on FIRM,2,8675,0,0.00
+V08,VE,Velocity Flood with Base Flood Elevation on FIRM,4,2118,1,0.00
+V09,VE,Velocity Flood with Base Flood Elevation on FIRM,5,15004,0,0.00
+V10,VE,Velocity Flood with Base Flood Elevation on FIRM,995,3393829,17,125430.37
+V11,VE,Velocity Flood with Base Flood Elevation on FIRM,26,63938,0,0.00
+V12,VE,Velocity Flood with Base Flood Elevation on FIRM,246,1655366,5,24977.18
+V13,VE,Velocity Flood with Base Flood Elevation on FIRM,2525,6292903,54,150681.99
+V14,VE,Velocity Flood with Base Flood Elevation on FIRM,438,617841,14,0.00
+V15,VE,Velocity Flood with Base Flood Elevation on FIRM,71,204992,0,0.00
+V16,VE,Velocity Flood with Base Flood Elevation on FIRM,280,673653,1,0.00
+V17,VE,Velocity Flood with Base Flood Elevation on FIRM,136,426960,4,13877.72
+V18,VE,Velocity Flood with Base Flood Elevation on FIRM,1487,4845286,7,25556.49
+V19,VE,Velocity Flood with Base Flood Elevation on FIRM,5344,16485698,17,15175.83
+V20,VE,Velocity Flood with Base Flood Elevation on FIRM,2557,11467449,15,10217.80
+V21,VE,Velocity Flood with Base Flood Elevation on FIRM,394,1797227,0,0.00
+V22,VE,Velocity Flood with Base Flood Elevation on FIRM,765,2228124,33,655732.25
+VE,VE,Velocity Flood with Base Flood Elevation on FIRM,90578,227821321,955,14674563.49
+X,X,Listed with B: Moderate Flood from primary water source.  Pockets of areas subject to drainage problems / listed with C: Minimal Flood from primary water source.  Pockets of areas subject to drainage problems,5551592,2897552438,68773,5098398281.35
+Unknown,Unknown,ratedFloodZone is null,7747,4466464,1561,40602107.93

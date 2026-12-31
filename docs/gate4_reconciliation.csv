@@ -1,0 +1,1894 @@
+check,year,measure,expected,actual,difference
+state mart vs raw claims,2015,claim_count,12576,12576,0
+state mart vs raw claims,2015,net_building_paid_usd,471704561.11,471704561.11,0
+state mart vs raw claims,2015,net_contents_paid_usd,106552486.00,106552486.00,0
+state mart vs raw claims,2015,net_icc_paid_usd,3123369.27,3123369.27,0
+state mart vs raw claims,2015,total_net_paid_incl_icc_usd,581380416.38,581380416.38,0
+state mart vs raw claims,2015,total_net_paid_excl_icc_usd,578257047.11,578257047.11,0
+state mart vs raw claims,2015,harvey_claim_count,0,0,0
+state mart vs raw claims,2015,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2016,claim_count,13928,13928,0
+state mart vs raw claims,2016,net_building_paid_usd,569705075.65,569705075.65,0
+state mart vs raw claims,2016,net_contents_paid_usd,130570119.34,130570119.34,0
+state mart vs raw claims,2016,net_icc_paid_usd,1897835.61,1897835.61,0
+state mart vs raw claims,2016,total_net_paid_incl_icc_usd,702173030.60,702173030.60,0
+state mart vs raw claims,2016,total_net_paid_excl_icc_usd,700275194.99,700275194.99,0
+state mart vs raw claims,2016,harvey_claim_count,0,0,0
+state mart vs raw claims,2016,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2017,claim_count,93589,93589,0
+state mart vs raw claims,2017,net_building_paid_usd,6935642867.72,6935642867.72,0
+state mart vs raw claims,2017,net_contents_paid_usd,2117045531.84,2117045531.84,0
+state mart vs raw claims,2017,net_icc_paid_usd,15930617.55,15930617.55,0
+state mart vs raw claims,2017,total_net_paid_incl_icc_usd,9068619017.11,9068619017.11,0
+state mart vs raw claims,2017,total_net_paid_excl_icc_usd,9052688399.56,9052688399.56,0
+state mart vs raw claims,2017,harvey_claim_count,92690,92690,0
+state mart vs raw claims,2017,harvey_net_paid_usd,9052743322.69,9052743322.69,0
+state mart vs raw claims,2018,claim_count,3280,3280,0
+state mart vs raw claims,2018,net_building_paid_usd,100732950.19,100732950.19,0
+state mart vs raw claims,2018,net_contents_paid_usd,19939990.31,19939990.31,0
+state mart vs raw claims,2018,net_icc_paid_usd,262309.07,262309.07,0
+state mart vs raw claims,2018,total_net_paid_incl_icc_usd,120935249.57,120935249.57,0
+state mart vs raw claims,2018,total_net_paid_excl_icc_usd,120672940.50,120672940.50,0
+state mart vs raw claims,2018,harvey_claim_count,0,0,0
+state mart vs raw claims,2018,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2019,claim_count,13982,13982,0
+state mart vs raw claims,2019,net_building_paid_usd,686280289.56,686280289.56,0
+state mart vs raw claims,2019,net_contents_paid_usd,184103874.78,184103874.78,0
+state mart vs raw claims,2019,net_icc_paid_usd,1041117.49,1041117.49,0
+state mart vs raw claims,2019,total_net_paid_incl_icc_usd,871425281.83,871425281.83,0
+state mart vs raw claims,2019,total_net_paid_excl_icc_usd,870384164.34,870384164.34,0
+state mart vs raw claims,2019,harvey_claim_count,0,0,0
+state mart vs raw claims,2019,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2020,claim_count,2286,2286,0
+state mart vs raw claims,2020,net_building_paid_usd,35269005.08,35269005.08,0
+state mart vs raw claims,2020,net_contents_paid_usd,9093849.37,9093849.37,0
+state mart vs raw claims,2020,net_icc_paid_usd,0.00,0.00,0
+state mart vs raw claims,2020,total_net_paid_incl_icc_usd,44362854.45,44362854.45,0
+state mart vs raw claims,2020,total_net_paid_excl_icc_usd,44362854.45,44362854.45,0
+state mart vs raw claims,2020,harvey_claim_count,0,0,0
+state mart vs raw claims,2020,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2021,claim_count,2532,2532,0
+state mart vs raw claims,2021,net_building_paid_usd,39365460.76,39365460.76,0
+state mart vs raw claims,2021,net_contents_paid_usd,6532156.44,6532156.44,0
+state mart vs raw claims,2021,net_icc_paid_usd,120000.00,120000.00,0
+state mart vs raw claims,2021,total_net_paid_incl_icc_usd,46017617.20,46017617.20,0
+state mart vs raw claims,2021,total_net_paid_excl_icc_usd,45897617.20,45897617.20,0
+state mart vs raw claims,2021,harvey_claim_count,0,0,0
+state mart vs raw claims,2021,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2022,claim_count,690,690,0
+state mart vs raw claims,2022,net_building_paid_usd,15518731.96,15518731.96,0
+state mart vs raw claims,2022,net_contents_paid_usd,2615182.83,2615182.83,0
+state mart vs raw claims,2022,net_icc_paid_usd,0.00,0.00,0
+state mart vs raw claims,2022,total_net_paid_incl_icc_usd,18133914.79,18133914.79,0
+state mart vs raw claims,2022,total_net_paid_excl_icc_usd,18133914.79,18133914.79,0
+state mart vs raw claims,2022,harvey_claim_count,0,0,0
+state mart vs raw claims,2022,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2023,claim_count,565,565,0
+state mart vs raw claims,2023,net_building_paid_usd,12934684.83,12934684.83,0
+state mart vs raw claims,2023,net_contents_paid_usd,1813499.75,1813499.75,0
+state mart vs raw claims,2023,net_icc_paid_usd,0.00,0.00,0
+state mart vs raw claims,2023,total_net_paid_incl_icc_usd,14748184.58,14748184.58,0
+state mart vs raw claims,2023,total_net_paid_excl_icc_usd,14748184.58,14748184.58,0
+state mart vs raw claims,2023,harvey_claim_count,0,0,0
+state mart vs raw claims,2023,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2024,claim_count,4719,4719,0
+state mart vs raw claims,2024,net_building_paid_usd,137850677.19,137850677.19,0
+state mart vs raw claims,2024,net_contents_paid_usd,24509695.70,24509695.70,0
+state mart vs raw claims,2024,net_icc_paid_usd,219114.75,219114.75,0
+state mart vs raw claims,2024,total_net_paid_incl_icc_usd,162579487.64,162579487.64,0
+state mart vs raw claims,2024,total_net_paid_excl_icc_usd,162360372.89,162360372.89,0
+state mart vs raw claims,2024,harvey_claim_count,0,0,0
+state mart vs raw claims,2024,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw claims,2025,claim_count,2426,2426,0
+state mart vs raw claims,2025,net_building_paid_usd,131515714.31,131515714.31,0
+state mart vs raw claims,2025,net_contents_paid_usd,27187187.74,27187187.74,0
+state mart vs raw claims,2025,net_icc_paid_usd,16300.00,16300.00,0
+state mart vs raw claims,2025,total_net_paid_incl_icc_usd,158719202.05,158719202.05,0
+state mart vs raw claims,2025,total_net_paid_excl_icc_usd,158702902.05,158702902.05,0
+state mart vs raw claims,2025,harvey_claim_count,0,0,0
+state mart vs raw claims,2025,harvey_net_paid_usd,0.00,0.00,0
+state mart vs raw term starts,2015,term_start_units,605402,605402,0
+state mart vs raw term starts,2016,term_start_units,628563,628563,0
+state mart vs raw term starts,2017,term_start_units,678546,678546,0
+state mart vs raw term starts,2018,term_start_units,758904,758904,0
+state mart vs raw term starts,2019,term_start_units,774133,774133,0
+state mart vs raw term starts,2020,term_start_units,809514,809514,0
+state mart vs raw term starts,2021,term_start_units,797906,797906,0
+state mart vs raw term starts,2022,term_start_units,725080,725080,0
+state mart vs raw term starts,2023,term_start_units,676238,676238,0
+state mart vs raw term starts,2024,term_start_units,648570,648570,0
+state mart vs raw term starts,2025,term_start_units,603293,603293,0
+state mart vs raw earned premium,2015,earned_premium_proxy_a_usd,347500263.863667,347500263.863667,0
+state mart vs raw earned premium,2015,earned_premium_proxy_b_usd,353501946.843774,353501946.843774,0
+state mart vs raw earned premium,2016,earned_premium_proxy_a_usd,337225593.156166,337225593.156166,0
+state mart vs raw earned premium,2016,earned_premium_proxy_b_usd,342620025.078692,342620025.078692,0
+state mart vs raw earned premium,2017,earned_premium_proxy_a_usd,347349108.366400,347349108.366400,0
+state mart vs raw earned premium,2017,earned_premium_proxy_b_usd,353321001.402858,353321001.402858,0
+state mart vs raw earned premium,2018,earned_premium_proxy_a_usd,391688008.592294,391688008.592294,0
+state mart vs raw earned premium,2018,earned_premium_proxy_b_usd,398323949.355700,398323949.355700,0
+state mart vs raw earned premium,2019,earned_premium_proxy_a_usd,419425809.577802,419425809.577802,0
+state mart vs raw earned premium,2019,earned_premium_proxy_b_usd,425985543.066439,425985543.066439,0
+state mart vs raw earned premium,2020,earned_premium_proxy_a_usd,449212601.371935,449212601.371935,0
+state mart vs raw earned premium,2020,earned_premium_proxy_b_usd,457151882.766545,457151882.766545,0
+state mart vs raw earned premium,2021,earned_premium_proxy_a_usd,476082735.836052,476082735.836052,0
+state mart vs raw earned premium,2021,earned_premium_proxy_b_usd,485361564.380690,485361564.380690,0
+state mart vs raw earned premium,2022,earned_premium_proxy_a_usd,477692116.045785,477692116.045785,0
+state mart vs raw earned premium,2022,earned_premium_proxy_b_usd,483802135.993729,483802135.993729,0
+state mart vs raw earned premium,2023,earned_premium_proxy_a_usd,470749581.568203,470749581.568203,0
+state mart vs raw earned premium,2023,earned_premium_proxy_b_usd,476010251.190983,476010251.190983,0
+state mart vs raw earned premium,2024,earned_premium_proxy_a_usd,505766992.777398,505766992.777398,0
+state mart vs raw earned premium,2024,earned_premium_proxy_b_usd,511235501.690295,511235501.690295,0
+state mart vs raw earned premium,2025,earned_premium_proxy_a_usd,528627300.681963,528627300.681963,0
+state mart vs raw earned premium,2025,earned_premium_proxy_b_usd,534303427.993279,534303427.993279,0
+state mart vs Gate 1A earned premium,2015,earned_premium_proxy_a_usd,347500263.863667,347500263.863667,0
+state mart vs Gate 1A earned premium,2015,earned_premium_proxy_b_usd,353501946.843774,353501946.843774,0
+state mart vs Gate 1A earned premium,2016,earned_premium_proxy_a_usd,337225593.156166,337225593.156166,0
+state mart vs Gate 1A earned premium,2016,earned_premium_proxy_b_usd,342620025.078692,342620025.078692,0
+state mart vs Gate 1A earned premium,2017,earned_premium_proxy_a_usd,347349108.366400,347349108.366400,0
+state mart vs Gate 1A earned premium,2017,earned_premium_proxy_b_usd,353321001.402858,353321001.402858,0
+state mart vs Gate 1A earned premium,2018,earned_premium_proxy_a_usd,391688008.592294,391688008.592294,0
+state mart vs Gate 1A earned premium,2018,earned_premium_proxy_b_usd,398323949.355700,398323949.355700,0
+state mart vs Gate 1A earned premium,2019,earned_premium_proxy_a_usd,419425809.577802,419425809.577802,0
+state mart vs Gate 1A earned premium,2019,earned_premium_proxy_b_usd,425985543.066439,425985543.066439,0
+state mart vs Gate 1A earned premium,2020,earned_premium_proxy_a_usd,449212601.371935,449212601.371935,0
+state mart vs Gate 1A earned premium,2020,earned_premium_proxy_b_usd,457151882.766545,457151882.766545,0
+state mart vs Gate 1A earned premium,2021,earned_premium_proxy_a_usd,476082735.836052,476082735.836052,0
+state mart vs Gate 1A earned premium,2021,earned_premium_proxy_b_usd,485361564.380690,485361564.380690,0
+state mart vs Gate 1A earned premium,2022,earned_premium_proxy_a_usd,477692116.045785,477692116.045785,0
+state mart vs Gate 1A earned premium,2022,earned_premium_proxy_b_usd,483802135.993729,483802135.993729,0
+state mart vs Gate 1A earned premium,2023,earned_premium_proxy_a_usd,470749581.568203,470749581.568203,0
+state mart vs Gate 1A earned premium,2023,earned_premium_proxy_b_usd,476010251.190983,476010251.190983,0
+state mart vs Gate 1A earned premium,2024,earned_premium_proxy_a_usd,505766992.777398,505766992.777398,0
+state mart vs Gate 1A earned premium,2024,earned_premium_proxy_b_usd,511235501.690295,511235501.690295,0
+state mart vs Gate 1A earned premium,2025,earned_premium_proxy_a_usd,528627300.681963,528627300.681963,0
+state mart vs Gate 1A earned premium,2025,earned_premium_proxy_b_usd,534303427.993279,534303427.993279,0
+state mart vs county mart,2015,policy_transaction_count,1146694,1146694,0
+state mart vs county mart,2015,insured_units_active,1201087,1201087,0
+state mart vs county mart,2015,term_start_units,605402,605402,0
+state mart vs county mart,2015,earned_unit_years,596542.86026504,596542.86026504,0
+state mart vs county mart,2015,earned_premium_proxy_a_usd,347500263.863667,347500263.863667,0
+state mart vs county mart,2015,earned_premium_proxy_b_usd,353501946.843774,353501946.843774,0
+state mart vs county mart,2015,claim_count,12576,12576,0
+state mart vs county mart,2015,net_building_paid_usd,471704561.11,471704561.11,0
+state mart vs county mart,2015,net_contents_paid_usd,106552486.00,106552486.00,0
+state mart vs county mart,2015,net_icc_paid_usd,3123369.27,3123369.27,0
+state mart vs county mart,2015,total_net_paid_incl_icc_usd,581380416.38,581380416.38,0
+state mart vs county mart,2015,total_net_paid_excl_icc_usd,578257047.11,578257047.11,0
+state mart vs county mart,2015,harvey_claim_count,0,0,0
+state mart vs county mart,2015,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2016,policy_transaction_count,1151401,1151401,0
+state mart vs county mart,2016,insured_units_active,1205238,1205238,0
+state mart vs county mart,2016,term_start_units,628563,628563,0
+state mart vs county mart,2016,earned_unit_years,600222.79782384,600222.79782384,0
+state mart vs county mart,2016,earned_premium_proxy_a_usd,337225593.156166,337225593.156166,0
+state mart vs county mart,2016,earned_premium_proxy_b_usd,342620025.078692,342620025.078692,0
+state mart vs county mart,2016,claim_count,13928,13928,0
+state mart vs county mart,2016,net_building_paid_usd,569705075.65,569705075.65,0
+state mart vs county mart,2016,net_contents_paid_usd,130570119.34,130570119.34,0
+state mart vs county mart,2016,net_icc_paid_usd,1897835.61,1897835.61,0
+state mart vs county mart,2016,total_net_paid_incl_icc_usd,702173030.60,702173030.60,0
+state mart vs county mart,2016,total_net_paid_excl_icc_usd,700275194.99,700275194.99,0
+state mart vs county mart,2016,harvey_claim_count,0,0,0
+state mart vs county mart,2016,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2017,policy_transaction_count,1224382,1224382,0
+state mart vs county mart,2017,insured_units_active,1276850,1276850,0
+state mart vs county mart,2017,term_start_units,678546,678546,0
+state mart vs county mart,2017,earned_unit_years,611989.69037485,611989.69037485,0
+state mart vs county mart,2017,earned_premium_proxy_a_usd,347349108.366400,347349108.366400,0
+state mart vs county mart,2017,earned_premium_proxy_b_usd,353321001.402858,353321001.402858,0
+state mart vs county mart,2017,claim_count,93589,93589,0
+state mart vs county mart,2017,net_building_paid_usd,6935642867.72,6935642867.72,0
+state mart vs county mart,2017,net_contents_paid_usd,2117045531.84,2117045531.84,0
+state mart vs county mart,2017,net_icc_paid_usd,15930617.55,15930617.55,0
+state mart vs county mart,2017,total_net_paid_incl_icc_usd,9068619017.11,9068619017.11,0
+state mart vs county mart,2017,total_net_paid_excl_icc_usd,9052688399.56,9052688399.56,0
+state mart vs county mart,2017,harvey_claim_count,92690,92690,0
+state mart vs county mart,2017,harvey_net_paid_usd,9052743322.69,9052743322.69,0
+state mart vs county mart,2018,policy_transaction_count,1361232,1361232,0
+state mart vs county mart,2018,insured_units_active,1414018,1414018,0
+state mart vs county mart,2018,term_start_units,758904,758904,0
+state mart vs county mart,2018,earned_unit_years,715585.01370981,715585.01370981,0
+state mart vs county mart,2018,earned_premium_proxy_a_usd,391688008.592294,391688008.592294,0
+state mart vs county mart,2018,earned_premium_proxy_b_usd,398323949.355700,398323949.355700,0
+state mart vs county mart,2018,claim_count,3280,3280,0
+state mart vs county mart,2018,net_building_paid_usd,100732950.19,100732950.19,0
+state mart vs county mart,2018,net_contents_paid_usd,19939990.31,19939990.31,0
+state mart vs county mart,2018,net_icc_paid_usd,262309.07,262309.07,0
+state mart vs county mart,2018,total_net_paid_incl_icc_usd,120935249.57,120935249.57,0
+state mart vs county mart,2018,total_net_paid_excl_icc_usd,120672940.50,120672940.50,0
+state mart vs county mart,2018,harvey_claim_count,0,0,0
+state mart vs county mart,2018,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2019,policy_transaction_count,1458899,1458899,0
+state mart vs county mart,2019,insured_units_active,1512792,1512792,0
+state mart vs county mart,2019,term_start_units,774133,774133,0
+state mart vs county mart,2019,earned_unit_years,754641.72603001,754641.72603001,0
+state mart vs county mart,2019,earned_premium_proxy_a_usd,419425809.577802,419425809.577802,0
+state mart vs county mart,2019,earned_premium_proxy_b_usd,425985543.066439,425985543.066439,0
+state mart vs county mart,2019,claim_count,13982,13982,0
+state mart vs county mart,2019,net_building_paid_usd,686280289.56,686280289.56,0
+state mart vs county mart,2019,net_contents_paid_usd,184103874.78,184103874.78,0
+state mart vs county mart,2019,net_icc_paid_usd,1041117.49,1041117.49,0
+state mart vs county mart,2019,total_net_paid_incl_icc_usd,871425281.83,871425281.83,0
+state mart vs county mart,2019,total_net_paid_excl_icc_usd,870384164.34,870384164.34,0
+state mart vs county mart,2019,harvey_claim_count,0,0,0
+state mart vs county mart,2019,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2020,policy_transaction_count,1507848,1507848,0
+state mart vs county mart,2020,insured_units_active,1564277,1564277,0
+state mart vs county mart,2020,term_start_units,809514,809514,0
+state mart vs county mart,2020,earned_unit_years,781598.59017518,781598.59017518,0
+state mart vs county mart,2020,earned_premium_proxy_a_usd,449212601.371935,449212601.371935,0
+state mart vs county mart,2020,earned_premium_proxy_b_usd,457151882.766545,457151882.766545,0
+state mart vs county mart,2020,claim_count,2286,2286,0
+state mart vs county mart,2020,net_building_paid_usd,35269005.08,35269005.08,0
+state mart vs county mart,2020,net_contents_paid_usd,9093849.37,9093849.37,0
+state mart vs county mart,2020,net_icc_paid_usd,0.00,0.00,0
+state mart vs county mart,2020,total_net_paid_incl_icc_usd,44362854.45,44362854.45,0
+state mart vs county mart,2020,total_net_paid_excl_icc_usd,44362854.45,44362854.45,0
+state mart vs county mart,2020,harvey_claim_count,0,0,0
+state mart vs county mart,2020,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2021,policy_transaction_count,1517181,1517181,0
+state mart vs county mart,2021,insured_units_active,1573504,1573504,0
+state mart vs county mart,2021,term_start_units,797906,797906,0
+state mart vs county mart,2021,earned_unit_years,784923.97534830,784923.97534830,0
+state mart vs county mart,2021,earned_premium_proxy_a_usd,476082735.836052,476082735.836052,0
+state mart vs county mart,2021,earned_premium_proxy_b_usd,485361564.380690,485361564.380690,0
+state mart vs county mart,2021,claim_count,2532,2532,0
+state mart vs county mart,2021,net_building_paid_usd,39365460.76,39365460.76,0
+state mart vs county mart,2021,net_contents_paid_usd,6532156.44,6532156.44,0
+state mart vs county mart,2021,net_icc_paid_usd,120000.00,120000.00,0
+state mart vs county mart,2021,total_net_paid_incl_icc_usd,46017617.20,46017617.20,0
+state mart vs county mart,2021,total_net_paid_excl_icc_usd,45897617.20,45897617.20,0
+state mart vs county mart,2021,harvey_claim_count,0,0,0
+state mart vs county mart,2021,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2022,policy_transaction_count,1429589,1429589,0
+state mart vs county mart,2022,insured_units_active,1485394,1485394,0
+state mart vs county mart,2022,term_start_units,725080,725080,0
+state mart vs county mart,2022,earned_unit_years,740809.43014201,740809.43014201,0
+state mart vs county mart,2022,earned_premium_proxy_a_usd,477692116.045785,477692116.045785,0
+state mart vs county mart,2022,earned_premium_proxy_b_usd,483802135.993729,483802135.993729,0
+state mart vs county mart,2022,claim_count,690,690,0
+state mart vs county mart,2022,net_building_paid_usd,15518731.96,15518731.96,0
+state mart vs county mart,2022,net_contents_paid_usd,2615182.83,2615182.83,0
+state mart vs county mart,2022,net_icc_paid_usd,0.00,0.00,0
+state mart vs county mart,2022,total_net_paid_incl_icc_usd,18133914.79,18133914.79,0
+state mart vs county mart,2022,total_net_paid_excl_icc_usd,18133914.79,18133914.79,0
+state mart vs county mart,2022,harvey_claim_count,0,0,0
+state mart vs county mart,2022,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2023,policy_transaction_count,1317109,1317109,0
+state mart vs county mart,2023,insured_units_active,1375348,1375348,0
+state mart vs county mart,2023,term_start_units,676238,676238,0
+state mart vs county mart,2023,earned_unit_years,685787.31780788,685787.31780788,0
+state mart vs county mart,2023,earned_premium_proxy_a_usd,470749581.568203,470749581.568203,0
+state mart vs county mart,2023,earned_premium_proxy_b_usd,476010251.190983,476010251.190983,0
+state mart vs county mart,2023,claim_count,565,565,0
+state mart vs county mart,2023,net_building_paid_usd,12934684.83,12934684.83,0
+state mart vs county mart,2023,net_contents_paid_usd,1813499.75,1813499.75,0
+state mart vs county mart,2023,net_icc_paid_usd,0.00,0.00,0
+state mart vs county mart,2023,total_net_paid_incl_icc_usd,14748184.58,14748184.58,0
+state mart vs county mart,2023,total_net_paid_excl_icc_usd,14748184.58,14748184.58,0
+state mart vs county mart,2023,harvey_claim_count,0,0,0
+state mart vs county mart,2023,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2024,policy_transaction_count,1248276,1248276,0
+state mart vs county mart,2024,insured_units_active,1306940,1306940,0
+state mart vs county mart,2024,term_start_units,648570,648570,0
+state mart vs county mart,2024,earned_unit_years,652812.71038123,652812.71038123,0
+state mart vs county mart,2024,earned_premium_proxy_a_usd,505766992.777398,505766992.777398,0
+state mart vs county mart,2024,earned_premium_proxy_b_usd,511235501.690295,511235501.690295,0
+state mart vs county mart,2024,claim_count,4719,4719,0
+state mart vs county mart,2024,net_building_paid_usd,137850677.19,137850677.19,0
+state mart vs county mart,2024,net_contents_paid_usd,24509695.70,24509695.70,0
+state mart vs county mart,2024,net_icc_paid_usd,219114.75,219114.75,0
+state mart vs county mart,2024,total_net_paid_incl_icc_usd,162579487.64,162579487.64,0
+state mart vs county mart,2024,total_net_paid_excl_icc_usd,162360372.89,162360372.89,0
+state mart vs county mart,2024,harvey_claim_count,0,0,0
+state mart vs county mart,2024,harvey_net_paid_usd,0.00,0.00,0
+state mart vs county mart,2025,policy_transaction_count,1177950,1177950,0
+state mart vs county mart,2025,insured_units_active,1236031,1236031,0
+state mart vs county mart,2025,term_start_units,603293,603293,0
+state mart vs county mart,2025,earned_unit_years,617649.18904232,617649.18904232,0
+state mart vs county mart,2025,earned_premium_proxy_a_usd,528627300.681963,528627300.681963,0
+state mart vs county mart,2025,earned_premium_proxy_b_usd,534303427.993279,534303427.993279,0
+state mart vs county mart,2025,claim_count,2426,2426,0
+state mart vs county mart,2025,net_building_paid_usd,131515714.31,131515714.31,0
+state mart vs county mart,2025,net_contents_paid_usd,27187187.74,27187187.74,0
+state mart vs county mart,2025,net_icc_paid_usd,16300.00,16300.00,0
+state mart vs county mart,2025,total_net_paid_incl_icc_usd,158719202.05,158719202.05,0
+state mart vs county mart,2025,total_net_paid_excl_icc_usd,158702902.05,158702902.05,0
+state mart vs county mart,2025,harvey_claim_count,0,0,0
+state mart vs county mart,2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2015,policy_transaction_count,25504,25504,0
+zone mart vs county zone mart,A 2015,insured_units_active,25978,25978,0
+zone mart vs county zone mart,A 2015,term_start_units,13356,13356,0
+zone mart vs county zone mart,A 2015,earned_unit_years,12912.76986279,12912.76986279,0
+zone mart vs county zone mart,A 2015,earned_premium_proxy_a_usd,13104258.956562,13104258.956562,0
+zone mart vs county zone mart,A 2015,earned_premium_proxy_b_usd,13326945.042905,13326945.042905,0
+zone mart vs county zone mart,A 2015,claim_count,488,488,0
+zone mart vs county zone mart,A 2015,net_building_paid_usd,13607933.26,13607933.26,0
+zone mart vs county zone mart,A 2015,net_contents_paid_usd,2292564.00,2292564.00,0
+zone mart vs county zone mart,A 2015,net_icc_paid_usd,184615.38,184615.38,0
+zone mart vs county zone mart,A 2015,total_net_paid_incl_icc_usd,16085112.64,16085112.64,0
+zone mart vs county zone mart,A 2015,total_net_paid_excl_icc_usd,15900497.26,15900497.26,0
+zone mart vs county zone mart,A 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2016,policy_transaction_count,24864,24864,0
+zone mart vs county zone mart,A 2016,insured_units_active,25361,25361,0
+zone mart vs county zone mart,A 2016,term_start_units,13244,13244,0
+zone mart vs county zone mart,A 2016,earned_unit_years,12567.62841522,12567.62841522,0
+zone mart vs county zone mart,A 2016,earned_premium_proxy_a_usd,13100002.926694,13100002.926694,0
+zone mart vs county zone mart,A 2016,earned_premium_proxy_b_usd,13339618.974136,13339618.974136,0
+zone mart vs county zone mart,A 2016,claim_count,489,489,0
+zone mart vs county zone mart,A 2016,net_building_paid_usd,14565873.70,14565873.70,0
+zone mart vs county zone mart,A 2016,net_contents_paid_usd,3061919.40,3061919.40,0
+zone mart vs county zone mart,A 2016,net_icc_paid_usd,341497.27,341497.27,0
+zone mart vs county zone mart,A 2016,total_net_paid_incl_icc_usd,17969290.37,17969290.37,0
+zone mart vs county zone mart,A 2016,total_net_paid_excl_icc_usd,17627793.10,17627793.10,0
+zone mart vs county zone mart,A 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2017,policy_transaction_count,24695,24695,0
+zone mart vs county zone mart,A 2017,insured_units_active,25183,25183,0
+zone mart vs county zone mart,A 2017,term_start_units,13271,13271,0
+zone mart vs county zone mart,A 2017,earned_unit_years,12217.57808215,12217.57808215,0
+zone mart vs county zone mart,A 2017,earned_premium_proxy_a_usd,13471177.261878,13471177.261878,0
+zone mart vs county zone mart,A 2017,earned_premium_proxy_b_usd,13782686.452625,13782686.452625,0
+zone mart vs county zone mart,A 2017,claim_count,1309,1309,0
+zone mart vs county zone mart,A 2017,net_building_paid_usd,78820210.95,78820210.95,0
+zone mart vs county zone mart,A 2017,net_contents_paid_usd,21091506.68,21091506.68,0
+zone mart vs county zone mart,A 2017,net_icc_paid_usd,473004.88,473004.88,0
+zone mart vs county zone mart,A 2017,total_net_paid_incl_icc_usd,100384722.51,100384722.51,0
+zone mart vs county zone mart,A 2017,total_net_paid_excl_icc_usd,99911717.63,99911717.63,0
+zone mart vs county zone mart,A 2017,harvey_claim_count,1285,1285,0
+zone mart vs county zone mart,A 2017,harvey_net_paid_usd,100218749.02,100218749.02,0
+zone mart vs county zone mart,A 2018,policy_transaction_count,27091,27091,0
+zone mart vs county zone mart,A 2018,insured_units_active,27546,27546,0
+zone mart vs county zone mart,A 2018,term_start_units,15522,15522,0
+zone mart vs county zone mart,A 2018,earned_unit_years,14671.82739670,14671.82739670,0
+zone mart vs county zone mart,A 2018,earned_premium_proxy_a_usd,14545641.754875,14545641.754875,0
+zone mart vs county zone mart,A 2018,earned_premium_proxy_b_usd,14884897.208343,14884897.208343,0
+zone mart vs county zone mart,A 2018,claim_count,173,173,0
+zone mart vs county zone mart,A 2018,net_building_paid_usd,5350416.53,5350416.53,0
+zone mart vs county zone mart,A 2018,net_contents_paid_usd,903817.59,903817.59,0
+zone mart vs county zone mart,A 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2018,total_net_paid_incl_icc_usd,6254234.12,6254234.12,0
+zone mart vs county zone mart,A 2018,total_net_paid_excl_icc_usd,6254234.12,6254234.12,0
+zone mart vs county zone mart,A 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2019,policy_transaction_count,27437,27437,0
+zone mart vs county zone mart,A 2019,insured_units_active,27828,27828,0
+zone mart vs county zone mart,A 2019,term_start_units,13114,13114,0
+zone mart vs county zone mart,A 2019,earned_unit_years,15129.81369844,15129.81369844,0
+zone mart vs county zone mart,A 2019,earned_premium_proxy_a_usd,14893920.875127,14893920.875127,0
+zone mart vs county zone mart,A 2019,earned_premium_proxy_b_usd,15185141.161647,15185141.161647,0
+zone mart vs county zone mart,A 2019,claim_count,855,855,0
+zone mart vs county zone mart,A 2019,net_building_paid_usd,45628478.21,45628478.21,0
+zone mart vs county zone mart,A 2019,net_contents_paid_usd,13324980.06,13324980.06,0
+zone mart vs county zone mart,A 2019,net_icc_paid_usd,242546.56,242546.56,0
+zone mart vs county zone mart,A 2019,total_net_paid_incl_icc_usd,59196004.83,59196004.83,0
+zone mart vs county zone mart,A 2019,total_net_paid_excl_icc_usd,58953458.27,58953458.27,0
+zone mart vs county zone mart,A 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2020,policy_transaction_count,27505,27505,0
+zone mart vs county zone mart,A 2020,insured_units_active,27805,27805,0
+zone mart vs county zone mart,A 2020,term_start_units,12916,12916,0
+zone mart vs county zone mart,A 2020,earned_unit_years,14971.66666745,14971.66666745,0
+zone mart vs county zone mart,A 2020,earned_premium_proxy_a_usd,15529122.146153,15529122.146153,0
+zone mart vs county zone mart,A 2020,earned_premium_proxy_b_usd,15802367.229454,15802367.229454,0
+zone mart vs county zone mart,A 2020,claim_count,167,167,0
+zone mart vs county zone mart,A 2020,net_building_paid_usd,2295963.78,2295963.78,0
+zone mart vs county zone mart,A 2020,net_contents_paid_usd,333364.37,333364.37,0
+zone mart vs county zone mart,A 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2020,total_net_paid_incl_icc_usd,2629328.15,2629328.15,0
+zone mart vs county zone mart,A 2020,total_net_paid_excl_icc_usd,2629328.15,2629328.15,0
+zone mart vs county zone mart,A 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2021,policy_transaction_count,25221,25221,0
+zone mart vs county zone mart,A 2021,insured_units_active,25480,25480,0
+zone mart vs county zone mart,A 2021,term_start_units,13293,13293,0
+zone mart vs county zone mart,A 2021,earned_unit_years,12797.33424581,12797.33424581,0
+zone mart vs county zone mart,A 2021,earned_premium_proxy_a_usd,15472785.395256,15472785.395256,0
+zone mart vs county zone mart,A 2021,earned_premium_proxy_b_usd,15793589.595651,15793589.595651,0
+zone mart vs county zone mart,A 2021,claim_count,105,105,0
+zone mart vs county zone mart,A 2021,net_building_paid_usd,2440324.24,2440324.24,0
+zone mart vs county zone mart,A 2021,net_contents_paid_usd,508779.00,508779.00,0
+zone mart vs county zone mart,A 2021,net_icc_paid_usd,30000.00,30000.00,0
+zone mart vs county zone mart,A 2021,total_net_paid_incl_icc_usd,2979103.24,2979103.24,0
+zone mart vs county zone mart,A 2021,total_net_paid_excl_icc_usd,2949103.24,2949103.24,0
+zone mart vs county zone mart,A 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2022,policy_transaction_count,26229,26229,0
+zone mart vs county zone mart,A 2022,insured_units_active,26529,26529,0
+zone mart vs county zone mart,A 2022,term_start_units,14357,14357,0
+zone mart vs county zone mart,A 2022,earned_unit_years,13333.20548129,13333.20548129,0
+zone mart vs county zone mart,A 2022,earned_premium_proxy_a_usd,13722490.211460,13722490.211460,0
+zone mart vs county zone mart,A 2022,earned_premium_proxy_b_usd,13914109.578267,13914109.578267,0
+zone mart vs county zone mart,A 2022,claim_count,32,32,0
+zone mart vs county zone mart,A 2022,net_building_paid_usd,769836.64,769836.64,0
+zone mart vs county zone mart,A 2022,net_contents_paid_usd,154799.39,154799.39,0
+zone mart vs county zone mart,A 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2022,total_net_paid_incl_icc_usd,924636.03,924636.03,0
+zone mart vs county zone mart,A 2022,total_net_paid_excl_icc_usd,924636.03,924636.03,0
+zone mart vs county zone mart,A 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2023,policy_transaction_count,27659,27659,0
+zone mart vs county zone mart,A 2023,insured_units_active,27996,27996,0
+zone mart vs county zone mart,A 2023,term_start_units,14903,14903,0
+zone mart vs county zone mart,A 2023,earned_unit_years,13847.67945186,13847.67945186,0
+zone mart vs county zone mart,A 2023,earned_premium_proxy_a_usd,11360953.995898,11360953.995898,0
+zone mart vs county zone mart,A 2023,earned_premium_proxy_b_usd,11850679.861582,11850679.861582,0
+zone mart vs county zone mart,A 2023,claim_count,24,24,0
+zone mart vs county zone mart,A 2023,net_building_paid_usd,870407.71,870407.71,0
+zone mart vs county zone mart,A 2023,net_contents_paid_usd,158147.26,158147.26,0
+zone mart vs county zone mart,A 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2023,total_net_paid_incl_icc_usd,1028554.97,1028554.97,0
+zone mart vs county zone mart,A 2023,total_net_paid_excl_icc_usd,1028554.97,1028554.97,0
+zone mart vs county zone mart,A 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2024,policy_transaction_count,28689,28689,0
+zone mart vs county zone mart,A 2024,insured_units_active,28993,28993,0
+zone mart vs county zone mart,A 2024,term_start_units,14992,14992,0
+zone mart vs county zone mart,A 2024,earned_unit_years,14189.69125583,14189.69125583,0
+zone mart vs county zone mart,A 2024,earned_premium_proxy_a_usd,12095310.263714,12095310.263714,0
+zone mart vs county zone mart,A 2024,earned_premium_proxy_b_usd,12378772.031144,12378772.031144,0
+zone mart vs county zone mart,A 2024,claim_count,225,225,0
+zone mart vs county zone mart,A 2024,net_building_paid_usd,11149710.07,11149710.07,0
+zone mart vs county zone mart,A 2024,net_contents_paid_usd,2131255.29,2131255.29,0
+zone mart vs county zone mart,A 2024,net_icc_paid_usd,16455.00,16455.00,0
+zone mart vs county zone mart,A 2024,total_net_paid_incl_icc_usd,13297420.36,13297420.36,0
+zone mart vs county zone mart,A 2024,total_net_paid_excl_icc_usd,13280965.36,13280965.36,0
+zone mart vs county zone mart,A 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2025,policy_transaction_count,29628,29628,0
+zone mart vs county zone mart,A 2025,insured_units_active,29876,29876,0
+zone mart vs county zone mart,A 2025,term_start_units,15576,15576,0
+zone mart vs county zone mart,A 2025,earned_unit_years,14940.47945219,14940.47945219,0
+zone mart vs county zone mart,A 2025,earned_premium_proxy_a_usd,13555589.684008,13555589.684008,0
+zone mart vs county zone mart,A 2025,earned_premium_proxy_b_usd,13808410.339681,13808410.339681,0
+zone mart vs county zone mart,A 2025,claim_count,100,100,0
+zone mart vs county zone mart,A 2025,net_building_paid_usd,4436512.32,4436512.32,0
+zone mart vs county zone mart,A 2025,net_contents_paid_usd,654937.89,654937.89,0
+zone mart vs county zone mart,A 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A 2025,total_net_paid_incl_icc_usd,5091450.21,5091450.21,0
+zone mart vs county zone mart,A 2025,total_net_paid_excl_icc_usd,5091450.21,5091450.21,0
+zone mart vs county zone mart,A 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2015,policy_transaction_count,53,53,0
+zone mart vs county zone mart,A99 2015,insured_units_active,53,53,0
+zone mart vs county zone mart,A99 2015,term_start_units,26,26,0
+zone mart vs county zone mart,A99 2015,earned_unit_years,27.03287671,27.03287671,0
+zone mart vs county zone mart,A99 2015,earned_premium_proxy_a_usd,36349.803493,36349.803493,0
+zone mart vs county zone mart,A99 2015,earned_premium_proxy_b_usd,36887.903149,36887.903149,0
+zone mart vs county zone mart,A99 2015,claim_count,0,0,0
+zone mart vs county zone mart,A99 2015,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2015,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2015,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2015,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2016,policy_transaction_count,26,26,0
+zone mart vs county zone mart,A99 2016,insured_units_active,26,26,0
+zone mart vs county zone mart,A99 2016,term_start_units,18,18,0
+zone mart vs county zone mart,A99 2016,earned_unit_years,12.30054646,12.30054646,0
+zone mart vs county zone mart,A99 2016,earned_premium_proxy_a_usd,16914.415651,16914.415651,0
+zone mart vs county zone mart,A99 2016,earned_premium_proxy_b_usd,17773.236118,17773.236118,0
+zone mart vs county zone mart,A99 2016,claim_count,0,0,0
+zone mart vs county zone mart,A99 2016,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2016,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2016,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2016,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2017,policy_transaction_count,8,8,0
+zone mart vs county zone mart,A99 2017,insured_units_active,8,8,0
+zone mart vs county zone mart,A99 2017,term_start_units,3,3,0
+zone mart vs county zone mart,A99 2017,earned_unit_years,3.61643835,3.61643835,0
+zone mart vs county zone mart,A99 2017,earned_premium_proxy_a_usd,3309.200000,3309.200000,0
+zone mart vs county zone mart,A99 2017,earned_premium_proxy_b_usd,3426.598120,3426.598120,0
+zone mart vs county zone mart,A99 2017,claim_count,4,4,0
+zone mart vs county zone mart,A99 2017,net_building_paid_usd,259159.48,259159.48,0
+zone mart vs county zone mart,A99 2017,net_contents_paid_usd,90236.81,90236.81,0
+zone mart vs county zone mart,A99 2017,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2017,total_net_paid_incl_icc_usd,349396.29,349396.29,0
+zone mart vs county zone mart,A99 2017,total_net_paid_excl_icc_usd,349396.29,349396.29,0
+zone mart vs county zone mart,A99 2017,harvey_claim_count,4,4,0
+zone mart vs county zone mart,A99 2017,harvey_net_paid_usd,349396.29,349396.29,0
+zone mart vs county zone mart,A99 2018,policy_transaction_count,4,4,0
+zone mart vs county zone mart,A99 2018,insured_units_active,4,4,0
+zone mart vs county zone mart,A99 2018,term_start_units,1,1,0
+zone mart vs county zone mart,A99 2018,earned_unit_years,1.71506849,1.71506849,0
+zone mart vs county zone mart,A99 2018,earned_premium_proxy_a_usd,685.841096,685.841096,0
+zone mart vs county zone mart,A99 2018,earned_premium_proxy_b_usd,702.549150,702.549150,0
+zone mart vs county zone mart,A99 2018,claim_count,0,0,0
+zone mart vs county zone mart,A99 2018,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2018,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2018,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2018,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2019,policy_transaction_count,2,2,0
+zone mart vs county zone mart,A99 2019,insured_units_active,2,2,0
+zone mart vs county zone mart,A99 2019,term_start_units,1,1,0
+zone mart vs county zone mart,A99 2019,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,A99 2019,earned_premium_proxy_a_usd,354.946388,354.946388,0
+zone mart vs county zone mart,A99 2019,earned_premium_proxy_b_usd,354.946388,354.946388,0
+zone mart vs county zone mart,A99 2019,claim_count,0,0,0
+zone mart vs county zone mart,A99 2019,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2019,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2019,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2019,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2020,policy_transaction_count,2,2,0
+zone mart vs county zone mart,A99 2020,insured_units_active,2,2,0
+zone mart vs county zone mart,A99 2020,term_start_units,1,1,0
+zone mart vs county zone mart,A99 2020,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,A99 2020,earned_premium_proxy_a_usd,381.157721,381.157721,0
+zone mart vs county zone mart,A99 2020,earned_premium_proxy_b_usd,381.157721,381.157721,0
+zone mart vs county zone mart,A99 2020,claim_count,0,0,0
+zone mart vs county zone mart,A99 2020,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2020,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2020,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2020,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2021,policy_transaction_count,2,2,0
+zone mart vs county zone mart,A99 2021,insured_units_active,2,2,0
+zone mart vs county zone mart,A99 2021,term_start_units,1,1,0
+zone mart vs county zone mart,A99 2021,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,A99 2021,earned_premium_proxy_a_usd,407.104110,407.104110,0
+zone mart vs county zone mart,A99 2021,earned_premium_proxy_b_usd,407.104110,407.104110,0
+zone mart vs county zone mart,A99 2021,claim_count,0,0,0
+zone mart vs county zone mart,A99 2021,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2021,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2021,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2021,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2022,policy_transaction_count,1,1,0
+zone mart vs county zone mart,A99 2022,insured_units_active,1,1,0
+zone mart vs county zone mart,A99 2022,term_start_units,0,0,0
+zone mart vs county zone mart,A99 2022,earned_unit_years,0.74246575,0.74246575,0
+zone mart vs county zone mart,A99 2022,earned_premium_proxy_a_usd,328.169863,328.169863,0
+zone mart vs county zone mart,A99 2022,earned_premium_proxy_b_usd,328.169863,328.169863,0
+zone mart vs county zone mart,A99 2022,claim_count,0,0,0
+zone mart vs county zone mart,A99 2022,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2022,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2022,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2022,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,A99 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,A99 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2015,policy_transaction_count,299992,299992,0
+zone mart vs county zone mart,AE 2015,insured_units_active,329924,329924,0
+zone mart vs county zone mart,AE 2015,term_start_units,168247,168247,0
+zone mart vs county zone mart,AE 2015,earned_unit_years,164091.73698577,164091.73698577,0
+zone mart vs county zone mart,AE 2015,earned_premium_proxy_a_usd,135848245.146877,135848245.146877,0
+zone mart vs county zone mart,AE 2015,earned_premium_proxy_b_usd,138947790.711848,138947790.711848,0
+zone mart vs county zone mart,AE 2015,claim_count,5554,5554,0
+zone mart vs county zone mart,AE 2015,net_building_paid_usd,283961413.26,283961413.26,0
+zone mart vs county zone mart,AE 2015,net_contents_paid_usd,64569692.53,64569692.53,0
+zone mart vs county zone mart,AE 2015,net_icc_paid_usd,2523888.48,2523888.48,0
+zone mart vs county zone mart,AE 2015,total_net_paid_incl_icc_usd,351054994.27,351054994.27,0
+zone mart vs county zone mart,AE 2015,total_net_paid_excl_icc_usd,348531105.79,348531105.79,0
+zone mart vs county zone mart,AE 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2016,policy_transaction_count,294062,294062,0
+zone mart vs county zone mart,AE 2016,insured_units_active,323468,323468,0
+zone mart vs county zone mart,AE 2016,term_start_units,167672,167672,0
+zone mart vs county zone mart,AE 2016,earned_unit_years,160523.69125609,160523.69125609,0
+zone mart vs county zone mart,AE 2016,earned_premium_proxy_a_usd,135955942.196966,135955942.196966,0
+zone mart vs county zone mart,AE 2016,earned_premium_proxy_b_usd,138461343.220954,138461343.220954,0
+zone mart vs county zone mart,AE 2016,claim_count,6840,6840,0
+zone mart vs county zone mart,AE 2016,net_building_paid_usd,323750126.37,323750126.37,0
+zone mart vs county zone mart,AE 2016,net_contents_paid_usd,71479736.28,71479736.28,0
+zone mart vs county zone mart,AE 2016,net_icc_paid_usd,1380350.08,1380350.08,0
+zone mart vs county zone mart,AE 2016,total_net_paid_incl_icc_usd,396610212.73,396610212.73,0
+zone mart vs county zone mart,AE 2016,total_net_paid_excl_icc_usd,395229862.65,395229862.65,0
+zone mart vs county zone mart,AE 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2017,policy_transaction_count,292295,292295,0
+zone mart vs county zone mart,AE 2017,insured_units_active,321284,321284,0
+zone mart vs county zone mart,AE 2017,term_start_units,166159,166159,0
+zone mart vs county zone mart,AE 2017,earned_unit_years,158940.97808177,158940.97808177,0
+zone mart vs county zone mart,AE 2017,earned_premium_proxy_a_usd,141923430.590604,141923430.590604,0
+zone mart vs county zone mart,AE 2017,earned_premium_proxy_b_usd,144697974.147207,144697974.147207,0
+zone mart vs county zone mart,AE 2017,claim_count,39672,39672,0
+zone mart vs county zone mart,AE 2017,net_building_paid_usd,3252740170.08,3252740170.08,0
+zone mart vs county zone mart,AE 2017,net_contents_paid_usd,827645265.34,827645265.34,0
+zone mart vs county zone mart,AE 2017,net_icc_paid_usd,13478168.75,13478168.75,0
+zone mart vs county zone mart,AE 2017,total_net_paid_incl_icc_usd,4093863604.17,4093863604.17,0
+zone mart vs county zone mart,AE 2017,total_net_paid_excl_icc_usd,4080385435.42,4080385435.42,0
+zone mart vs county zone mart,AE 2017,harvey_claim_count,39451,39451,0
+zone mart vs county zone mart,AE 2017,harvey_net_paid_usd,4091052680.96,4091052680.96,0
+zone mart vs county zone mart,AE 2018,policy_transaction_count,297548,297548,0
+zone mart vs county zone mart,AE 2018,insured_units_active,326656,326656,0
+zone mart vs county zone mart,AE 2018,term_start_units,169169,169169,0
+zone mart vs county zone mart,AE 2018,earned_unit_years,162945.75616435,162945.75616435,0
+zone mart vs county zone mart,AE 2018,earned_premium_proxy_a_usd,149778269.340432,149778269.340432,0
+zone mart vs county zone mart,AE 2018,earned_premium_proxy_b_usd,152624095.356134,152624095.356134,0
+zone mart vs county zone mart,AE 2018,claim_count,1145,1145,0
+zone mart vs county zone mart,AE 2018,net_building_paid_usd,41797783.21,41797783.21,0
+zone mart vs county zone mart,AE 2018,net_contents_paid_usd,5447807.43,5447807.43,0
+zone mart vs county zone mart,AE 2018,net_icc_paid_usd,262309.07,262309.07,0
+zone mart vs county zone mart,AE 2018,total_net_paid_incl_icc_usd,47507899.71,47507899.71,0
+zone mart vs county zone mart,AE 2018,total_net_paid_excl_icc_usd,47245590.64,47245590.64,0
+zone mart vs county zone mart,AE 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2019,policy_transaction_count,301680,301680,0
+zone mart vs county zone mart,AE 2019,insured_units_active,330896,330896,0
+zone mart vs county zone mart,AE 2019,term_start_units,170725,170725,0
+zone mart vs county zone mart,AE 2019,earned_unit_years,163867.46575311,163867.46575311,0
+zone mart vs county zone mart,AE 2019,earned_premium_proxy_a_usd,155177964.740114,155177964.740114,0
+zone mart vs county zone mart,AE 2019,earned_premium_proxy_b_usd,157812510.720131,157812510.720131,0
+zone mart vs county zone mart,AE 2019,claim_count,2978,2978,0
+zone mart vs county zone mart,AE 2019,net_building_paid_usd,143469839.79,143469839.79,0
+zone mart vs county zone mart,AE 2019,net_contents_paid_usd,31830787.89,31830787.89,0
+zone mart vs county zone mart,AE 2019,net_icc_paid_usd,613951.30,613951.30,0
+zone mart vs county zone mart,AE 2019,total_net_paid_incl_icc_usd,175914578.98,175914578.98,0
+zone mart vs county zone mart,AE 2019,total_net_paid_excl_icc_usd,175300627.68,175300627.68,0
+zone mart vs county zone mart,AE 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2020,policy_transaction_count,306159,306159,0
+zone mart vs county zone mart,AE 2020,insured_units_active,335812,335812,0
+zone mart vs county zone mart,AE 2020,term_start_units,173888,173888,0
+zone mart vs county zone mart,AE 2020,earned_unit_years,166715.92896047,166715.92896047,0
+zone mart vs county zone mart,AE 2020,earned_premium_proxy_a_usd,161193774.860761,161193774.860761,0
+zone mart vs county zone mart,AE 2020,earned_premium_proxy_b_usd,164296655.551985,164296655.551985,0
+zone mart vs county zone mart,AE 2020,claim_count,415,415,0
+zone mart vs county zone mart,AE 2020,net_building_paid_usd,4861652.94,4861652.94,0
+zone mart vs county zone mart,AE 2020,net_contents_paid_usd,1282818.17,1282818.17,0
+zone mart vs county zone mart,AE 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2020,total_net_paid_incl_icc_usd,6144471.11,6144471.11,0
+zone mart vs county zone mart,AE 2020,total_net_paid_excl_icc_usd,6144471.11,6144471.11,0
+zone mart vs county zone mart,AE 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2021,policy_transaction_count,311532,311532,0
+zone mart vs county zone mart,AE 2021,insured_units_active,341489,341489,0
+zone mart vs county zone mart,AE 2021,term_start_units,178980,178980,0
+zone mart vs county zone mart,AE 2021,earned_unit_years,169399.72602645,169399.72602645,0
+zone mart vs county zone mart,AE 2021,earned_premium_proxy_a_usd,167278319.392297,167278319.392297,0
+zone mart vs county zone mart,AE 2021,earned_premium_proxy_b_usd,171007816.680452,171007816.680452,0
+zone mart vs county zone mart,AE 2021,claim_count,605,605,0
+zone mart vs county zone mart,AE 2021,net_building_paid_usd,7938758.67,7938758.67,0
+zone mart vs county zone mart,AE 2021,net_contents_paid_usd,1075934.75,1075934.75,0
+zone mart vs county zone mart,AE 2021,net_icc_paid_usd,90000.00,90000.00,0
+zone mart vs county zone mart,AE 2021,total_net_paid_incl_icc_usd,9104693.42,9104693.42,0
+zone mart vs county zone mart,AE 2021,total_net_paid_excl_icc_usd,9014693.42,9014693.42,0
+zone mart vs county zone mart,AE 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2022,policy_transaction_count,315983,315983,0
+zone mart vs county zone mart,AE 2022,insured_units_active,346751,346751,0
+zone mart vs county zone mart,AE 2022,term_start_units,181185,181185,0
+zone mart vs county zone mart,AE 2022,earned_unit_years,172555.55890445,172555.55890445,0
+zone mart vs county zone mart,AE 2022,earned_premium_proxy_a_usd,165209059.898439,165209059.898439,0
+zone mart vs county zone mart,AE 2022,earned_premium_proxy_b_usd,167809090.758368,167809090.758368,0
+zone mart vs county zone mart,AE 2022,claim_count,248,248,0
+zone mart vs county zone mart,AE 2022,net_building_paid_usd,6836554.85,6836554.85,0
+zone mart vs county zone mart,AE 2022,net_contents_paid_usd,828524.23,828524.23,0
+zone mart vs county zone mart,AE 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2022,total_net_paid_incl_icc_usd,7665079.08,7665079.08,0
+zone mart vs county zone mart,AE 2022,total_net_paid_excl_icc_usd,7665079.08,7665079.08,0
+zone mart vs county zone mart,AE 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2023,policy_transaction_count,318178,318178,0
+zone mart vs county zone mart,AE 2023,insured_units_active,349594,349594,0
+zone mart vs county zone mart,AE 2023,term_start_units,178719,178719,0
+zone mart vs county zone mart,AE 2023,earned_unit_years,174103.18356179,174103.18356179,0
+zone mart vs county zone mart,AE 2023,earned_premium_proxy_a_usd,162205159.937273,162205159.937273,0
+zone mart vs county zone mart,AE 2023,earned_premium_proxy_b_usd,164291792.961233,164291792.961233,0
+zone mart vs county zone mart,AE 2023,claim_count,167,167,0
+zone mart vs county zone mart,AE 2023,net_building_paid_usd,4113602.97,4113602.97,0
+zone mart vs county zone mart,AE 2023,net_contents_paid_usd,329788.87,329788.87,0
+zone mart vs county zone mart,AE 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2023,total_net_paid_incl_icc_usd,4443391.84,4443391.84,0
+zone mart vs county zone mart,AE 2023,total_net_paid_excl_icc_usd,4443391.84,4443391.84,0
+zone mart vs county zone mart,AE 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2024,policy_transaction_count,317674,317674,0
+zone mart vs county zone mart,AE 2024,insured_units_active,349127,349127,0
+zone mart vs county zone mart,AE 2024,term_start_units,177803,177803,0
+zone mart vs county zone mart,AE 2024,earned_unit_years,173813.34152960,173813.34152960,0
+zone mart vs county zone mart,AE 2024,earned_premium_proxy_a_usd,177993753.824344,177993753.824344,0
+zone mart vs county zone mart,AE 2024,earned_premium_proxy_b_usd,180248750.768381,180248750.768381,0
+zone mart vs county zone mart,AE 2024,claim_count,2045,2045,0
+zone mart vs county zone mart,AE 2024,net_building_paid_usd,65313076.51,65313076.51,0
+zone mart vs county zone mart,AE 2024,net_contents_paid_usd,10415356.73,10415356.73,0
+zone mart vs county zone mart,AE 2024,net_icc_paid_usd,202659.75,202659.75,0
+zone mart vs county zone mart,AE 2024,total_net_paid_incl_icc_usd,75931092.99,75931092.99,0
+zone mart vs county zone mart,AE 2024,total_net_paid_excl_icc_usd,75728433.24,75728433.24,0
+zone mart vs county zone mart,AE 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AE 2025,policy_transaction_count,314474,314474,0
+zone mart vs county zone mart,AE 2025,insured_units_active,346162,346162,0
+zone mart vs county zone mart,AE 2025,term_start_units,174932,174932,0
+zone mart vs county zone mart,AE 2025,earned_unit_years,172589.67945234,172589.67945234,0
+zone mart vs county zone mart,AE 2025,earned_premium_proxy_a_usd,191269504.667478,191269504.667478,0
+zone mart vs county zone mart,AE 2025,earned_premium_proxy_b_usd,193625438.910646,193625438.910646,0
+zone mart vs county zone mart,AE 2025,claim_count,410,410,0
+zone mart vs county zone mart,AE 2025,net_building_paid_usd,23981605.22,23981605.22,0
+zone mart vs county zone mart,AE 2025,net_contents_paid_usd,3539019.85,3539019.85,0
+zone mart vs county zone mart,AE 2025,net_icc_paid_usd,16300.00,16300.00,0
+zone mart vs county zone mart,AE 2025,total_net_paid_incl_icc_usd,27536925.07,27536925.07,0
+zone mart vs county zone mart,AE 2025,total_net_paid_excl_icc_usd,27520625.07,27520625.07,0
+zone mart vs county zone mart,AE 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AE 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2015,policy_transaction_count,14920,14920,0
+zone mart vs county zone mart,AH 2015,insured_units_active,15322,15322,0
+zone mart vs county zone mart,AH 2015,term_start_units,7736,7736,0
+zone mart vs county zone mart,AH 2015,earned_unit_years,7629.75890410,7629.75890410,0
+zone mart vs county zone mart,AH 2015,earned_premium_proxy_a_usd,4488933.406131,4488933.406131,0
+zone mart vs county zone mart,AH 2015,earned_premium_proxy_b_usd,4532839.979269,4532839.979269,0
+zone mart vs county zone mart,AH 2015,claim_count,334,334,0
+zone mart vs county zone mart,AH 2015,net_building_paid_usd,8436134.36,8436134.36,0
+zone mart vs county zone mart,AH 2015,net_contents_paid_usd,766447.85,766447.85,0
+zone mart vs county zone mart,AH 2015,net_icc_paid_usd,9481.00,9481.00,0
+zone mart vs county zone mart,AH 2015,total_net_paid_incl_icc_usd,9212063.21,9212063.21,0
+zone mart vs county zone mart,AH 2015,total_net_paid_excl_icc_usd,9202582.21,9202582.21,0
+zone mart vs county zone mart,AH 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2016,policy_transaction_count,14554,14554,0
+zone mart vs county zone mart,AH 2016,insured_units_active,14956,14956,0
+zone mart vs county zone mart,AH 2016,term_start_units,7587,7587,0
+zone mart vs county zone mart,AH 2016,earned_unit_years,7420.56830584,7420.56830584,0
+zone mart vs county zone mart,AH 2016,earned_premium_proxy_a_usd,4280725.176537,4280725.176537,0
+zone mart vs county zone mart,AH 2016,earned_premium_proxy_b_usd,4329635.419663,4329635.419663,0
+zone mart vs county zone mart,AH 2016,claim_count,12,12,0
+zone mart vs county zone mart,AH 2016,net_building_paid_usd,38240.28,38240.28,0
+zone mart vs county zone mart,AH 2016,net_contents_paid_usd,9179.59,9179.59,0
+zone mart vs county zone mart,AH 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2016,total_net_paid_incl_icc_usd,47419.87,47419.87,0
+zone mart vs county zone mart,AH 2016,total_net_paid_excl_icc_usd,47419.87,47419.87,0
+zone mart vs county zone mart,AH 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2017,policy_transaction_count,13984,13984,0
+zone mart vs county zone mart,AH 2017,insured_units_active,14386,14386,0
+zone mart vs county zone mart,AH 2017,term_start_units,7226,7226,0
+zone mart vs county zone mart,AH 2017,earned_unit_years,7097.19452071,7097.19452071,0
+zone mart vs county zone mart,AH 2017,earned_premium_proxy_a_usd,4253773.229695,4253773.229695,0
+zone mart vs county zone mart,AH 2017,earned_premium_proxy_b_usd,4292847.730921,4292847.730921,0
+zone mart vs county zone mart,AH 2017,claim_count,1258,1258,0
+zone mart vs county zone mart,AH 2017,net_building_paid_usd,145365379.20,145365379.20,0
+zone mart vs county zone mart,AH 2017,net_contents_paid_usd,44620016.32,44620016.32,0
+zone mart vs county zone mart,AH 2017,net_icc_paid_usd,90000.00,90000.00,0
+zone mart vs county zone mart,AH 2017,total_net_paid_incl_icc_usd,190075395.52,190075395.52,0
+zone mart vs county zone mart,AH 2017,total_net_paid_excl_icc_usd,189985395.52,189985395.52,0
+zone mart vs county zone mart,AH 2017,harvey_claim_count,1253,1253,0
+zone mart vs county zone mart,AH 2017,harvey_net_paid_usd,189927561.51,189927561.51,0
+zone mart vs county zone mart,AH 2018,policy_transaction_count,13797,13797,0
+zone mart vs county zone mart,AH 2018,insured_units_active,14199,14199,0
+zone mart vs county zone mart,AH 2018,term_start_units,7286,7286,0
+zone mart vs county zone mart,AH 2018,earned_unit_years,7092.76712348,7092.76712348,0
+zone mart vs county zone mart,AH 2018,earned_premium_proxy_a_usd,4199086.213986,4199086.213986,0
+zone mart vs county zone mart,AH 2018,earned_premium_proxy_b_usd,4279476.002203,4279476.002203,0
+zone mart vs county zone mart,AH 2018,claim_count,170,170,0
+zone mart vs county zone mart,AH 2018,net_building_paid_usd,7585685.25,7585685.25,0
+zone mart vs county zone mart,AH 2018,net_contents_paid_usd,1343794.50,1343794.50,0
+zone mart vs county zone mart,AH 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2018,total_net_paid_incl_icc_usd,8929479.75,8929479.75,0
+zone mart vs county zone mart,AH 2018,total_net_paid_excl_icc_usd,8929479.75,8929479.75,0
+zone mart vs county zone mart,AH 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2019,policy_transaction_count,13588,13588,0
+zone mart vs county zone mart,AH 2019,insured_units_active,13990,13990,0
+zone mart vs county zone mart,AH 2019,term_start_units,7113,7113,0
+zone mart vs county zone mart,AH 2019,earned_unit_years,6948.11780791,6948.11780791,0
+zone mart vs county zone mart,AH 2019,earned_premium_proxy_a_usd,4071474.874271,4071474.874271,0
+zone mart vs county zone mart,AH 2019,earned_premium_proxy_b_usd,4116308.473664,4116308.473664,0
+zone mart vs county zone mart,AH 2019,claim_count,65,65,0
+zone mart vs county zone mart,AH 2019,net_building_paid_usd,1866151.95,1866151.95,0
+zone mart vs county zone mart,AH 2019,net_contents_paid_usd,357696.68,357696.68,0
+zone mart vs county zone mart,AH 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2019,total_net_paid_incl_icc_usd,2223848.63,2223848.63,0
+zone mart vs county zone mart,AH 2019,total_net_paid_excl_icc_usd,2223848.63,2223848.63,0
+zone mart vs county zone mart,AH 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2020,policy_transaction_count,13505,13505,0
+zone mart vs county zone mart,AH 2020,insured_units_active,13907,13907,0
+zone mart vs county zone mart,AH 2020,term_start_units,7079,7079,0
+zone mart vs county zone mart,AH 2020,earned_unit_years,6927.56557385,6927.56557385,0
+zone mart vs county zone mart,AH 2020,earned_premium_proxy_a_usd,4032553.387576,4032553.387576,0
+zone mart vs county zone mart,AH 2020,earned_premium_proxy_b_usd,4065952.346114,4065952.346114,0
+zone mart vs county zone mart,AH 2020,claim_count,89,89,0
+zone mart vs county zone mart,AH 2020,net_building_paid_usd,1451725.06,1451725.06,0
+zone mart vs county zone mart,AH 2020,net_contents_paid_usd,304457.14,304457.14,0
+zone mart vs county zone mart,AH 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2020,total_net_paid_incl_icc_usd,1756182.20,1756182.20,0
+zone mart vs county zone mart,AH 2020,total_net_paid_excl_icc_usd,1756182.20,1756182.20,0
+zone mart vs county zone mart,AH 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2021,policy_transaction_count,13512,13512,0
+zone mart vs county zone mart,AH 2021,insured_units_active,13914,13914,0
+zone mart vs county zone mart,AH 2021,term_start_units,7275,7275,0
+zone mart vs county zone mart,AH 2021,earned_unit_years,6952.34794563,6952.34794563,0
+zone mart vs county zone mart,AH 2021,earned_premium_proxy_a_usd,4066099.963616,4066099.963616,0
+zone mart vs county zone mart,AH 2021,earned_premium_proxy_b_usd,4099936.685044,4099936.685044,0
+zone mart vs county zone mart,AH 2021,claim_count,38,38,0
+zone mart vs county zone mart,AH 2021,net_building_paid_usd,496122.65,496122.65,0
+zone mart vs county zone mart,AH 2021,net_contents_paid_usd,36696.57,36696.57,0
+zone mart vs county zone mart,AH 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2021,total_net_paid_incl_icc_usd,532819.22,532819.22,0
+zone mart vs county zone mart,AH 2021,total_net_paid_excl_icc_usd,532819.22,532819.22,0
+zone mart vs county zone mart,AH 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2022,policy_transaction_count,13426,13426,0
+zone mart vs county zone mart,AH 2022,insured_units_active,13828,13828,0
+zone mart vs county zone mart,AH 2022,term_start_units,7128,7128,0
+zone mart vs county zone mart,AH 2022,earned_unit_years,6910.34246547,6910.34246547,0
+zone mart vs county zone mart,AH 2022,earned_premium_proxy_a_usd,4012103.468480,4012103.468480,0
+zone mart vs county zone mart,AH 2022,earned_premium_proxy_b_usd,4051802.184597,4051802.184597,0
+zone mart vs county zone mart,AH 2022,claim_count,9,9,0
+zone mart vs county zone mart,AH 2022,net_building_paid_usd,49138.37,49138.37,0
+zone mart vs county zone mart,AH 2022,net_contents_paid_usd,27636.79,27636.79,0
+zone mart vs county zone mart,AH 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2022,total_net_paid_incl_icc_usd,76775.16,76775.16,0
+zone mart vs county zone mart,AH 2022,total_net_paid_excl_icc_usd,76775.16,76775.16,0
+zone mart vs county zone mart,AH 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2023,policy_transaction_count,13268,13268,0
+zone mart vs county zone mart,AH 2023,insured_units_active,13670,13670,0
+zone mart vs county zone mart,AH 2023,term_start_units,6909,6909,0
+zone mart vs county zone mart,AH 2023,earned_unit_years,6804.41917809,6804.41917809,0
+zone mart vs county zone mart,AH 2023,earned_premium_proxy_a_usd,3916450.711539,3916450.711539,0
+zone mart vs county zone mart,AH 2023,earned_premium_proxy_b_usd,3959637.718157,3959637.718157,0
+zone mart vs county zone mart,AH 2023,claim_count,3,3,0
+zone mart vs county zone mart,AH 2023,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2023,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2023,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2023,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2024,policy_transaction_count,13152,13152,0
+zone mart vs county zone mart,AH 2024,insured_units_active,13463,13463,0
+zone mart vs county zone mart,AH 2024,term_start_units,6811,6811,0
+zone mart vs county zone mart,AH 2024,earned_unit_years,6717.54098368,6717.54098368,0
+zone mart vs county zone mart,AH 2024,earned_premium_proxy_a_usd,4173698.580867,4173698.580867,0
+zone mart vs county zone mart,AH 2024,earned_premium_proxy_b_usd,4199625.556470,4199625.556470,0
+zone mart vs county zone mart,AH 2024,claim_count,14,14,0
+zone mart vs county zone mart,AH 2024,net_building_paid_usd,114048.33,114048.33,0
+zone mart vs county zone mart,AH 2024,net_contents_paid_usd,24870.19,24870.19,0
+zone mart vs county zone mart,AH 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2024,total_net_paid_incl_icc_usd,138918.52,138918.52,0
+zone mart vs county zone mart,AH 2024,total_net_paid_excl_icc_usd,138918.52,138918.52,0
+zone mart vs county zone mart,AH 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2025,policy_transaction_count,13219,13219,0
+zone mart vs county zone mart,AH 2025,insured_units_active,13527,13527,0
+zone mart vs county zone mart,AH 2025,term_start_units,6922,6922,0
+zone mart vs county zone mart,AH 2025,earned_unit_years,6765.61917812,6765.61917812,0
+zone mart vs county zone mart,AH 2025,earned_premium_proxy_a_usd,4493325.302658,4493325.302658,0
+zone mart vs county zone mart,AH 2025,earned_premium_proxy_b_usd,4535900.087440,4535900.087440,0
+zone mart vs county zone mart,AH 2025,claim_count,145,145,0
+zone mart vs county zone mart,AH 2025,net_building_paid_usd,5670700.43,5670700.43,0
+zone mart vs county zone mart,AH 2025,net_contents_paid_usd,1039750.53,1039750.53,0
+zone mart vs county zone mart,AH 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AH 2025,total_net_paid_incl_icc_usd,6710450.96,6710450.96,0
+zone mart vs county zone mart,AH 2025,total_net_paid_excl_icc_usd,6710450.96,6710450.96,0
+zone mart vs county zone mart,AH 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AH 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2015,policy_transaction_count,9143,9143,0
+zone mart vs county zone mart,AO 2015,insured_units_active,9687,9687,0
+zone mart vs county zone mart,AO 2015,term_start_units,4845,4845,0
+zone mart vs county zone mart,AO 2015,earned_unit_years,4847.05479468,4847.05479468,0
+zone mart vs county zone mart,AO 2015,earned_premium_proxy_a_usd,3339806.236054,3339806.236054,0
+zone mart vs county zone mart,AO 2015,earned_premium_proxy_b_usd,3383524.913753,3383524.913753,0
+zone mart vs county zone mart,AO 2015,claim_count,99,99,0
+zone mart vs county zone mart,AO 2015,net_building_paid_usd,1633926.84,1633926.84,0
+zone mart vs county zone mart,AO 2015,net_contents_paid_usd,306958.64,306958.64,0
+zone mart vs county zone mart,AO 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2015,total_net_paid_incl_icc_usd,1940885.48,1940885.48,0
+zone mart vs county zone mart,AO 2015,total_net_paid_excl_icc_usd,1940885.48,1940885.48,0
+zone mart vs county zone mart,AO 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2016,policy_transaction_count,8450,8450,0
+zone mart vs county zone mart,AO 2016,insured_units_active,8994,8994,0
+zone mart vs county zone mart,AO 2016,term_start_units,4571,4571,0
+zone mart vs county zone mart,AO 2016,earned_unit_years,4460.81420780,4460.81420780,0
+zone mart vs county zone mart,AO 2016,earned_premium_proxy_a_usd,3009548.829451,3009548.829451,0
+zone mart vs county zone mart,AO 2016,earned_premium_proxy_b_usd,3048434.519187,3048434.519187,0
+zone mart vs county zone mart,AO 2016,claim_count,111,111,0
+zone mart vs county zone mart,AO 2016,net_building_paid_usd,5527268.99,5527268.99,0
+zone mart vs county zone mart,AO 2016,net_contents_paid_usd,1160912.44,1160912.44,0
+zone mart vs county zone mart,AO 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2016,total_net_paid_incl_icc_usd,6688181.43,6688181.43,0
+zone mart vs county zone mart,AO 2016,total_net_paid_excl_icc_usd,6688181.43,6688181.43,0
+zone mart vs county zone mart,AO 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2017,policy_transaction_count,7920,7920,0
+zone mart vs county zone mart,AO 2017,insured_units_active,8464,8464,0
+zone mart vs county zone mart,AO 2017,term_start_units,4253,4253,0
+zone mart vs county zone mart,AO 2017,earned_unit_years,4190.22191772,4190.22191772,0
+zone mart vs county zone mart,AO 2017,earned_premium_proxy_a_usd,2927283.960598,2927283.960598,0
+zone mart vs county zone mart,AO 2017,earned_premium_proxy_b_usd,2964878.187429,2964878.187429,0
+zone mart vs county zone mart,AO 2017,claim_count,626,626,0
+zone mart vs county zone mart,AO 2017,net_building_paid_usd,33876423.15,33876423.15,0
+zone mart vs county zone mart,AO 2017,net_contents_paid_usd,9069332.18,9069332.18,0
+zone mart vs county zone mart,AO 2017,net_icc_paid_usd,165914.10,165914.10,0
+zone mart vs county zone mart,AO 2017,total_net_paid_incl_icc_usd,43111669.43,43111669.43,0
+zone mart vs county zone mart,AO 2017,total_net_paid_excl_icc_usd,42945755.33,42945755.33,0
+zone mart vs county zone mart,AO 2017,harvey_claim_count,620,620,0
+zone mart vs county zone mart,AO 2017,harvey_net_paid_usd,43045665.80,43045665.80,0
+zone mart vs county zone mart,AO 2018,policy_transaction_count,7899,7899,0
+zone mart vs county zone mart,AO 2018,insured_units_active,8443,8443,0
+zone mart vs county zone mart,AO 2018,term_start_units,4336,4336,0
+zone mart vs county zone mart,AO 2018,earned_unit_years,4205.93150673,4205.93150673,0
+zone mart vs county zone mart,AO 2018,earned_premium_proxy_a_usd,2946561.835589,2946561.835589,0
+zone mart vs county zone mart,AO 2018,earned_premium_proxy_b_usd,3002569.279503,3002569.279503,0
+zone mart vs county zone mart,AO 2018,claim_count,11,11,0
+zone mart vs county zone mart,AO 2018,net_building_paid_usd,124363.24,124363.24,0
+zone mart vs county zone mart,AO 2018,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2018,total_net_paid_incl_icc_usd,124363.24,124363.24,0
+zone mart vs county zone mart,AO 2018,total_net_paid_excl_icc_usd,124363.24,124363.24,0
+zone mart vs county zone mart,AO 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2019,policy_transaction_count,7929,7929,0
+zone mart vs county zone mart,AO 2019,insured_units_active,8473,8473,0
+zone mart vs county zone mart,AO 2019,term_start_units,4294,4294,0
+zone mart vs county zone mart,AO 2019,earned_unit_years,4211.38082188,4211.38082188,0
+zone mart vs county zone mart,AO 2019,earned_premium_proxy_a_usd,2946565.815043,2946565.815043,0
+zone mart vs county zone mart,AO 2019,earned_premium_proxy_b_usd,2979799.099452,2979799.099452,0
+zone mart vs county zone mart,AO 2019,claim_count,70,70,0
+zone mart vs county zone mart,AO 2019,net_building_paid_usd,2141328.35,2141328.35,0
+zone mart vs county zone mart,AO 2019,net_contents_paid_usd,405054.49,405054.49,0
+zone mart vs county zone mart,AO 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2019,total_net_paid_incl_icc_usd,2546382.84,2546382.84,0
+zone mart vs county zone mart,AO 2019,total_net_paid_excl_icc_usd,2546382.84,2546382.84,0
+zone mart vs county zone mart,AO 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2020,policy_transaction_count,7839,7839,0
+zone mart vs county zone mart,AO 2020,insured_units_active,8383,8383,0
+zone mart vs county zone mart,AO 2020,term_start_units,4291,4291,0
+zone mart vs county zone mart,AO 2020,earned_unit_years,4168.78415316,4168.78415316,0
+zone mart vs county zone mart,AO 2020,earned_premium_proxy_a_usd,2936521.785058,2936521.785058,0
+zone mart vs county zone mart,AO 2020,earned_premium_proxy_b_usd,2996933.459458,2996933.459458,0
+zone mart vs county zone mart,AO 2020,claim_count,11,11,0
+zone mart vs county zone mart,AO 2020,net_building_paid_usd,84040.93,84040.93,0
+zone mart vs county zone mart,AO 2020,net_contents_paid_usd,6154.00,6154.00,0
+zone mart vs county zone mart,AO 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2020,total_net_paid_incl_icc_usd,90194.93,90194.93,0
+zone mart vs county zone mart,AO 2020,total_net_paid_excl_icc_usd,90194.93,90194.93,0
+zone mart vs county zone mart,AO 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2021,policy_transaction_count,7631,7631,0
+zone mart vs county zone mart,AO 2021,insured_units_active,8176,8176,0
+zone mart vs county zone mart,AO 2021,term_start_units,4205,4205,0
+zone mart vs county zone mart,AO 2021,earned_unit_years,4078.80547956,4078.80547956,0
+zone mart vs county zone mart,AO 2021,earned_premium_proxy_a_usd,2863153.198229,2863153.198229,0
+zone mart vs county zone mart,AO 2021,earned_premium_proxy_b_usd,2894629.489455,2894629.489455,0
+zone mart vs county zone mart,AO 2021,claim_count,15,15,0
+zone mart vs county zone mart,AO 2021,net_building_paid_usd,101785.62,101785.62,0
+zone mart vs county zone mart,AO 2021,net_contents_paid_usd,3911.77,3911.77,0
+zone mart vs county zone mart,AO 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2021,total_net_paid_incl_icc_usd,105697.39,105697.39,0
+zone mart vs county zone mart,AO 2021,total_net_paid_excl_icc_usd,105697.39,105697.39,0
+zone mart vs county zone mart,AO 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2022,policy_transaction_count,7668,7668,0
+zone mart vs county zone mart,AO 2022,insured_units_active,8213,8213,0
+zone mart vs county zone mart,AO 2022,term_start_units,4313,4313,0
+zone mart vs county zone mart,AO 2022,earned_unit_years,4039.50136960,4039.50136960,0
+zone mart vs county zone mart,AO 2022,earned_premium_proxy_a_usd,2790055.336930,2790055.336930,0
+zone mart vs county zone mart,AO 2022,earned_premium_proxy_b_usd,2817153.738381,2817153.738381,0
+zone mart vs county zone mart,AO 2022,claim_count,6,6,0
+zone mart vs county zone mart,AO 2022,net_building_paid_usd,180445.95,180445.95,0
+zone mart vs county zone mart,AO 2022,net_contents_paid_usd,42108.63,42108.63,0
+zone mart vs county zone mart,AO 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2022,total_net_paid_incl_icc_usd,222554.58,222554.58,0
+zone mart vs county zone mart,AO 2022,total_net_paid_excl_icc_usd,222554.58,222554.58,0
+zone mart vs county zone mart,AO 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2023,policy_transaction_count,7848,7848,0
+zone mart vs county zone mart,AO 2023,insured_units_active,8393,8393,0
+zone mart vs county zone mart,AO 2023,term_start_units,4295,4295,0
+zone mart vs county zone mart,AO 2023,earned_unit_years,4215.24657560,4215.24657560,0
+zone mart vs county zone mart,AO 2023,earned_premium_proxy_a_usd,2887788.492986,2887788.492986,0
+zone mart vs county zone mart,AO 2023,earned_premium_proxy_b_usd,2927463.778476,2927463.778476,0
+zone mart vs county zone mart,AO 2023,claim_count,5,5,0
+zone mart vs county zone mart,AO 2023,net_building_paid_usd,6315.03,6315.03,0
+zone mart vs county zone mart,AO 2023,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2023,total_net_paid_incl_icc_usd,6315.03,6315.03,0
+zone mart vs county zone mart,AO 2023,total_net_paid_excl_icc_usd,6315.03,6315.03,0
+zone mart vs county zone mart,AO 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2024,policy_transaction_count,7889,7889,0
+zone mart vs county zone mart,AO 2024,insured_units_active,8435,8435,0
+zone mart vs county zone mart,AO 2024,term_start_units,4304,4304,0
+zone mart vs county zone mart,AO 2024,earned_unit_years,4204.54918063,4204.54918063,0
+zone mart vs county zone mart,AO 2024,earned_premium_proxy_a_usd,3161951.444713,3161951.444713,0
+zone mart vs county zone mart,AO 2024,earned_premium_proxy_b_usd,3187252.883679,3187252.883679,0
+zone mart vs county zone mart,AO 2024,claim_count,39,39,0
+zone mart vs county zone mart,AO 2024,net_building_paid_usd,1495840.13,1495840.13,0
+zone mart vs county zone mart,AO 2024,net_contents_paid_usd,234880.00,234880.00,0
+zone mart vs county zone mart,AO 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2024,total_net_paid_incl_icc_usd,1730720.13,1730720.13,0
+zone mart vs county zone mart,AO 2024,total_net_paid_excl_icc_usd,1730720.13,1730720.13,0
+zone mart vs county zone mart,AO 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2025,policy_transaction_count,7821,7821,0
+zone mart vs county zone mart,AO 2025,insured_units_active,8367,8367,0
+zone mart vs county zone mart,AO 2025,term_start_units,4203,4203,0
+zone mart vs county zone mart,AO 2025,earned_unit_years,4157.92602730,4157.92602730,0
+zone mart vs county zone mart,AO 2025,earned_premium_proxy_a_usd,3273139.205013,3273139.205013,0
+zone mart vs county zone mart,AO 2025,earned_premium_proxy_b_usd,3301477.320131,3301477.320131,0
+zone mart vs county zone mart,AO 2025,claim_count,13,13,0
+zone mart vs county zone mart,AO 2025,net_building_paid_usd,473374.49,473374.49,0
+zone mart vs county zone mart,AO 2025,net_contents_paid_usd,140875.18,140875.18,0
+zone mart vs county zone mart,AO 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AO 2025,total_net_paid_incl_icc_usd,614249.67,614249.67,0
+zone mart vs county zone mart,AO 2025,total_net_paid_excl_icc_usd,614249.67,614249.67,0
+zone mart vs county zone mart,AO 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AO 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2015,policy_transaction_count,2,2,0
+zone mart vs county zone mart,AR 2015,insured_units_active,2,2,0
+zone mart vs county zone mart,AR 2015,term_start_units,1,1,0
+zone mart vs county zone mart,AR 2015,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,AR 2015,earned_premium_proxy_a_usd,1067.372310,1067.372310,0
+zone mart vs county zone mart,AR 2015,earned_premium_proxy_b_usd,1067.372310,1067.372310,0
+zone mart vs county zone mart,AR 2015,claim_count,0,0,0
+zone mart vs county zone mart,AR 2015,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2015,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2015,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2015,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2016,policy_transaction_count,2,2,0
+zone mart vs county zone mart,AR 2016,insured_units_active,2,2,0
+zone mart vs county zone mart,AR 2016,term_start_units,1,1,0
+zone mart vs county zone mart,AR 2016,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,AR 2016,earned_premium_proxy_a_usd,1049.208511,1049.208511,0
+zone mart vs county zone mart,AR 2016,earned_premium_proxy_b_usd,1049.208511,1049.208511,0
+zone mart vs county zone mart,AR 2016,claim_count,1,1,0
+zone mart vs county zone mart,AR 2016,net_building_paid_usd,135535.86,135535.86,0
+zone mart vs county zone mart,AR 2016,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2016,total_net_paid_incl_icc_usd,135535.86,135535.86,0
+zone mart vs county zone mart,AR 2016,total_net_paid_excl_icc_usd,135535.86,135535.86,0
+zone mart vs county zone mart,AR 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2017,policy_transaction_count,1,1,0
+zone mart vs county zone mart,AR 2017,insured_units_active,1,1,0
+zone mart vs county zone mart,AR 2017,term_start_units,0,0,0
+zone mart vs county zone mart,AR 2017,earned_unit_years,0.18630137,0.18630137,0
+zone mart vs county zone mart,AR 2017,earned_premium_proxy_a_usd,194.684932,194.684932,0
+zone mart vs county zone mart,AR 2017,earned_premium_proxy_b_usd,194.684932,194.684932,0
+zone mart vs county zone mart,AR 2017,claim_count,0,0,0
+zone mart vs county zone mart,AR 2017,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2017,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2017,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2017,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2017,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2017,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2017,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2018,policy_transaction_count,1,1,0
+zone mart vs county zone mart,AR 2018,insured_units_active,1,1,0
+zone mart vs county zone mart,AR 2018,term_start_units,1,1,0
+zone mart vs county zone mart,AR 2018,earned_unit_years,0.53424658,0.53424658,0
+zone mart vs county zone mart,AR 2018,earned_premium_proxy_a_usd,108.452055,108.452055,0
+zone mart vs county zone mart,AR 2018,earned_premium_proxy_b_usd,108.452055,108.452055,0
+zone mart vs county zone mart,AR 2018,claim_count,0,0,0
+zone mart vs county zone mart,AR 2018,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2018,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2018,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2018,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2019,policy_transaction_count,2,2,0
+zone mart vs county zone mart,AR 2019,insured_units_active,2,2,0
+zone mart vs county zone mart,AR 2019,term_start_units,1,1,0
+zone mart vs county zone mart,AR 2019,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,AR 2019,earned_premium_proxy_a_usd,228.810240,228.810240,0
+zone mart vs county zone mart,AR 2019,earned_premium_proxy_b_usd,228.810240,228.810240,0
+zone mart vs county zone mart,AR 2019,claim_count,0,0,0
+zone mart vs county zone mart,AR 2019,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2019,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2019,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2019,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2020,policy_transaction_count,2,2,0
+zone mart vs county zone mart,AR 2020,insured_units_active,2,2,0
+zone mart vs county zone mart,AR 2020,term_start_units,1,1,0
+zone mart vs county zone mart,AR 2020,earned_unit_years,0.81693989,0.81693989,0
+zone mart vs county zone mart,AR 2020,earned_premium_proxy_a_usd,255.907568,255.907568,0
+zone mart vs county zone mart,AR 2020,earned_premium_proxy_b_usd,414.396529,414.396529,0
+zone mart vs county zone mart,AR 2020,claim_count,0,0,0
+zone mart vs county zone mart,AR 2020,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2020,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2020,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2020,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2021,policy_transaction_count,1,1,0
+zone mart vs county zone mart,AR 2021,insured_units_active,1,1,0
+zone mart vs county zone mart,AR 2021,term_start_units,0,0,0
+zone mart vs county zone mart,AR 2021,earned_unit_years,0.11506849,0.11506849,0
+zone mart vs county zone mart,AR 2021,earned_premium_proxy_a_usd,45.336986,45.336986,0
+zone mart vs county zone mart,AR 2021,earned_premium_proxy_b_usd,97.341176,97.341176,0
+zone mart vs county zone mart,AR 2021,claim_count,0,0,0
+zone mart vs county zone mart,AR 2021,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2021,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2021,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2021,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,AR 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,AR 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2015,policy_transaction_count,130,130,0
+zone mart vs county zone mart,D 2015,insured_units_active,130,130,0
+zone mart vs county zone mart,D 2015,term_start_units,62,62,0
+zone mart vs county zone mart,D 2015,earned_unit_years,65.48767124,65.48767124,0
+zone mart vs county zone mart,D 2015,earned_premium_proxy_a_usd,79274.490254,79274.490254,0
+zone mart vs county zone mart,D 2015,earned_premium_proxy_b_usd,81098.695591,81098.695591,0
+zone mart vs county zone mart,D 2015,claim_count,1,1,0
+zone mart vs county zone mart,D 2015,net_building_paid_usd,56750.10,56750.10,0
+zone mart vs county zone mart,D 2015,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2015,total_net_paid_incl_icc_usd,56750.10,56750.10,0
+zone mart vs county zone mart,D 2015,total_net_paid_excl_icc_usd,56750.10,56750.10,0
+zone mart vs county zone mart,D 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2016,policy_transaction_count,115,115,0
+zone mart vs county zone mart,D 2016,insured_units_active,115,115,0
+zone mart vs county zone mart,D 2016,term_start_units,58,58,0
+zone mart vs county zone mart,D 2016,earned_unit_years,55.01639345,55.01639345,0
+zone mart vs county zone mart,D 2016,earned_premium_proxy_a_usd,72965.693991,72965.693991,0
+zone mart vs county zone mart,D 2016,earned_premium_proxy_b_usd,74093.346648,74093.346648,0
+zone mart vs county zone mart,D 2016,claim_count,17,17,0
+zone mart vs county zone mart,D 2016,net_building_paid_usd,1191263.52,1191263.52,0
+zone mart vs county zone mart,D 2016,net_contents_paid_usd,269456.08,269456.08,0
+zone mart vs county zone mart,D 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2016,total_net_paid_incl_icc_usd,1460719.60,1460719.60,0
+zone mart vs county zone mart,D 2016,total_net_paid_excl_icc_usd,1460719.60,1460719.60,0
+zone mart vs county zone mart,D 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2017,policy_transaction_count,104,104,0
+zone mart vs county zone mart,D 2017,insured_units_active,104,104,0
+zone mart vs county zone mart,D 2017,term_start_units,52,52,0
+zone mart vs county zone mart,D 2017,earned_unit_years,51.23561645,51.23561645,0
+zone mart vs county zone mart,D 2017,earned_premium_proxy_a_usd,75092.075765,75092.075765,0
+zone mart vs county zone mart,D 2017,earned_premium_proxy_b_usd,80310.936556,80310.936556,0
+zone mart vs county zone mart,D 2017,claim_count,23,23,0
+zone mart vs county zone mart,D 2017,net_building_paid_usd,2806313.28,2806313.28,0
+zone mart vs county zone mart,D 2017,net_contents_paid_usd,698361.07,698361.07,0
+zone mart vs county zone mart,D 2017,net_icc_paid_usd,90000.00,90000.00,0
+zone mart vs county zone mart,D 2017,total_net_paid_incl_icc_usd,3594674.35,3594674.35,0
+zone mart vs county zone mart,D 2017,total_net_paid_excl_icc_usd,3504674.35,3504674.35,0
+zone mart vs county zone mart,D 2017,harvey_claim_count,23,23,0
+zone mart vs county zone mart,D 2017,harvey_net_paid_usd,3594674.35,3594674.35,0
+zone mart vs county zone mart,D 2018,policy_transaction_count,78,78,0
+zone mart vs county zone mart,D 2018,insured_units_active,78,78,0
+zone mart vs county zone mart,D 2018,term_start_units,33,33,0
+zone mart vs county zone mart,D 2018,earned_unit_years,37.74520547,37.74520547,0
+zone mart vs county zone mart,D 2018,earned_premium_proxy_a_usd,62415.216438,62415.216438,0
+zone mart vs county zone mart,D 2018,earned_premium_proxy_b_usd,66158.979107,66158.979107,0
+zone mart vs county zone mart,D 2018,claim_count,0,0,0
+zone mart vs county zone mart,D 2018,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2018,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2018,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2018,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2019,policy_transaction_count,55,55,0
+zone mart vs county zone mart,D 2019,insured_units_active,55,55,0
+zone mart vs county zone mart,D 2019,term_start_units,28,28,0
+zone mart vs county zone mart,D 2019,earned_unit_years,27.79726025,27.79726025,0
+zone mart vs county zone mart,D 2019,earned_premium_proxy_a_usd,46588.036756,46588.036756,0
+zone mart vs county zone mart,D 2019,earned_premium_proxy_b_usd,46813.859981,46813.859981,0
+zone mart vs county zone mart,D 2019,claim_count,0,0,0
+zone mart vs county zone mart,D 2019,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2019,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2019,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2019,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2020,policy_transaction_count,51,51,0
+zone mart vs county zone mart,D 2020,insured_units_active,51,51,0
+zone mart vs county zone mart,D 2020,term_start_units,28,28,0
+zone mart vs county zone mart,D 2020,earned_unit_years,27.03825136,27.03825136,0
+zone mart vs county zone mart,D 2020,earned_premium_proxy_a_usd,50581.306594,50581.306594,0
+zone mart vs county zone mart,D 2020,earned_premium_proxy_b_usd,51696.512655,51696.512655,0
+zone mart vs county zone mart,D 2020,claim_count,0,0,0
+zone mart vs county zone mart,D 2020,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2020,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2020,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2020,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2021,policy_transaction_count,48,48,0
+zone mart vs county zone mart,D 2021,insured_units_active,48,48,0
+zone mart vs county zone mart,D 2021,term_start_units,24,24,0
+zone mart vs county zone mart,D 2021,earned_unit_years,22.56712329,22.56712329,0
+zone mart vs county zone mart,D 2021,earned_premium_proxy_a_usd,37499.744337,37499.744337,0
+zone mart vs county zone mart,D 2021,earned_premium_proxy_b_usd,39217.659006,39217.659006,0
+zone mart vs county zone mart,D 2021,claim_count,0,0,0
+zone mart vs county zone mart,D 2021,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2021,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2021,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2021,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2022,policy_transaction_count,32,32,0
+zone mart vs county zone mart,D 2022,insured_units_active,32,32,0
+zone mart vs county zone mart,D 2022,term_start_units,12,12,0
+zone mart vs county zone mart,D 2022,earned_unit_years,14.84383561,14.84383561,0
+zone mart vs county zone mart,D 2022,earned_premium_proxy_a_usd,18810.882192,18810.882192,0
+zone mart vs county zone mart,D 2022,earned_premium_proxy_b_usd,18922.593017,18922.593017,0
+zone mart vs county zone mart,D 2022,claim_count,0,0,0
+zone mart vs county zone mart,D 2022,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2022,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2022,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2022,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2023,policy_transaction_count,19,19,0
+zone mart vs county zone mart,D 2023,insured_units_active,19,19,0
+zone mart vs county zone mart,D 2023,term_start_units,8,8,0
+zone mart vs county zone mart,D 2023,earned_unit_years,9.96164384,9.96164384,0
+zone mart vs county zone mart,D 2023,earned_premium_proxy_a_usd,8058.082993,8058.082993,0
+zone mart vs county zone mart,D 2023,earned_premium_proxy_b_usd,8058.082993,8058.082993,0
+zone mart vs county zone mart,D 2023,claim_count,0,0,0
+zone mart vs county zone mart,D 2023,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2023,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2023,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2023,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2024,policy_transaction_count,18,18,0
+zone mart vs county zone mart,D 2024,insured_units_active,18,18,0
+zone mart vs county zone mart,D 2024,term_start_units,10,10,0
+zone mart vs county zone mart,D 2024,earned_unit_years,9.19672132,9.19672132,0
+zone mart vs county zone mart,D 2024,earned_premium_proxy_a_usd,5748.366322,5748.366322,0
+zone mart vs county zone mart,D 2024,earned_premium_proxy_b_usd,5748.366322,5748.366322,0
+zone mart vs county zone mart,D 2024,claim_count,1,1,0
+zone mart vs county zone mart,D 2024,net_building_paid_usd,35000.00,35000.00,0
+zone mart vs county zone mart,D 2024,net_contents_paid_usd,10000.00,10000.00,0
+zone mart vs county zone mart,D 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2024,total_net_paid_incl_icc_usd,45000.00,45000.00,0
+zone mart vs county zone mart,D 2024,total_net_paid_excl_icc_usd,45000.00,45000.00,0
+zone mart vs county zone mart,D 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2025,policy_transaction_count,25,25,0
+zone mart vs county zone mart,D 2025,insured_units_active,25,25,0
+zone mart vs county zone mart,D 2025,term_start_units,15,15,0
+zone mart vs county zone mart,D 2025,earned_unit_years,12.48219178,12.48219178,0
+zone mart vs county zone mart,D 2025,earned_premium_proxy_a_usd,12587.799999,12587.799999,0
+zone mart vs county zone mart,D 2025,earned_premium_proxy_b_usd,14083.797259,14083.797259,0
+zone mart vs county zone mart,D 2025,claim_count,0,0,0
+zone mart vs county zone mart,D 2025,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2025,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2025,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2025,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,D 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,D 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2015,policy_transaction_count,676,676,0
+zone mart vs county zone mart,Unknown 2015,insured_units_active,676,676,0
+zone mart vs county zone mart,Unknown 2015,term_start_units,544,544,0
+zone mart vs county zone mart,Unknown 2015,earned_unit_years,253.54246452,253.54246452,0
+zone mart vs county zone mart,Unknown 2015,earned_premium_proxy_a_usd,83631.621887,83631.621887,0
+zone mart vs county zone mart,Unknown 2015,earned_premium_proxy_b_usd,85001.430475,85001.430475,0
+zone mart vs county zone mart,Unknown 2015,claim_count,57,57,0
+zone mart vs county zone mart,Unknown 2015,net_building_paid_usd,906292.92,906292.92,0
+zone mart vs county zone mart,Unknown 2015,net_contents_paid_usd,131088.40,131088.40,0
+zone mart vs county zone mart,Unknown 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2015,total_net_paid_incl_icc_usd,1037381.32,1037381.32,0
+zone mart vs county zone mart,Unknown 2015,total_net_paid_excl_icc_usd,1037381.32,1037381.32,0
+zone mart vs county zone mart,Unknown 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2016,policy_transaction_count,2693,2693,0
+zone mart vs county zone mart,Unknown 2016,insured_units_active,2693,2693,0
+zone mart vs county zone mart,Unknown 2016,term_start_units,2219,2219,0
+zone mart vs county zone mart,Unknown 2016,earned_unit_years,1641.99999747,1641.99999747,0
+zone mart vs county zone mart,Unknown 2016,earned_premium_proxy_a_usd,381362.209029,381362.209029,0
+zone mart vs county zone mart,Unknown 2016,earned_premium_proxy_b_usd,382647.339837,382647.339837,0
+zone mart vs county zone mart,Unknown 2016,claim_count,143,143,0
+zone mart vs county zone mart,Unknown 2016,net_building_paid_usd,2435297.96,2435297.96,0
+zone mart vs county zone mart,Unknown 2016,net_contents_paid_usd,317203.26,317203.26,0
+zone mart vs county zone mart,Unknown 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2016,total_net_paid_incl_icc_usd,2752501.22,2752501.22,0
+zone mart vs county zone mart,Unknown 2016,total_net_paid_excl_icc_usd,2752501.22,2752501.22,0
+zone mart vs county zone mart,Unknown 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2017,policy_transaction_count,6496,6496,0
+zone mart vs county zone mart,Unknown 2017,insured_units_active,6496,6496,0
+zone mart vs county zone mart,Unknown 2017,term_start_units,4110,4110,0
+zone mart vs county zone mart,Unknown 2017,earned_unit_years,3074.43014488,3074.43014488,0
+zone mart vs county zone mart,Unknown 2017,earned_premium_proxy_a_usd,680501.157688,680501.157688,0
+zone mart vs county zone mart,Unknown 2017,earned_premium_proxy_b_usd,681100.105161,681100.105161,0
+zone mart vs county zone mart,Unknown 2017,claim_count,959,959,0
+zone mart vs county zone mart,Unknown 2017,net_building_paid_usd,22953174.23,22953174.23,0
+zone mart vs county zone mart,Unknown 2017,net_contents_paid_usd,2393700.86,2393700.86,0
+zone mart vs county zone mart,Unknown 2017,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2017,total_net_paid_incl_icc_usd,25346875.09,25346875.09,0
+zone mart vs county zone mart,Unknown 2017,total_net_paid_excl_icc_usd,25346875.09,25346875.09,0
+zone mart vs county zone mart,Unknown 2017,harvey_claim_count,944,944,0
+zone mart vs county zone mart,Unknown 2017,harvey_net_paid_usd,25153131.32,25153131.32,0
+zone mart vs county zone mart,Unknown 2018,policy_transaction_count,6467,6467,0
+zone mart vs county zone mart,Unknown 2018,insured_units_active,6467,6467,0
+zone mart vs county zone mart,Unknown 2018,term_start_units,121,121,0
+zone mart vs county zone mart,Unknown 2018,earned_unit_years,6060.20273712,6060.20273712,0
+zone mart vs county zone mart,Unknown 2018,earned_premium_proxy_a_usd,1293911.917814,1293911.917814,0
+zone mart vs county zone mart,Unknown 2018,earned_premium_proxy_b_usd,1294986.683181,1294986.683181,0
+zone mart vs county zone mart,Unknown 2018,claim_count,86,86,0
+zone mart vs county zone mart,Unknown 2018,net_building_paid_usd,1838999.62,1838999.62,0
+zone mart vs county zone mart,Unknown 2018,net_contents_paid_usd,207127.70,207127.70,0
+zone mart vs county zone mart,Unknown 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2018,total_net_paid_incl_icc_usd,2046127.32,2046127.32,0
+zone mart vs county zone mart,Unknown 2018,total_net_paid_excl_icc_usd,2046127.32,2046127.32,0
+zone mart vs county zone mart,Unknown 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2019,policy_transaction_count,5749,5749,0
+zone mart vs county zone mart,Unknown 2019,insured_units_active,5749,5749,0
+zone mart vs county zone mart,Unknown 2019,term_start_units,100,100,0
+zone mart vs county zone mart,Unknown 2019,earned_unit_years,4635.05479539,4635.05479539,0
+zone mart vs county zone mart,Unknown 2019,earned_premium_proxy_a_usd,983376.466747,983376.466747,0
+zone mart vs county zone mart,Unknown 2019,earned_premium_proxy_b_usd,983673.195275,983673.195275,0
+zone mart vs county zone mart,Unknown 2019,claim_count,291,291,0
+zone mart vs county zone mart,Unknown 2019,net_building_paid_usd,7683027.78,7683027.78,0
+zone mart vs county zone mart,Unknown 2019,net_contents_paid_usd,1398281.82,1398281.82,0
+zone mart vs county zone mart,Unknown 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2019,total_net_paid_incl_icc_usd,9081309.60,9081309.60,0
+zone mart vs county zone mart,Unknown 2019,total_net_paid_excl_icc_usd,9081309.60,9081309.60,0
+zone mart vs county zone mart,Unknown 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2020,policy_transaction_count,3885,3885,0
+zone mart vs county zone mart,Unknown 2020,insured_units_active,3885,3885,0
+zone mart vs county zone mart,Unknown 2020,term_start_units,85,85,0
+zone mart vs county zone mart,Unknown 2020,earned_unit_years,3098.51092961,3098.51092961,0
+zone mart vs county zone mart,Unknown 2020,earned_premium_proxy_a_usd,665843.757608,665843.757608,0
+zone mart vs county zone mart,Unknown 2020,earned_premium_proxy_b_usd,666359.092986,666359.092986,0
+zone mart vs county zone mart,Unknown 2020,claim_count,16,16,0
+zone mart vs county zone mart,Unknown 2020,net_building_paid_usd,76267.68,76267.68,0
+zone mart vs county zone mart,Unknown 2020,net_contents_paid_usd,1243.57,1243.57,0
+zone mart vs county zone mart,Unknown 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2020,total_net_paid_incl_icc_usd,77511.25,77511.25,0
+zone mart vs county zone mart,Unknown 2020,total_net_paid_excl_icc_usd,77511.25,77511.25,0
+zone mart vs county zone mart,Unknown 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2021,policy_transaction_count,153,153,0
+zone mart vs county zone mart,Unknown 2021,insured_units_active,153,153,0
+zone mart vs county zone mart,Unknown 2021,term_start_units,79,79,0
+zone mart vs county zone mart,Unknown 2021,earned_unit_years,80.36438355,80.36438355,0
+zone mart vs county zone mart,Unknown 2021,earned_premium_proxy_a_usd,45894.152632,45894.152632,0
+zone mart vs county zone mart,Unknown 2021,earned_premium_proxy_b_usd,46113.674280,46113.674280,0
+zone mart vs county zone mart,Unknown 2021,claim_count,1,1,0
+zone mart vs county zone mart,Unknown 2021,net_building_paid_usd,28150.31,28150.31,0
+zone mart vs county zone mart,Unknown 2021,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2021,total_net_paid_incl_icc_usd,28150.31,28150.31,0
+zone mart vs county zone mart,Unknown 2021,total_net_paid_excl_icc_usd,28150.31,28150.31,0
+zone mart vs county zone mart,Unknown 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2022,policy_transaction_count,138,138,0
+zone mart vs county zone mart,Unknown 2022,insured_units_active,138,138,0
+zone mart vs county zone mart,Unknown 2022,term_start_units,73,73,0
+zone mart vs county zone mart,Unknown 2022,earned_unit_years,71.76986305,71.76986305,0
+zone mart vs county zone mart,Unknown 2022,earned_premium_proxy_a_usd,34628.917749,34628.917749,0
+zone mart vs county zone mart,Unknown 2022,earned_premium_proxy_b_usd,34945.650669,34945.650669,0
+zone mart vs county zone mart,Unknown 2022,claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2022,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2022,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2022,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2022,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2023,policy_transaction_count,126,126,0
+zone mart vs county zone mart,Unknown 2023,insured_units_active,126,126,0
+zone mart vs county zone mart,Unknown 2023,term_start_units,62,62,0
+zone mart vs county zone mart,Unknown 2023,earned_unit_years,62.29041097,62.29041097,0
+zone mart vs county zone mart,Unknown 2023,earned_premium_proxy_a_usd,21711.543263,21711.543263,0
+zone mart vs county zone mart,Unknown 2023,earned_premium_proxy_b_usd,21826.106234,21826.106234,0
+zone mart vs county zone mart,Unknown 2023,claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2023,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2023,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2023,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2023,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2024,policy_transaction_count,140,140,0
+zone mart vs county zone mart,Unknown 2024,insured_units_active,140,140,0
+zone mart vs county zone mart,Unknown 2024,term_start_units,79,79,0
+zone mart vs county zone mart,Unknown 2024,earned_unit_years,65.59562842,65.59562842,0
+zone mart vs county zone mart,Unknown 2024,earned_premium_proxy_a_usd,21566.198256,21566.198256,0
+zone mart vs county zone mart,Unknown 2024,earned_premium_proxy_b_usd,22103.725578,22103.725578,0
+zone mart vs county zone mart,Unknown 2024,claim_count,7,7,0
+zone mart vs county zone mart,Unknown 2024,net_building_paid_usd,184653.92,184653.92,0
+zone mart vs county zone mart,Unknown 2024,net_contents_paid_usd,29040.74,29040.74,0
+zone mart vs county zone mart,Unknown 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2024,total_net_paid_incl_icc_usd,213694.66,213694.66,0
+zone mart vs county zone mart,Unknown 2024,total_net_paid_excl_icc_usd,213694.66,213694.66,0
+zone mart vs county zone mart,Unknown 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2025,policy_transaction_count,148,148,0
+zone mart vs county zone mart,Unknown 2025,insured_units_active,148,148,0
+zone mart vs county zone mart,Unknown 2025,term_start_units,72,72,0
+zone mart vs county zone mart,Unknown 2025,earned_unit_years,75.40000000,75.40000000,0
+zone mart vs county zone mart,Unknown 2025,earned_premium_proxy_a_usd,28108.189363,28108.189363,0
+zone mart vs county zone mart,Unknown 2025,earned_premium_proxy_b_usd,28460.671555,28460.671555,0
+zone mart vs county zone mart,Unknown 2025,claim_count,1,1,0
+zone mart vs county zone mart,Unknown 2025,net_building_paid_usd,16738.20,16738.20,0
+zone mart vs county zone mart,Unknown 2025,net_contents_paid_usd,1818.96,1818.96,0
+zone mart vs county zone mart,Unknown 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,Unknown 2025,total_net_paid_incl_icc_usd,18557.16,18557.16,0
+zone mart vs county zone mart,Unknown 2025,total_net_paid_excl_icc_usd,18557.16,18557.16,0
+zone mart vs county zone mart,Unknown 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,Unknown 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2015,policy_transaction_count,2,2,0
+zone mart vs county zone mart,V 2015,insured_units_active,2,2,0
+zone mart vs county zone mart,V 2015,term_start_units,1,1,0
+zone mart vs county zone mart,V 2015,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,V 2015,earned_premium_proxy_a_usd,498.554585,498.554585,0
+zone mart vs county zone mart,V 2015,earned_premium_proxy_b_usd,498.554585,498.554585,0
+zone mart vs county zone mart,V 2015,claim_count,0,0,0
+zone mart vs county zone mart,V 2015,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2015,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2015,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2015,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2016,policy_transaction_count,2,2,0
+zone mart vs county zone mart,V 2016,insured_units_active,2,2,0
+zone mart vs county zone mart,V 2016,term_start_units,1,1,0
+zone mart vs county zone mart,V 2016,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,V 2016,earned_premium_proxy_a_usd,519.270072,519.270072,0
+zone mart vs county zone mart,V 2016,earned_premium_proxy_b_usd,519.270072,519.270072,0
+zone mart vs county zone mart,V 2016,claim_count,0,0,0
+zone mart vs county zone mart,V 2016,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2016,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2016,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2016,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2016,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2017,policy_transaction_count,2,2,0
+zone mart vs county zone mart,V 2017,insured_units_active,2,2,0
+zone mart vs county zone mart,V 2017,term_start_units,1,1,0
+zone mart vs county zone mart,V 2017,earned_unit_years,1.00000000,1.00000000,0
+zone mart vs county zone mart,V 2017,earned_premium_proxy_a_usd,546.194521,546.194521,0
+zone mart vs county zone mart,V 2017,earned_premium_proxy_b_usd,546.194521,546.194521,0
+zone mart vs county zone mart,V 2017,claim_count,0,0,0
+zone mart vs county zone mart,V 2017,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2017,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2017,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2017,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2017,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2017,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2017,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2018,policy_transaction_count,9,9,0
+zone mart vs county zone mart,V 2018,insured_units_active,9,9,0
+zone mart vs county zone mart,V 2018,term_start_units,10,10,0
+zone mart vs county zone mart,V 2018,earned_unit_years,7.55342465,7.55342465,0
+zone mart vs county zone mart,V 2018,earned_premium_proxy_a_usd,1998.336057,1998.336057,0
+zone mart vs county zone mart,V 2018,earned_premium_proxy_b_usd,1998.336057,1998.336057,0
+zone mart vs county zone mart,V 2018,claim_count,0,0,0
+zone mart vs county zone mart,V 2018,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2018,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2018,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2018,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2019,policy_transaction_count,12,12,0
+zone mart vs county zone mart,V 2019,insured_units_active,12,12,0
+zone mart vs county zone mart,V 2019,term_start_units,4,4,0
+zone mart vs county zone mart,V 2019,earned_unit_years,9.08767123,9.08767123,0
+zone mart vs county zone mart,V 2019,earned_premium_proxy_a_usd,2578.230202,2578.230202,0
+zone mart vs county zone mart,V 2019,earned_premium_proxy_b_usd,2578.230202,2578.230202,0
+zone mart vs county zone mart,V 2019,claim_count,0,0,0
+zone mart vs county zone mart,V 2019,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2019,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2019,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2019,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2020,policy_transaction_count,12,12,0
+zone mart vs county zone mart,V 2020,insured_units_active,12,12,0
+zone mart vs county zone mart,V 2020,term_start_units,2,2,0
+zone mart vs county zone mart,V 2020,earned_unit_years,9.11748634,9.11748634,0
+zone mart vs county zone mart,V 2020,earned_premium_proxy_a_usd,3226.493754,3226.493754,0
+zone mart vs county zone mart,V 2020,earned_premium_proxy_b_usd,3226.493754,3226.493754,0
+zone mart vs county zone mart,V 2020,claim_count,0,0,0
+zone mart vs county zone mart,V 2020,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2020,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2020,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2020,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2021,policy_transaction_count,3,3,0
+zone mart vs county zone mart,V 2021,insured_units_active,3,3,0
+zone mart vs county zone mart,V 2021,term_start_units,1,1,0
+zone mart vs county zone mart,V 2021,earned_unit_years,2.00000000,2.00000000,0
+zone mart vs county zone mart,V 2021,earned_premium_proxy_a_usd,1425.239938,1425.239938,0
+zone mart vs county zone mart,V 2021,earned_premium_proxy_b_usd,1425.239938,1425.239938,0
+zone mart vs county zone mart,V 2021,claim_count,0,0,0
+zone mart vs county zone mart,V 2021,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2021,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2021,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2021,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2022,policy_transaction_count,3,3,0
+zone mart vs county zone mart,V 2022,insured_units_active,3,3,0
+zone mart vs county zone mart,V 2022,term_start_units,1,1,0
+zone mart vs county zone mart,V 2022,earned_unit_years,1.92054795,1.92054795,0
+zone mart vs county zone mart,V 2022,earned_premium_proxy_a_usd,1312.363063,1312.363063,0
+zone mart vs county zone mart,V 2022,earned_premium_proxy_b_usd,1312.363063,1312.363063,0
+zone mart vs county zone mart,V 2022,claim_count,0,0,0
+zone mart vs county zone mart,V 2022,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2022,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2022,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2022,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2023,policy_transaction_count,1,1,0
+zone mart vs county zone mart,V 2023,insured_units_active,1,1,0
+zone mart vs county zone mart,V 2023,term_start_units,1,1,0
+zone mart vs county zone mart,V 2023,earned_unit_years,0.85479452,0.85479452,0
+zone mart vs county zone mart,V 2023,earned_premium_proxy_a_usd,204.295890,204.295890,0
+zone mart vs county zone mart,V 2023,earned_premium_proxy_b_usd,204.295890,204.295890,0
+zone mart vs county zone mart,V 2023,claim_count,0,0,0
+zone mart vs county zone mart,V 2023,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2023,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2023,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2023,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2024,policy_transaction_count,24,24,0
+zone mart vs county zone mart,V 2024,insured_units_active,24,24,0
+zone mart vs county zone mart,V 2024,term_start_units,24,24,0
+zone mart vs county zone mart,V 2024,earned_unit_years,5.88524592,5.88524592,0
+zone mart vs county zone mart,V 2024,earned_premium_proxy_a_usd,4797.480629,4797.480629,0
+zone mart vs county zone mart,V 2024,earned_premium_proxy_b_usd,4797.480629,4797.480629,0
+zone mart vs county zone mart,V 2024,claim_count,0,0,0
+zone mart vs county zone mart,V 2024,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2024,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2024,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2024,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2025,policy_transaction_count,27,27,0
+zone mart vs county zone mart,V 2025,insured_units_active,27,27,0
+zone mart vs county zone mart,V 2025,term_start_units,3,3,0
+zone mart vs county zone mart,V 2025,earned_unit_years,26.14520548,26.14520548,0
+zone mart vs county zone mart,V 2025,earned_premium_proxy_a_usd,21822.652494,21822.652494,0
+zone mart vs county zone mart,V 2025,earned_premium_proxy_b_usd,21822.652494,21822.652494,0
+zone mart vs county zone mart,V 2025,claim_count,0,0,0
+zone mart vs county zone mart,V 2025,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2025,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2025,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2025,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,V 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,V 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2015,policy_transaction_count,15004,15004,0
+zone mart vs county zone mart,VE 2015,insured_units_active,19283,19283,0
+zone mart vs county zone mart,VE 2015,term_start_units,9748,9748,0
+zone mart vs county zone mart,VE 2015,earned_unit_years,9546.56712328,9546.56712328,0
+zone mart vs county zone mart,VE 2015,earned_premium_proxy_a_usd,23323325.445464,23323325.445464,0
+zone mart vs county zone mart,VE 2015,earned_premium_proxy_b_usd,23837758.255394,23837758.255394,0
+zone mart vs county zone mart,VE 2015,claim_count,25,25,0
+zone mart vs county zone mart,VE 2015,net_building_paid_usd,94851.86,94851.86,0
+zone mart vs county zone mart,VE 2015,net_contents_paid_usd,30323.80,30323.80,0
+zone mart vs county zone mart,VE 2015,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2015,total_net_paid_incl_icc_usd,125175.66,125175.66,0
+zone mart vs county zone mart,VE 2015,total_net_paid_excl_icc_usd,125175.66,125175.66,0
+zone mart vs county zone mart,VE 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2016,policy_transaction_count,14975,14975,0
+zone mart vs county zone mart,VE 2016,insured_units_active,18981,18981,0
+zone mart vs county zone mart,VE 2016,term_start_units,9584,9584,0
+zone mart vs county zone mart,VE 2016,earned_unit_years,9403.81967179,9403.81967179,0
+zone mart vs county zone mart,VE 2016,earned_premium_proxy_a_usd,22533749.454241,22533749.454241,0
+zone mart vs county zone mart,VE 2016,earned_premium_proxy_b_usd,23091213.190796,23091213.190796,0
+zone mart vs county zone mart,VE 2016,claim_count,8,8,0
+zone mart vs county zone mart,VE 2016,net_building_paid_usd,5938.94,5938.94,0
+zone mart vs county zone mart,VE 2016,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2016,net_icc_paid_usd,17720.80,17720.80,0
+zone mart vs county zone mart,VE 2016,total_net_paid_incl_icc_usd,23659.74,23659.74,0
+zone mart vs county zone mart,VE 2016,total_net_paid_excl_icc_usd,5938.94,5938.94,0
+zone mart vs county zone mart,VE 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2017,policy_transaction_count,14902,14902,0
+zone mart vs county zone mart,VE 2017,insured_units_active,18876,18876,0
+zone mart vs county zone mart,VE 2017,term_start_units,9674,9674,0
+zone mart vs county zone mart,VE 2017,earned_unit_years,9383.66849304,9383.66849304,0
+zone mart vs county zone mart,VE 2017,earned_premium_proxy_a_usd,23011704.682881,23011704.682881,0
+zone mart vs county zone mart,VE 2017,earned_premium_proxy_b_usd,23512850.172898,23512850.172898,0
+zone mart vs county zone mart,VE 2017,claim_count,426,426,0
+zone mart vs county zone mart,VE 2017,net_building_paid_usd,5468032.12,5468032.12,0
+zone mart vs county zone mart,VE 2017,net_contents_paid_usd,1049957.12,1049957.12,0
+zone mart vs county zone mart,VE 2017,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2017,total_net_paid_incl_icc_usd,6517989.24,6517989.24,0
+zone mart vs county zone mart,VE 2017,total_net_paid_excl_icc_usd,6517989.24,6517989.24,0
+zone mart vs county zone mart,VE 2017,harvey_claim_count,423,423,0
+zone mart vs county zone mart,VE 2017,harvey_net_paid_usd,6515211.47,6515211.47,0
+zone mart vs county zone mart,VE 2018,policy_transaction_count,14656,14656,0
+zone mart vs county zone mart,VE 2018,insured_units_active,18713,18713,0
+zone mart vs county zone mart,VE 2018,term_start_units,9383,9383,0
+zone mart vs county zone mart,VE 2018,earned_unit_years,9289.63013726,9289.63013726,0
+zone mart vs county zone mart,VE 2018,earned_premium_proxy_a_usd,23439872.331523,23439872.331523,0
+zone mart vs county zone mart,VE 2018,earned_premium_proxy_b_usd,24048360.881133,24048360.881133,0
+zone mart vs county zone mart,VE 2018,claim_count,3,3,0
+zone mart vs county zone mart,VE 2018,net_building_paid_usd,11366.83,11366.83,0
+zone mart vs county zone mart,VE 2018,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2018,total_net_paid_incl_icc_usd,11366.83,11366.83,0
+zone mart vs county zone mart,VE 2018,total_net_paid_excl_icc_usd,11366.83,11366.83,0
+zone mart vs county zone mart,VE 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2019,policy_transaction_count,14128,14128,0
+zone mart vs county zone mart,VE 2019,insured_units_active,18184,18184,0
+zone mart vs county zone mart,VE 2019,term_start_units,9127,9127,0
+zone mart vs county zone mart,VE 2019,earned_unit_years,9023.38904119,9023.38904119,0
+zone mart vs county zone mart,VE 2019,earned_premium_proxy_a_usd,22858629.743080,22858629.743080,0
+zone mart vs county zone mart,VE 2019,earned_premium_proxy_b_usd,23564415.691491,23564415.691491,0
+zone mart vs county zone mart,VE 2019,claim_count,9,9,0
+zone mart vs county zone mart,VE 2019,net_building_paid_usd,144238.46,144238.46,0
+zone mart vs county zone mart,VE 2019,net_contents_paid_usd,65924.49,65924.49,0
+zone mart vs county zone mart,VE 2019,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2019,total_net_paid_incl_icc_usd,210162.95,210162.95,0
+zone mart vs county zone mart,VE 2019,total_net_paid_excl_icc_usd,210162.95,210162.95,0
+zone mart vs county zone mart,VE 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2020,policy_transaction_count,13833,13833,0
+zone mart vs county zone mart,VE 2020,insured_units_active,18008,18008,0
+zone mart vs county zone mart,VE 2020,term_start_units,9255,9255,0
+zone mart vs county zone mart,VE 2020,earned_unit_years,8856.87704903,8856.87704903,0
+zone mart vs county zone mart,VE 2020,earned_premium_proxy_a_usd,21712171.692670,21712171.692670,0
+zone mart vs county zone mart,VE 2020,earned_premium_proxy_b_usd,22473260.555557,22473260.555557,0
+zone mart vs county zone mart,VE 2020,claim_count,104,104,0
+zone mart vs county zone mart,VE 2020,net_building_paid_usd,1219108.01,1219108.01,0
+zone mart vs county zone mart,VE 2020,net_contents_paid_usd,213101.96,213101.96,0
+zone mart vs county zone mart,VE 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2020,total_net_paid_incl_icc_usd,1432209.97,1432209.97,0
+zone mart vs county zone mart,VE 2020,total_net_paid_excl_icc_usd,1432209.97,1432209.97,0
+zone mart vs county zone mart,VE 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2021,policy_transaction_count,14075,14075,0
+zone mart vs county zone mart,VE 2021,insured_units_active,18353,18353,0
+zone mart vs county zone mart,VE 2021,term_start_units,9762,9762,0
+zone mart vs county zone mart,VE 2021,earned_unit_years,8986.85205464,8986.85205464,0
+zone mart vs county zone mart,VE 2021,earned_premium_proxy_a_usd,21590722.338676,21590722.338676,0
+zone mart vs county zone mart,VE 2021,earned_premium_proxy_b_usd,22457974.711998,22457974.711998,0
+zone mart vs county zone mart,VE 2021,claim_count,122,122,0
+zone mart vs county zone mart,VE 2021,net_building_paid_usd,1237834.92,1237834.92,0
+zone mart vs county zone mart,VE 2021,net_contents_paid_usd,107049.91,107049.91,0
+zone mart vs county zone mart,VE 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2021,total_net_paid_incl_icc_usd,1344884.83,1344884.83,0
+zone mart vs county zone mart,VE 2021,total_net_paid_excl_icc_usd,1344884.83,1344884.83,0
+zone mart vs county zone mart,VE 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2022,policy_transaction_count,15616,15616,0
+zone mart vs county zone mart,VE 2022,insured_units_active,20054,20054,0
+zone mart vs county zone mart,VE 2022,term_start_units,11253,11253,0
+zone mart vs county zone mart,VE 2022,earned_unit_years,10037.42465723,10037.42465723,0
+zone mart vs county zone mart,VE 2022,earned_premium_proxy_a_usd,18492962.046587,18492962.046587,0
+zone mart vs county zone mart,VE 2022,earned_premium_proxy_b_usd,18906774.278824,18906774.278824,0
+zone mart vs county zone mart,VE 2022,claim_count,0,0,0
+zone mart vs county zone mart,VE 2022,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2022,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2022,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2022,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2023,policy_transaction_count,17387,17387,0
+zone mart vs county zone mart,VE 2023,insured_units_active,22288,22288,0
+zone mart vs county zone mart,VE 2023,term_start_units,11842,11842,0
+zone mart vs county zone mart,VE 2023,earned_unit_years,11113.74520515,11113.74520515,0
+zone mart vs county zone mart,VE 2023,earned_premium_proxy_a_usd,15439573.292615,15439573.292615,0
+zone mart vs county zone mart,VE 2023,earned_premium_proxy_b_usd,15711669.533574,15711669.533574,0
+zone mart vs county zone mart,VE 2023,claim_count,4,4,0
+zone mart vs county zone mart,VE 2023,net_building_paid_usd,61371.87,61371.87,0
+zone mart vs county zone mart,VE 2023,net_contents_paid_usd,4637.54,4637.54,0
+zone mart vs county zone mart,VE 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2023,total_net_paid_incl_icc_usd,66009.41,66009.41,0
+zone mart vs county zone mart,VE 2023,total_net_paid_excl_icc_usd,66009.41,66009.41,0
+zone mart vs county zone mart,VE 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2024,policy_transaction_count,18163,18163,0
+zone mart vs county zone mart,VE 2024,insured_units_active,23254,23254,0
+zone mart vs county zone mart,VE 2024,term_start_units,11945,11945,0
+zone mart vs county zone mart,VE 2024,earned_unit_years,11558.81420776,11558.81420776,0
+zone mart vs county zone mart,VE 2024,earned_premium_proxy_a_usd,16730181.913299,16730181.913299,0
+zone mart vs county zone mart,VE 2024,earned_premium_proxy_b_usd,17019738.595655,17019738.595655,0
+zone mart vs county zone mart,VE 2024,claim_count,416,416,0
+zone mart vs county zone mart,VE 2024,net_building_paid_usd,4989725.41,4989725.41,0
+zone mart vs county zone mart,VE 2024,net_contents_paid_usd,855113.65,855113.65,0
+zone mart vs county zone mart,VE 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2024,total_net_paid_incl_icc_usd,5844839.06,5844839.06,0
+zone mart vs county zone mart,VE 2024,total_net_paid_excl_icc_usd,5844839.06,5844839.06,0
+zone mart vs county zone mart,VE 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2025,policy_transaction_count,18328,18328,0
+zone mart vs county zone mart,VE 2025,insured_units_active,23196,23196,0
+zone mart vs county zone mart,VE 2025,term_start_units,11696,11696,0
+zone mart vs county zone mart,VE 2025,earned_unit_years,11566.61095906,11566.61095906,0
+zone mart vs county zone mart,VE 2025,earned_premium_proxy_a_usd,17361373.263363,17361373.263363,0
+zone mart vs county zone mart,VE 2025,earned_premium_proxy_b_usd,17613423.361519,17613423.361519,0
+zone mart vs county zone mart,VE 2025,claim_count,1,1,0
+zone mart vs county zone mart,VE 2025,net_building_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2025,net_contents_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2025,total_net_paid_incl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2025,total_net_paid_excl_icc_usd,0.00,0.00,0
+zone mart vs county zone mart,VE 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,VE 2025,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2015,policy_transaction_count,781268,781268,0
+zone mart vs county zone mart,X 2015,insured_units_active,800030,800030,0
+zone mart vs county zone mart,X 2015,term_start_units,400836,400836,0
+zone mart vs county zone mart,X 2015,earned_unit_years,397166.90958195,397166.90958195,0
+zone mart vs county zone mart,X 2015,earned_premium_proxy_a_usd,167194872.830050,167194872.830050,0
+zone mart vs county zone mart,X 2015,earned_premium_proxy_b_usd,169268533.984495,169268533.984495,0
+zone mart vs county zone mart,X 2015,claim_count,6018,6018,0
+zone mart vs county zone mart,X 2015,net_building_paid_usd,163007258.51,163007258.51,0
+zone mart vs county zone mart,X 2015,net_contents_paid_usd,38455410.78,38455410.78,0
+zone mart vs county zone mart,X 2015,net_icc_paid_usd,405384.41,405384.41,0
+zone mart vs county zone mart,X 2015,total_net_paid_incl_icc_usd,201868053.70,201868053.70,0
+zone mart vs county zone mart,X 2015,total_net_paid_excl_icc_usd,201462669.29,201462669.29,0
+zone mart vs county zone mart,X 2015,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2015,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2016,policy_transaction_count,791658,791658,0
+zone mart vs county zone mart,X 2016,insured_units_active,810640,810640,0
+zone mart vs county zone mart,X 2016,term_start_units,423608,423608,0
+zone mart vs county zone mart,X 2016,earned_unit_years,404134.95902972,404134.95902972,0
+zone mart vs county zone mart,X 2016,earned_premium_proxy_a_usd,157872813.775023,157872813.775023,0
+zone mart vs county zone mart,X 2016,earned_premium_proxy_b_usd,159873697.352770,159873697.352770,0
+zone mart vs county zone mart,X 2016,claim_count,6307,6307,0
+zone mart vs county zone mart,X 2016,net_building_paid_usd,222055530.03,222055530.03,0
+zone mart vs county zone mart,X 2016,net_contents_paid_usd,54271712.29,54271712.29,0
+zone mart vs county zone mart,X 2016,net_icc_paid_usd,158267.46,158267.46,0
+zone mart vs county zone mart,X 2016,total_net_paid_incl_icc_usd,276485509.78,276485509.78,0
+zone mart vs county zone mart,X 2016,total_net_paid_excl_icc_usd,276327242.32,276327242.32,0
+zone mart vs county zone mart,X 2016,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2016,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2017,policy_transaction_count,863975,863975,0
+zone mart vs county zone mart,X 2017,insured_units_active,882046,882046,0
+zone mart vs county zone mart,X 2017,term_start_units,473797,473797,0
+zone mart vs county zone mart,X 2017,earned_unit_years,417029.58077841,417029.58077841,0
+zone mart vs county zone mart,X 2017,earned_premium_proxy_a_usd,161002095.327838,161002095.327838,0
+zone mart vs county zone mart,X 2017,earned_premium_proxy_b_usd,163304186.192488,163304186.192488,0
+zone mart vs county zone mart,X 2017,claim_count,49312,49312,0
+zone mart vs county zone mart,X 2017,net_building_paid_usd,3393354005.23,3393354005.23,0
+zone mart vs county zone mart,X 2017,net_contents_paid_usd,1210387155.46,1210387155.46,0
+zone mart vs county zone mart,X 2017,net_icc_paid_usd,1633529.82,1633529.82,0
+zone mart vs county zone mart,X 2017,total_net_paid_incl_icc_usd,4605374690.51,4605374690.51,0
+zone mart vs county zone mart,X 2017,total_net_paid_excl_icc_usd,4603741160.69,4603741160.69,0
+zone mart vs county zone mart,X 2017,harvey_claim_count,48687,48687,0
+zone mart vs county zone mart,X 2017,harvey_net_paid_usd,4592886251.97,4592886251.97,0
+zone mart vs county zone mart,X 2018,policy_transaction_count,993682,993682,0
+zone mart vs county zone mart,X 2018,insured_units_active,1011902,1011902,0
+zone mart vs county zone mart,X 2018,term_start_units,553042,553042,0
+zone mart vs county zone mart,X 2018,earned_unit_years,511271.35069898,511271.35069898,0
+zone mart vs county zone mart,X 2018,earned_premium_proxy_a_usd,195419457.352429,195419457.352429,0
+zone mart vs county zone mart,X 2018,earned_premium_proxy_b_usd,198120595.628834,198120595.628834,0
+zone mart vs county zone mart,X 2018,claim_count,1692,1692,0
+zone mart vs county zone mart,X 2018,net_building_paid_usd,44024335.51,44024335.51,0
+zone mart vs county zone mart,X 2018,net_contents_paid_usd,12037443.09,12037443.09,0
+zone mart vs county zone mart,X 2018,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2018,total_net_paid_incl_icc_usd,56061778.60,56061778.60,0
+zone mart vs county zone mart,X 2018,total_net_paid_excl_icc_usd,56061778.60,56061778.60,0
+zone mart vs county zone mart,X 2018,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2018,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2019,policy_transaction_count,1088317,1088317,0
+zone mart vs county zone mart,X 2019,insured_units_active,1107601,1107601,0
+zone mart vs county zone mart,X 2019,term_start_units,569626,569626,0
+zone mart vs county zone mart,X 2019,earned_unit_years,550787.61918061,550787.61918061,0
+zone mart vs county zone mart,X 2019,earned_premium_proxy_a_usd,218444127.039834,218444127.039834,0
+zone mart vs county zone mart,X 2019,earned_premium_proxy_b_usd,221293718.877968,221293718.877968,0
+zone mart vs county zone mart,X 2019,claim_count,9714,9714,0
+zone mart vs county zone mart,X 2019,net_building_paid_usd,485347225.02,485347225.02,0
+zone mart vs county zone mart,X 2019,net_contents_paid_usd,136721149.35,136721149.35,0
+zone mart vs county zone mart,X 2019,net_icc_paid_usd,184619.63,184619.63,0
+zone mart vs county zone mart,X 2019,total_net_paid_incl_icc_usd,622252994.00,622252994.00,0
+zone mart vs county zone mart,X 2019,total_net_paid_excl_icc_usd,622068374.37,622068374.37,0
+zone mart vs county zone mart,X 2019,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2019,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2020,policy_transaction_count,1135055,1135055,0
+zone mart vs county zone mart,X 2020,insured_units_active,1156410,1156410,0
+zone mart vs county zone mart,X 2020,term_start_units,601968,601968,0
+zone mart vs county zone mart,X 2020,earned_unit_years,576821.28416402,576821.28416402,0
+zone mart vs county zone mart,X 2020,earned_premium_proxy_a_usd,243088168.876472,243088168.876472,0
+zone mart vs county zone mart,X 2020,earned_premium_proxy_b_usd,246794635.970332,246794635.970332,0
+zone mart vs county zone mart,X 2020,claim_count,1484,1484,0
+zone mart vs county zone mart,X 2020,net_building_paid_usd,25280246.68,25280246.68,0
+zone mart vs county zone mart,X 2020,net_contents_paid_usd,6952710.16,6952710.16,0
+zone mart vs county zone mart,X 2020,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2020,total_net_paid_incl_icc_usd,32232956.84,32232956.84,0
+zone mart vs county zone mart,X 2020,total_net_paid_excl_icc_usd,32232956.84,32232956.84,0
+zone mart vs county zone mart,X 2020,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2020,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2021,policy_transaction_count,1145003,1145003,0
+zone mart vs county zone mart,X 2021,insured_units_active,1165885,1165885,0
+zone mart vs county zone mart,X 2021,term_start_units,584286,584286,0
+zone mart vs county zone mart,X 2021,earned_unit_years,582602.86302088,582602.86302088,0
+zone mart vs county zone mart,X 2021,earned_premium_proxy_a_usd,264726383.969975,264726383.969975,0
+zone mart vs county zone mart,X 2021,earned_premium_proxy_b_usd,269020356.199580,269020356.199580,0
+zone mart vs county zone mart,X 2021,claim_count,1646,1646,0
+zone mart vs county zone mart,X 2021,net_building_paid_usd,27122484.35,27122484.35,0
+zone mart vs county zone mart,X 2021,net_contents_paid_usd,4799784.44,4799784.44,0
+zone mart vs county zone mart,X 2021,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2021,total_net_paid_incl_icc_usd,31922268.79,31922268.79,0
+zone mart vs county zone mart,X 2021,total_net_paid_excl_icc_usd,31922268.79,31922268.79,0
+zone mart vs county zone mart,X 2021,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2021,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2022,policy_transaction_count,1050493,1050493,0
+zone mart vs county zone mart,X 2022,insured_units_active,1069845,1069845,0
+zone mart vs county zone mart,X 2022,term_start_units,506758,506758,0
+zone mart vs county zone mart,X 2022,earned_unit_years,533844.12055161,533844.12055161,0
+zone mart vs county zone mart,X 2022,earned_premium_proxy_a_usd,273410364.751022,273410364.751022,0
+zone mart vs county zone mart,X 2022,earned_premium_proxy_b_usd,276247696.678680,276247696.678680,0
+zone mart vs county zone mart,X 2022,claim_count,395,395,0
+zone mart vs county zone mart,X 2022,net_building_paid_usd,7682756.15,7682756.15,0
+zone mart vs county zone mart,X 2022,net_contents_paid_usd,1562113.79,1562113.79,0
+zone mart vs county zone mart,X 2022,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2022,total_net_paid_incl_icc_usd,9244869.94,9244869.94,0
+zone mart vs county zone mart,X 2022,total_net_paid_excl_icc_usd,9244869.94,9244869.94,0
+zone mart vs county zone mart,X 2022,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2022,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2023,policy_transaction_count,932623,932623,0
+zone mart vs county zone mart,X 2023,insured_units_active,953261,953261,0
+zone mart vs county zone mart,X 2023,term_start_units,459499,459499,0
+zone mart vs county zone mart,X 2023,earned_unit_years,475629.93698606,475629.93698606,0
+zone mart vs county zone mart,X 2023,earned_premium_proxy_a_usd,274909681.215746,274909681.215746,0
+zone mart vs county zone mart,X 2023,earned_premium_proxy_b_usd,277238918.852844,277238918.852844,0
+zone mart vs county zone mart,X 2023,claim_count,362,362,0
+zone mart vs county zone mart,X 2023,net_building_paid_usd,7882987.25,7882987.25,0
+zone mart vs county zone mart,X 2023,net_contents_paid_usd,1320926.08,1320926.08,0
+zone mart vs county zone mart,X 2023,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2023,total_net_paid_incl_icc_usd,9203913.33,9203913.33,0
+zone mart vs county zone mart,X 2023,total_net_paid_excl_icc_usd,9203913.33,9203913.33,0
+zone mart vs county zone mart,X 2023,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2023,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2024,policy_transaction_count,862527,862527,0
+zone mart vs county zone mart,X 2024,insured_units_active,883486,883486,0
+zone mart vs county zone mart,X 2024,term_start_units,432602,432602,0
+zone mart vs county zone mart,X 2024,earned_unit_years,442248.09562807,442248.09562807,0
+zone mart vs county zone mart,X 2024,earned_premium_proxy_a_usd,291579984.705254,291579984.705254,0
+zone mart vs county zone mart,X 2024,earned_premium_proxy_b_usd,294168712.282437,294168712.282437,0
+zone mart vs county zone mart,X 2024,claim_count,1972,1972,0
+zone mart vs county zone mart,X 2024,net_building_paid_usd,54568622.82,54568622.82,0
+zone mart vs county zone mart,X 2024,net_contents_paid_usd,10809179.10,10809179.10,0
+zone mart vs county zone mart,X 2024,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2024,total_net_paid_incl_icc_usd,65377801.92,65377801.92,0
+zone mart vs county zone mart,X 2024,total_net_paid_excl_icc_usd,65377801.92,65377801.92,0
+zone mart vs county zone mart,X 2024,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2024,harvey_net_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2025,policy_transaction_count,794280,794280,0
+zone mart vs county zone mart,X 2025,insured_units_active,814703,814703,0
+zone mart vs county zone mart,X 2025,term_start_units,389874,389874,0
+zone mart vs county zone mart,X 2025,earned_unit_years,407514.84657605,407514.84657605,0
+zone mart vs county zone mart,X 2025,earned_premium_proxy_a_usd,298611849.917587,298611849.917587,0
+zone mart vs county zone mart,X 2025,earned_premium_proxy_b_usd,301354410.852554,301354410.852554,0
+zone mart vs county zone mart,X 2025,claim_count,1756,1756,0
+zone mart vs county zone mart,X 2025,net_building_paid_usd,96936783.65,96936783.65,0
+zone mart vs county zone mart,X 2025,net_contents_paid_usd,21810785.33,21810785.33,0
+zone mart vs county zone mart,X 2025,net_icc_paid_usd,0.00,0.00,0
+zone mart vs county zone mart,X 2025,total_net_paid_incl_icc_usd,118747568.98,118747568.98,0
+zone mart vs county zone mart,X 2025,total_net_paid_excl_icc_usd,118747568.98,118747568.98,0
+zone mart vs county zone mart,X 2025,harvey_claim_count,0,0,0
+zone mart vs county zone mart,X 2025,harvey_net_paid_usd,0.00,0.00,0

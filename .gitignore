@@ -1,0 +1,31 @@
+# raw data
+data_raw/*
+!data_raw/.gitkeep
+# local databases
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.parquet
+# secrets
+.env
+.env.*
+*.pem
+*.key
+secrets*
+profiles.yml
+# virtual environments
+.venv/
+venv/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# generated profile extracts
+data_profile/*
+!data_profile/.gitkeep
+# dbt
+!dbt/profiles.yml
+dbt/target/
+dbt/logs/
+dbt/.user.yml

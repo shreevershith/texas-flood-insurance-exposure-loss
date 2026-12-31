@@ -1,0 +1,234 @@
+version: 2
+
+# Negative earned premium warns: it comes from rows with negative premium (refunds). assert_negative_earned_only_from_negative_premium fails on any other cause.
+
+models:
+  - name: int_policy_year_exposure
+    data_tests:
+      - unique_combination:
+          name: grain_policy_year
+          arguments: {columns: [policy_record_id, exposure_year]}
+    columns:
+      - name: policy_record_id
+        data_tests: [not_null]
+      - name: rated_flood_zone
+        data_tests: [not_null]
+      - name: flood_zone_group
+        data_tests: [not_null]
+      - name: in_force_days_in_year
+        data_tests: [not_null]
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: exposure_year
+        data_tests:
+          - not_null
+          - within_range:
+              name: exposure_year_range_exposure
+              arguments: {min_value: 2014, max_value: 2026}
+      - name: earned_premium_proxy
+        data_tests:
+          - not_null
+          - within_range:
+              name: negative_earned_premium_proxy_policy_year
+              arguments: {min_value: 0}
+              config: {severity: warn}
+  - name: int_claim_loss_year
+    columns:
+      - name: claim_record_id
+        data_tests: [unique, not_null]
+      - name: rated_flood_zone
+        data_tests: [not_null]
+      - name: flood_zone_group
+        data_tests: [not_null]
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: loss_year
+        data_tests:
+          - not_null
+          - within_range:
+              name: loss_year_range_claim
+              arguments: {min_value: 2015, max_value: 2026}
+  - name: int_exposure_county_zone_year
+    data_tests:
+      - unique_combination:
+          name: grain_exposure_cell
+          arguments: {columns: [county_fips, rated_flood_zone, exposure_year]}
+    columns:
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: rated_flood_zone
+        data_tests: [not_null]
+      - name: exposure_year
+        data_tests:
+          - not_null
+          - within_range:
+              name: exposure_year_range_exposure_cell
+              arguments: {min_value: 2014, max_value: 2026}
+      - name: earned_premium_proxy
+        data_tests:
+          - not_null
+          - within_range:
+              name: negative_earned_premium_proxy_exposure_cell
+              arguments: {min_value: 0}
+              config: {severity: warn}
+  - name: int_loss_county_zone_year
+    data_tests:
+      - unique_combination:
+          name: grain_loss_cell
+          arguments: {columns: [county_fips, rated_flood_zone, loss_year]}
+    columns:
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: rated_flood_zone
+        data_tests: [not_null]
+      - name: loss_year
+        data_tests:
+          - not_null
+          - within_range:
+              name: loss_year_range_loss_cell
+              arguments: {min_value: 2015, max_value: 2026}
+  - name: int_term_start_county_zone_year
+    data_tests:
+      - unique_combination:
+          name: grain_term_start_cell
+          arguments: {columns: [county_fips, rated_flood_zone, term_start_year]}
+    columns:
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: term_start_units
+        data_tests: [not_null]
+
+unit_tests:
+  - name: formula_b_uses_days_actually_in_force
+    description: A policy cancelled mid year earns its whole premium under Formula B and part of it under Formula A.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 365, policy_effective_date: '2021-01-01', policy_termination_date: '2022-01-01', cancellation_date: '2021-07-01'}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows:
+        - {exposure_year: 2021, earned_premium_proxy: 181, earned_premium_proxy_b: 365}
+  - name: effective_on_december_31
+    description: The effective date is in force, so one day falls in the first year.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 365, policy_effective_date: '2020-12-31', policy_termination_date: '2021-12-31', cancellation_date: null}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows:
+        - {policy_record_id: 1, exposure_year: 2020, in_force_days_in_year: 1, earned_premium_proxy: 1}
+        - {policy_record_id: 1, exposure_year: 2021, in_force_days_in_year: 364, earned_premium_proxy: 364}
+  - name: termination_on_january_1
+    description: The termination date is exclusive, so nothing falls in its year.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 365, policy_effective_date: '2021-01-01', policy_termination_date: '2022-01-01', cancellation_date: null}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows:
+        - {policy_record_id: 1, exposure_year: 2021, in_force_days_in_year: 365, earned_premium_proxy: 365}
+  - name: cancelled_mid_year
+    description: The cancellation date is exclusive.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 365, policy_effective_date: '2021-01-01', policy_termination_date: '2022-01-01', cancellation_date: '2021-07-01'}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows:
+        - {policy_record_id: 1, exposure_year: 2021, in_force_days_in_year: 181, earned_premium_proxy: 181}
+  - name: leap_year_term
+    description: A term over 29 February has 366 scheduled days.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 366, policy_effective_date: '2020-01-01', policy_termination_date: '2021-01-01', cancellation_date: null}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows:
+        - {policy_record_id: 1, exposure_year: 2020, in_force_days_in_year: 366, earned_premium_proxy: 366}
+  - name: multi_year_term
+    description: A three year term splits across four calendar years.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 1096, policy_effective_date: '2019-07-01', policy_termination_date: '2022-07-01', cancellation_date: null}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows:
+        - {policy_record_id: 1, exposure_year: 2019, in_force_days_in_year: 184, earned_premium_proxy: 184}
+        - {policy_record_id: 1, exposure_year: 2020, in_force_days_in_year: 366, earned_premium_proxy: 366}
+        - {policy_record_id: 1, exposure_year: 2021, in_force_days_in_year: 365, earned_premium_proxy: 365}
+        - {policy_record_id: 1, exposure_year: 2022, in_force_days_in_year: 181, earned_premium_proxy: 181}
+  - name: invalid_term_same_day
+    description: Termination on the effective date earns nothing.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 450, policy_effective_date: '2021-05-01', policy_termination_date: '2021-05-01', cancellation_date: null}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows: []
+  - name: invalid_term_reversed
+    description: Termination before the effective date earns nothing.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 450, policy_effective_date: '2021-05-01', policy_termination_date: '2021-04-01', cancellation_date: null}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows: []
+  - name: cancelled_before_effective
+    description: Cancellation before the effective date earns nothing.
+    model: int_policy_year_exposure
+    given:
+      - input: ref('stg_nfip__policies')
+        rows:
+          - {policy_record_id: 1, county_fips: '48201', rated_flood_zone: 'AE', policy_count: 1, total_premium_usd: 700, policy_effective_date: '2021-06-01', policy_termination_date: '2022-06-01', cancellation_date: '2021-05-01'}
+      - input: ref('flood_zone_map')
+        rows:
+          - {rated_flood_zone: 'AE', zone_group: 'AE'}
+    expect:
+      rows: []

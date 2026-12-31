@@ -1,0 +1,76 @@
+{
+ "canonical": {
+  "policies": "20261231T014602Z",
+  "claims": "20261231T023714Z"
+ },
+ "batches": [
+  {
+   "run_id": "20261231T023714Z",
+   "dataset": "claims",
+   "manifest": "docs/batches/20261231T023714Z_claims.json",
+   "rows": 151282,
+   "api_count_before": 151282,
+   "api_count_after": 151282,
+   "file_count": 153,
+   "max_asOfDate": "2026-11-16 00:00:00",
+   "dataset_last_refresh_before": "2026-11-16T19:24:11.425Z",
+   "dataset_last_refresh_after": "2026-11-16T19:24:11.425Z"
+  },
+  {
+   "run_id": "20261231T014602Z",
+   "dataset": "policies",
+   "manifest": "docs/day0_manifest.json",
+   "rows": 8512447,
+   "api_count_before": 8512447,
+   "api_count_after": 8512447,
+   "file_count": 926,
+   "max_asOfDate": "2026-12-12 00:00:00",
+   "dataset_last_refresh_before": "2026-12-30T18:41:17.010Z",
+   "dataset_last_refresh_after": "2026-12-30T18:41:17.010Z"
+  },
+  {
+   "run_id": "20261231T014602Z",
+   "dataset": "claims",
+   "manifest": "docs/day0_manifest.json",
+   "rows": 151282,
+   "api_count_before": 151282,
+   "api_count_after": 151282,
+   "file_count": 153,
+   "max_asOfDate": "2026-11-16 00:00:00",
+   "dataset_last_refresh_before": "2026-11-16T19:24:11.425Z",
+   "dataset_last_refresh_after": "2026-11-16T19:24:11.425Z"
+  }
+ ],
+ "pre2014_reconciliation": {
+  "filter": "propertyState eq 'TX' and policyTerminationDate ge '2015-01-01T00:00:00.000Z' and policyEffectiveDate lt '2014-01-01T00:00:00.000Z'",
+  "api_count": 0,
+  "windows": 61,
+  "windows_with_rows": {},
+  "rows": 0,
+  "match": true
+ },
+ "claims_batch_comparison": {
+  "old_run": "20261231T014602Z",
+  "new_run": "20261231T023714Z",
+  "old": {
+   "rows": 151282,
+   "distinct_id": 151282,
+   "net_building": "9163315305.94",
+   "net_contents": "2633984543.67",
+   "net_icc": "22610663.74"
+  },
+  "new": {
+   "rows": 151282,
+   "distinct_id": 151282,
+   "net_building": "9163315305.94",
+   "net_contents": "2633984543.67",
+   "net_icc": "22610663.74"
+  },
+  "months_old": 143,
+  "months_new": 143,
+  "month_differences": [],
+  "full_rows_only_in_old": 0,
+  "full_rows_only_in_new": 0,
+  "match": true
+ }
+}

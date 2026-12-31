@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+  - name: tx_county
+    description: >-
+      254 Texas counties plus an Unknown member. Source:
+      https://www2.census.gov/geo/docs/reference/codes2020/cou/st48_tx_cou2020.txt, vintage 2020
+      (server Last-Modified 2023-02-17), retrieved 2026-12-31 UTC, sha256
+      c6db038bc0fab0a141e57892fcfbce6d1c0e47ae888bdb0be0e9437af0ecc0ec. Built by scripts/build_seeds.py.
+      The Unknown member is a seed row (not model logic), so relationship tests and later joins need no special case.
+    columns:
+      - name: county_fips
+        description: Five-digit state plus county FIPS code, or Unknown.
+        data_tests: [unique, not_null]
+      - name: county_name
+        data_tests: [not_null]
+  - name: flood_zone_map
+    description: >-
+      Every ratedFloodZone value in the canonical batches, plus Unknown. Source: the ratedFloodZone definition in the
+      OpenFEMA data dictionary (docs/openfema_field_dictionary.csv). It groups legacy codes with their successors:
+      A01-A30 to AE, V01-V30 to VE, B and C to X, AHB to AH, AOB to AO. Staging keeps the raw value; no model applies
+      the grouping yet. is_special_flood_hazard_area is blank for D and Unknown (not determined).
+    columns:
+      - name: rated_flood_zone
+        data_tests: [unique, not_null]
+      - name: zone_group
+        data_tests: [not_null]
+  - name: gate1a_earned_by_year
+    description: >-
+      Reference only. Formula A and B earned premium by year as measured in Gate 1A on the canonical batches
+      (sql_gate1a, docs/gate1a_report.md section 5), rounded to whole dollars. Used by the Gate 1A singular test.
+    columns:
+      - name: exposure_year
+        data_tests: [unique, not_null]

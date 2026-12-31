@@ -1,0 +1,9 @@
+duckdb==2.0.1
+pytz==2026.6
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+sqlfluff==4.6.1
+sqlfluff-templater-dbt==4.6.1
+# chardet 6+ ships a compiled module that fails to load from long Windows paths
+chardet==5.2.0
+# Snowflake adapter, for the placeholder target only; not installed: dbt-snowflake==1.12.6

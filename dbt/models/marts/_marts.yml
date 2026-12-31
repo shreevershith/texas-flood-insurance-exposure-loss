@@ -1,0 +1,398 @@
+version: 2
+
+# Every mart has an enforced contract: a column added, dropped or retyped fails the build.
+
+models:
+  - name: dim_county
+    description: Texas counties (Census 2020) plus Unknown.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: county_fips
+        data_type: varchar
+        data_tests:
+          - not_null
+          - unique
+      - name: county_name
+        data_type: varchar
+  - name: dim_flood_zone
+    description: Every profiled rated flood zone, its group, risk band and FEMA meaning, plus Unknown.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: rated_flood_zone
+        data_type: varchar
+        data_tests:
+          - not_null
+          - unique
+      - name: flood_zone_group
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_zone_group'), field: flood_zone_group}
+      - name: risk_band
+        data_type: varchar
+      - name: is_special_flood_hazard_area
+        data_type: boolean
+      - name: official_meaning
+        data_type: varchar
+      - name: meaning_source
+        data_type: varchar
+  - name: dim_date
+    description: One row per month, 2014 through 2026.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: month_start_date
+        data_type: date
+        data_tests:
+          - not_null
+          - unique
+      - name: calendar_year
+        data_type: integer
+      - name: month_number
+        data_type: integer
+      - name: is_publish_year
+        data_type: boolean
+  - name: agg_county_year_exposure_loss
+    description: One row per county and publish year.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - unique_combination:
+          name: grain_agg_county_year_exposure_loss
+          arguments: {columns: [county_fips, calendar_year]}
+    columns:
+      - name: county_fips
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_county'), field: county_fips}
+      - name: calendar_year
+        data_type: integer
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_year'), field: calendar_year}
+      - name: policy_transaction_count
+        data_type: bigint
+      - name: insured_units_active
+        data_type: bigint
+      - name: earned_unit_years
+        data_type: decimal(18, 8)
+      - name: earned_premium_proxy_a_usd
+        data_type: decimal(18, 6)
+      - name: earned_premium_proxy_b_usd
+        data_type: decimal(18, 6)
+      - name: term_start_units
+        data_type: bigint
+      - name: claim_count
+        data_type: bigint
+      - name: net_building_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_contents_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_icc_paid_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_incl_icc_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_excl_icc_usd
+        data_type: decimal(18, 2)
+      - name: harvey_claim_count
+        data_type: bigint
+      - name: harvey_net_paid_usd
+        data_type: decimal(18, 2)
+      - name: loss_ratio_proxy
+        data_type: double
+      - name: loss_ratio_proxy_excl_icc
+        data_type: double
+      - name: loss_ratio_proxy_excl_harvey
+        data_type: double
+      - name: loss_ratio_proxy_formula_b
+        data_type: double
+      - name: claim_frequency_per_100_unit_years
+        data_type: double
+      - name: avg_net_paid_per_claim_usd
+        data_type: double
+      - name: net_paid_per_unit_year_usd
+        data_type: double
+      - name: data_status
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['has data', 'no data']}
+      - name: is_suppressed
+        data_type: boolean
+      - name: suppression_reason
+        data_type: varchar
+      - name: is_immature_paid_to_date
+        data_type: boolean
+      - name: is_developing_paid_to_date
+        data_type: boolean
+      - name: claims_max_as_of_date
+        data_type: date
+      - name: policies_max_as_of_date
+        data_type: date
+  - name: agg_county_zone_year_exposure_loss
+    description: One row per county, grouped flood zone and publish year.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - unique_combination:
+          name: grain_agg_county_zone_year_exposure_loss
+          arguments: {columns: [county_fips, flood_zone_group, calendar_year]}
+    columns:
+      - name: county_fips
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_county'), field: county_fips}
+      - name: flood_zone_group
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_zone_group'), field: flood_zone_group}
+      - name: risk_band
+        data_type: varchar
+      - name: calendar_year
+        data_type: integer
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_year'), field: calendar_year}
+      - name: policy_transaction_count
+        data_type: bigint
+      - name: insured_units_active
+        data_type: bigint
+      - name: earned_unit_years
+        data_type: decimal(18, 8)
+      - name: earned_premium_proxy_a_usd
+        data_type: decimal(18, 6)
+      - name: earned_premium_proxy_b_usd
+        data_type: decimal(18, 6)
+      - name: term_start_units
+        data_type: bigint
+      - name: claim_count
+        data_type: bigint
+      - name: net_building_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_contents_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_icc_paid_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_incl_icc_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_excl_icc_usd
+        data_type: decimal(18, 2)
+      - name: harvey_claim_count
+        data_type: bigint
+      - name: harvey_net_paid_usd
+        data_type: decimal(18, 2)
+      - name: loss_ratio_proxy
+        data_type: double
+      - name: loss_ratio_proxy_excl_icc
+        data_type: double
+      - name: loss_ratio_proxy_excl_harvey
+        data_type: double
+      - name: loss_ratio_proxy_formula_b
+        data_type: double
+      - name: claim_frequency_per_100_unit_years
+        data_type: double
+      - name: avg_net_paid_per_claim_usd
+        data_type: double
+      - name: net_paid_per_unit_year_usd
+        data_type: double
+      - name: is_suppressed
+        data_type: boolean
+      - name: suppression_reason
+        data_type: varchar
+      - name: is_immature_paid_to_date
+        data_type: boolean
+      - name: is_developing_paid_to_date
+        data_type: boolean
+      - name: claims_max_as_of_date
+        data_type: date
+      - name: policies_max_as_of_date
+        data_type: date
+  - name: agg_state_year_exposure_loss
+    description: One row per publish year, Texas.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: calendar_year
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments: {to: ref('dim_year'), field: calendar_year}
+      - name: policy_transaction_count
+        data_type: bigint
+      - name: insured_units_active
+        data_type: bigint
+      - name: earned_unit_years
+        data_type: decimal(18, 8)
+      - name: earned_premium_proxy_a_usd
+        data_type: decimal(18, 6)
+      - name: earned_premium_proxy_b_usd
+        data_type: decimal(18, 6)
+      - name: term_start_units
+        data_type: bigint
+      - name: claim_count
+        data_type: bigint
+      - name: net_building_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_contents_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_icc_paid_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_incl_icc_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_excl_icc_usd
+        data_type: decimal(18, 2)
+      - name: harvey_claim_count
+        data_type: bigint
+      - name: harvey_net_paid_usd
+        data_type: decimal(18, 2)
+      - name: loss_ratio_proxy
+        data_type: double
+      - name: loss_ratio_proxy_excl_icc
+        data_type: double
+      - name: loss_ratio_proxy_excl_harvey
+        data_type: double
+      - name: loss_ratio_proxy_formula_b
+        data_type: double
+      - name: claim_frequency_per_100_unit_years
+        data_type: double
+      - name: avg_net_paid_per_claim_usd
+        data_type: double
+      - name: net_paid_per_unit_year_usd
+        data_type: double
+      - name: is_immature_paid_to_date
+        data_type: boolean
+      - name: is_developing_paid_to_date
+        data_type: boolean
+      - name: claims_max_as_of_date
+        data_type: date
+      - name: policies_max_as_of_date
+        data_type: date
+  - name: agg_zone_year_exposure_loss
+    description: One row per grouped flood zone and publish year, Texas.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - unique_combination:
+          name: grain_agg_zone_year_exposure_loss
+          arguments: {columns: [flood_zone_group, calendar_year]}
+    columns:
+      - name: flood_zone_group
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_zone_group'), field: flood_zone_group}
+      - name: risk_band
+        data_type: varchar
+      - name: calendar_year
+        data_type: integer
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_year'), field: calendar_year}
+      - name: policy_transaction_count
+        data_type: bigint
+      - name: insured_units_active
+        data_type: bigint
+      - name: earned_unit_years
+        data_type: decimal(18, 8)
+      - name: earned_premium_proxy_a_usd
+        data_type: decimal(18, 6)
+      - name: earned_premium_proxy_b_usd
+        data_type: decimal(18, 6)
+      - name: term_start_units
+        data_type: bigint
+      - name: claim_count
+        data_type: bigint
+      - name: net_building_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_contents_paid_usd
+        data_type: decimal(18, 2)
+      - name: net_icc_paid_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_incl_icc_usd
+        data_type: decimal(18, 2)
+      - name: total_net_paid_excl_icc_usd
+        data_type: decimal(18, 2)
+      - name: harvey_claim_count
+        data_type: bigint
+      - name: harvey_net_paid_usd
+        data_type: decimal(18, 2)
+      - name: loss_ratio_proxy
+        data_type: double
+      - name: loss_ratio_proxy_excl_icc
+        data_type: double
+      - name: loss_ratio_proxy_excl_harvey
+        data_type: double
+      - name: loss_ratio_proxy_formula_b
+        data_type: double
+      - name: claim_frequency_per_100_unit_years
+        data_type: double
+      - name: avg_net_paid_per_claim_usd
+        data_type: double
+      - name: net_paid_per_unit_year_usd
+        data_type: double
+      - name: is_suppressed
+        data_type: boolean
+      - name: suppression_reason
+        data_type: varchar
+      - name: is_immature_paid_to_date
+        data_type: boolean
+      - name: is_developing_paid_to_date
+        data_type: boolean
+      - name: claims_max_as_of_date
+        data_type: date
+      - name: policies_max_as_of_date
+        data_type: date
+  - name: dim_zone_group
+    description: One row per grouped flood zone, plus Unknown.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: flood_zone_group
+        data_type: varchar
+        data_tests:
+          - not_null
+          - unique
+      - name: risk_band
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: official_meaning
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: sort_order
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_year
+    description: One row per publish year.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: calendar_year
+        data_type: integer
+        data_tests:
+          - not_null
+          - unique
+      - name: is_immature_paid_to_date
+        data_type: boolean
+      - name: is_developing_paid_to_date
+        data_type: boolean
+      - name: is_harvey_year
+        data_type: boolean

@@ -1,0 +1,23 @@
+# No credentials belong in this file. DuckDB paths are relative to the repository root.
+tx_flood:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data_raw/dbt_dev.duckdb
+      threads: 4
+    ci:
+      type: duckdb
+      path: dbt/target/ci.duckdb
+      threads: 2
+    # Placeholder only: no account exists, dbt-snowflake is not installed and this target has never run.
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'PLACEHOLDER') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'PLACEHOLDER') }}"
+      authenticator: externalbrowser
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'PLACEHOLDER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'PLACEHOLDER') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'PLACEHOLDER') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'PLACEHOLDER') }}"
+      threads: 4

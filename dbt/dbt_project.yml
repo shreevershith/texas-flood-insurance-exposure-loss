@@ -1,0 +1,54 @@
+# Run dbt from the repository root: --project-dir dbt --profiles-dir dbt
+name: tx_flood
+version: "0.1.0"
+config-version: 2
+profile: tx_flood
+require-dbt-version: ">=1.12.0,<2.0.0"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: target
+log-path: logs
+clean-targets: ["target"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # Canonical raw batches. scripts/reconcile_gate2.py checks them against docs/manifest.json.
+  policies_batch: "20261231T014602Z"
+  claims_batch: "20261231T023714Z"
+  exposure_first_year: 2014
+  exposure_last_year: 2026
+  publish_first_year: 2015
+  publish_last_year: 2025
+  # County marts hide ratios below either threshold.
+  suppress_min_unit_years: 50
+  suppress_min_earned_premium: 25000
+  # Loss years whose paid-to-date amounts are still growing.
+  immature_loss_year: 2025
+  developing_loss_year: 2024
+  # Loss year dominated by the Harvey period (claims dated August and September).
+  harvey_year: 2017
+  # An unusual item is material when dropping it moves any year's state loss ratio proxy this much, relatively.
+  materiality_threshold: 0.01
+
+models:
+  tx_flood:
+    staging:
+      +materialized: table
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  tx_flood:
+    gate1a_earned_by_year:
+      +column_types: {exposure_year: integer, earned_premium_proxy_a: bigint, earned_premium_proxy_b: bigint}
+    tx_county:
+      +column_types: {county_fips: varchar, county_name: varchar}
+    flood_zone_map:
+      +column_types: {rated_flood_zone: varchar, zone_group: varchar, risk_band: varchar, is_special_flood_hazard_area: boolean, official_description: varchar}

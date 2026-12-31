@@ -1,0 +1,22 @@
+version: 2
+
+exposures:
+  - name: texas_flood_dashboard
+    label: Texas flood exposure and loss dashboard (not built)
+    type: dashboard
+    maturity: low
+    owner:
+      name: shreevershith
+    description: >-
+      NOT BUILT. Planned Power BI dashboard on these marts. No report, dataset or connection exists yet.
+      The 2017 state loss ratio proxy of 26.1 includes $9,052,743,323 net paid on claims dated August and September 2017 (Harvey period). Excluding those claims it is 0.046. Never show 26.1 without both figures.
+    depends_on:
+      - ref('dim_county')
+      - ref('dim_flood_zone')
+      - ref('dim_date')
+      - ref('dim_year')
+      - ref('dim_zone_group')
+      - ref('agg_county_year_exposure_loss')
+      - ref('agg_county_zone_year_exposure_loss')
+      - ref('agg_state_year_exposure_loss')
+      - ref('agg_zone_year_exposure_loss')

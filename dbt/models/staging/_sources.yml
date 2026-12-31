@@ -1,0 +1,34 @@
+version: 2
+
+# Raw data is read in place from the canonical batch folders. The ci target reads synthetic fixtures.
+# Freshness is the data vintage (max asOfDate), not the load time. OpenFEMA publishes monthly
+# ("30 to 60 days" per its FAQ): warn after 60 days, error after 90.
+sources:
+  - name: nfip_raw
+    loaded_at_field: "cast(asOfDate as timestamp)"
+    freshness:
+      warn_after: {count: 60, period: day}
+      error_after: {count: 90, period: day}
+    tables:
+      - name: policies
+        description: Canonical Texas NFIP policy batch (OpenFEMA NfipPolicies v3), effective 2014 onward.
+        config:
+          meta:
+            external_location: >-
+              {{ "read_csv('dbt/fixtures/policies.csv', header=true, all_varchar=true)" if target.name == 'ci'
+              else "read_parquet('data_raw/" ~ var('policies_batch') ~ "/policies/*.parquet', union_by_name=true)" }}
+            batch_id: "{{ var('policies_batch') }}"
+            extract_started_utc: "2026-12-31T01:46:02+00:00"
+            extract_finished_utc: "2026-12-31T02:09:22.011980+00:00"
+            max_as_of_date: "2026-12-12"
+      - name: claims
+        description: Canonical Texas NFIP claims batch (OpenFEMA NfipClaims v3), loss dates 2015 onward.
+        config:
+          meta:
+            external_location: >-
+              {{ "read_csv('dbt/fixtures/claims.csv', header=true, all_varchar=true)" if target.name == 'ci'
+              else "read_parquet('data_raw/" ~ var('claims_batch') ~ "/claims/*.parquet', union_by_name=true)" }}
+            batch_id: "{{ var('claims_batch') }}"
+            extract_started_utc: "2026-12-31T02:37:14.281025+00:00"
+            extract_finished_utc: "2026-12-31T02:37:51.513560+00:00"
+            max_as_of_date: "2026-11-16"

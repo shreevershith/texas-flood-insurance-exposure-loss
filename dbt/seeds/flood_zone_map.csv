@@ -1,0 +1,62 @@
+rated_flood_zone,zone_group,risk_band,is_special_flood_hazard_area,official_description
+A,A,Special flood hazard,true,Special Flood with no Base Flood Elevation on FIRM
+A01,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A02,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A03,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A04,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A05,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A06,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A07,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A08,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A09,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A10,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A11,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A12,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A13,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A14,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A15,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A16,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A17,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A18,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A19,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A20,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A21,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A22,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A23,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A24,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A25,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A28,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A30,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+A99,A99,Special flood hazard,true,Special Flood with Protection Zone
+AE,AE,Special flood hazard,true,Special Flood with Base Flood Elevation on FIRM
+AH,AH,Special flood hazard,true,Special Flood with Shallow Ponding
+AHB,AH,Special flood hazard,true,"Special Flood with Shallow Ponding (dictionary note: not a risk zone shown on a map, an acceptable value for rating)"
+AO,AO,Special flood hazard,true,Special Flood with Sheet Flow
+AOB,AO,Special flood hazard,true,"Special Flood with Sheet Flow (dictionary note: not a risk zone shown on a map, an acceptable value for rating)"
+AR,AR,Special flood hazard,true,A Special Flood Hazard Area that results from the decertification of a previously accredited flood protection system that is determined to be in the process of being restored to provide base flood protection
+B,X,Moderate and minimal,false,Moderate Flood from primary water source.  Pockets of areas subject to drainage problems
+C,X,Moderate and minimal,false,Minimal Flood from primary water source.  Pockets of areas subject to drainage problems
+D,D,Undetermined,,Possible Flood
+V,V,Special flood hazard,true,Velocity Flood with no Base Flood Elevation on FIRM
+V02,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V05,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V06,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V07,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V08,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V09,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V10,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V11,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V12,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V13,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V14,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V15,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V16,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V17,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V18,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V19,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V20,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V21,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+V22,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+VE,VE,Special flood hazard,true,Velocity Flood with Base Flood Elevation on FIRM
+X,X,Moderate and minimal,false,Listed with B: Moderate Flood from primary water source.  Pockets of areas subject to drainage problems / listed with C: Minimal Flood from primary water source.  Pockets of areas subject to drainage problems
+Unknown,Unknown,Unknown,,ratedFloodZone is null

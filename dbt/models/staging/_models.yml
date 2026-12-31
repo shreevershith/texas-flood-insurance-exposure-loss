@@ -1,0 +1,102 @@
+version: 2
+
+# Range severities come from Gate 1A/2 profiling of the canonical batches:
+# "hard_bounds" (error) is far outside anything observed; "unusual" (warn) counts real rows worth a look.
+
+x-flood-zones: &flood_zones ['A', 'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24', 'A25', 'A28', 'A30', 'A99', 'AE', 'AH', 'AHB', 'AO', 'AOB', 'AR', 'B', 'C', 'D', 'V', 'V02', 'V05', 'V06', 'V07', 'V08', 'V09', 'V10', 'V11', 'V12', 'V13', 'V14', 'V15', 'V16', 'V17', 'V18', 'V19', 'V20', 'V21', 'V22', 'VE', 'X', 'Unknown']
+
+models:
+  - name: stg_nfip__policies
+    columns:
+      - name: policy_record_id
+        data_tests: [unique, not_null]
+      - name: batch_id
+        data_tests: [not_null]
+      - name: row_hash
+        data_tests: [not_null]
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: rated_flood_zone
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: *flood_zones
+          - relationships:
+              arguments: {to: ref('flood_zone_map'), field: rated_flood_zone}
+      - name: total_premium_usd
+        data_tests:
+          - not_null
+          - within_range:
+              name: policy_premium_hard_bounds
+              arguments: {min_value: -10000, max_value: 1000000}
+              config: {severity: error}
+          - within_range:
+              name: policy_premium_unusual
+              arguments: {min_value: 0, max_value: 100000}
+              config: {severity: warn}
+      - name: policy_count
+        data_tests:
+          - not_null
+          - within_range:
+              name: policy_count_hard_bounds
+              arguments: {min_value: 1, max_value: 1000}
+              config: {severity: error}
+          - within_range:
+              name: policy_count_unusual
+              arguments: {max_value: 500}
+              config: {severity: warn}
+  - name: stg_nfip__claims
+    columns:
+      - name: claim_record_id
+        data_tests: [unique, not_null]
+      - name: batch_id
+        data_tests: [not_null]
+      - name: row_hash
+        data_tests: [not_null]
+      - name: county_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('tx_county'), field: county_fips}
+      - name: rated_flood_zone
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: *flood_zones
+          - relationships:
+              arguments: {to: ref('flood_zone_map'), field: rated_flood_zone}
+      - name: net_building_paid_usd
+        data_tests:
+          - within_range:
+              name: building_paid_hard_bounds
+              arguments: {min_value: -500000, max_value: 10000000}
+              config: {severity: error}
+          - within_range:
+              name: building_paid_unusual
+              arguments: {min_value: 0}
+              config: {severity: warn}
+      - name: net_contents_paid_usd
+        data_tests:
+          - within_range:
+              name: contents_paid_hard_bounds
+              arguments: {min_value: -100000, max_value: 1000000}
+              config: {severity: error}
+          - within_range:
+              name: contents_paid_unusual
+              arguments: {min_value: 0, max_value: 500000}
+              config: {severity: warn}
+      - name: net_icc_paid_usd
+        data_tests:
+          - within_range:
+              name: icc_paid_hard_bounds
+              arguments: {min_value: 0, max_value: 1000000}
+              config: {severity: error}
+          - within_range:
+              name: icc_paid_unusual
+              arguments: {max_value: 30000}
+              config: {severity: warn}
