@@ -113,20 +113,24 @@ The aggregates also read the newest `asOfDate` from staging.
 
 ## Mart relationships
 
-Each line is a dbt relationship test.
+Each arrow is a dbt relationship test. It points from a dimension (one row per key) to a table that
+refers to that key (many rows per key). Each dimension box names its key column.
 
 ```mermaid
-%%{init: {"htmlLabels": false, "er": {"htmlLabels": false}}}%%
-erDiagram
-    dim_county ||--o{ agg_county_year : county_fips
-    dim_county ||--o{ agg_county_zone_year : county_fips
-    dim_zone_group ||--o{ agg_county_zone_year : flood_zone_group
-    dim_zone_group ||--o{ agg_zone_year : flood_zone_group
-    dim_zone_group ||--o{ dim_flood_zone : flood_zone_group
-    dim_year ||--o{ agg_county_year : calendar_year
-    dim_year ||--o{ agg_county_zone_year : calendar_year
-    dim_year ||--o{ agg_state_year : calendar_year
-    dim_year ||--o{ agg_zone_year : calendar_year
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 400}}}%%
+flowchart LR
+    dim_county["dim_county<br/>key: county_fips"]
+    dim_year["dim_year<br/>key: calendar_year"]
+    dim_zone_group["dim_zone_group<br/>key: flood_zone_group"]
+    dim_county --> agg_county_year
+    dim_county --> agg_county_zone_year
+    dim_year --> agg_county_year
+    dim_year --> agg_state_year
+    dim_year --> agg_county_zone_year
+    dim_year --> agg_zone_year
+    dim_zone_group --> agg_county_zone_year
+    dim_zone_group --> agg_zone_year
+    dim_zone_group --> dim_flood_zone
 ```
 
 Table names drop the `_exposure_loss` ending here. `dim_date` has no relationship to the yearly marts.
