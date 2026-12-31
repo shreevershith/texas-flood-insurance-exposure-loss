@@ -116,6 +116,7 @@ The aggregates also read the newest `asOfDate` from staging.
 Each line is a dbt relationship test.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "er": {"htmlLabels": false}}}%%
 erDiagram
     dim_county ||--o{ agg_county_year : county_fips
     dim_county ||--o{ agg_county_zone_year : county_fips
