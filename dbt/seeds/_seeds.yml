@@ -18,8 +18,8 @@ seeds:
     description: >-
       Every ratedFloodZone value in the canonical batches, plus Unknown. Source: the ratedFloodZone definition in the
       OpenFEMA data dictionary (docs/openfema_field_dictionary.csv). It groups legacy codes with their successors:
-      A01-A30 to AE, V01-V30 to VE, B and C to X, AHB to AH, AOB to AO. Staging keeps the raw value; no model applies
-      the grouping yet. is_special_flood_hazard_area is blank for D and Unknown (not determined).
+      A01-A30 to AE, V01-V30 to VE, B and C to X, AHB to AH, AOB to AO. Staging keeps the raw value; intermediate and mart
+      models apply the grouping. is_special_flood_hazard_area is blank for D and Unknown (not determined).
     columns:
       - name: rated_flood_zone
         data_tests: [unique, not_null]

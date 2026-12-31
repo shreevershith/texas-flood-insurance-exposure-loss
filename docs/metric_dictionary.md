@@ -1,4 +1,8 @@
-# Metric dictionary (draft, Gate 4)
+# Metric dictionary
+
+The one canonical definition of every metric. Other documents describe metrics in plain words and link here.
+See also: [architecture](architecture.md) (models, grains, joins), [owner guide](owner_guide.md) (plain language),
+[decision log](decision_log.md) (why each rule was chosen).
 
 Nothing here is published. "Locked" means approved at the Day 0 review, the Gate 1A brief or the Gate 1A review.
 
@@ -46,36 +50,19 @@ premium is modelled from policy terms, and recent years are immature.
 | Actual in-force end | earlier of termination and cancellation (when present), never before effective |
 | Invalid term | zero earned premium, quality flag, row stays countable |
 
-## Intermediate grains
+## Grains
 
-| model | one row per | notes |
-|---|---|---|
-| `int_policy_year_exposure` | policy row and calendar year with in-force days above zero | 2014 to 2026; publish flag 2015 to 2025 |
-| `int_claim_loss_year` | claim row | totals with and without ICC; Harvey period flag |
-| `int_exposure_county_zone_year` | county, raw rated zone, exposure year | rows without in-force days are absent |
-| `int_loss_county_zone_year` | county, raw rated zone, loss year | |
+Model and mart grains are listed once, in [architecture](architecture.md#layers).
+
+## Exposure measures
 
 | measure | definition |
 |---|---|
+| Earned premium proxy (formula A) | see the Locked table above |
 | Earned unit years | `policyCount` x in-force days in year / days in that year |
 | Policy transaction count | distinct policy record id in force in the year |
 | Insured units active | sum of `policyCount` over rows in force at any time in the year. **Not** the suppression count |
 | Term start units | sum of `policyCount` over rows whose term starts in the year. Companion measure |
-
-## Mart grains
-
-| model | one row per |
-|---|---|
-| `agg_county_year_exposure_loss` | county and publish year |
-| `agg_county_zone_year_exposure_loss` | county, grouped flood zone and publish year |
-| `agg_state_year_exposure_loss` | publish year |
-| `agg_zone_year_exposure_loss` | grouped flood zone and publish year |
-| `dim_county`, `dim_flood_zone`, `dim_date` | county; raw rated zone; month of 2014 to 2026 |
-| `dim_zone_group`, `dim_year` | grouped zone plus Unknown; publish year |
-
-A key with only exposure, only losses or only term starts is kept, with zeros for the rest. The county-year mart also
-holds every Texas county and publish year without data as a zero row (`data_status` = `no data`, ratios null,
-not suppressed).
 
 ## Mart ratios
 
@@ -93,12 +80,8 @@ All are null when the row is suppressed or the denominator is not above zero.
 
 ## Risk band
 
-| band | grouped zones |
-|---|---|
-| Special flood hazard | A, AE, AH, AO, A99, AR, V, VE |
-| Moderate and minimal | X |
-| Undetermined | D |
-| Unknown | Unknown |
+The band for each grouped zone is listed once, in
+[architecture](architecture.md#flood-zone-grouping-and-risk-band).
 
 ## Immaturity
 
@@ -129,14 +112,14 @@ Figures are publish years 2015 to 2025 (`gate4_report.md`, section 1).
 
 ## Required companion measures
 
-Publish these beside every headline ratio.
+Publish these beside every headline ratio. Ratio columns are defined in [Mart ratios](#mart-ratios).
 
-| measure | definition |
+| companion | column or place |
 |---|---|
-| Formula B sensitivity | same numerator; denominator = premium x days in force in the year / actual days in force |
-| Ex ICC sensitivity | numerator without `netIccPaymentAmount`; same formula A denominator |
-| ICC net paid | `netIccPaymentAmount` on its own |
-| Suppression disclosure | suppressed county-year count, suppressed earned premium share and suppressed net paid share, by year (`gate1a_report.md`, section 10) |
+| Formula B sensitivity | `loss_ratio_proxy_formula_b`; formula B = premium x days in force in the year / actual days in force |
+| Ex ICC sensitivity | `loss_ratio_proxy_excl_icc` |
+| ICC net paid | `net_icc_paid_usd` |
+| Suppression disclosure | suppressed row count, suppressed earned premium share and suppressed net paid share, by year ([Gate 4 report](gate4_report.md), section 8) |
 
 ## Inferences (not FEMA definitions)
 

@@ -1,95 +1,207 @@
 # Texas Flood Insurance Exposure and Loss
 
-**Status: in progress. Gate 4 (dbt mart models) is built and runs locally. Nothing is published.**
+**Question:** for flood insurance in Texas, how do paid losses compare with the premium earned, by year, county and
+flood zone?
 
-Portfolio project on OpenFEMA NFIP redacted policies and claims for Texas.
+**Headline finding:** across 2015 to 2025, net paid to date is **2.481** times the earned premium proxy. Without
+claims dated August and September 2017 (Hurricane Harvey period) it is **0.576**. One event window holds
+$9,052,743,323 of the $11,789,094,256 paid.
 
-| stage | status |
+The ratio is a proxy built from public data. It is not an actuarial loss ratio.
+
+**Status:** the local pipeline (extraction, DuckDB, dbt marts) is built. Snowflake, Airflow and Power BI are not
+built. Nothing is published.
+
+## Data
+
+| item | value |
 |---|---|
-| Local extraction and DuckDB profiling (Day 0, Gate 1A) | built |
-| Metric rules (`docs/metric_dictionary.md`) | locked for earned premium, ICC and suppression |
-| dbt staging: `stg_nfip__policies`, `stg_nfip__claims` | built, DuckDB only |
-| dbt intermediate: `int_policy_year_exposure`, `int_claim_loss_year`, two county-zone-year aggregates | built, DuckDB only |
-| Flood zone grouping and risk band | approved; intermediate models keep the raw rated zone beside them |
-| Marts: county, county x zone, state and zone by year; county, flood zone, zone group, date and year dimensions | built, DuckDB only |
-| Snowflake | **not built**: placeholder target, no account, no credentials |
-| Airflow | **not built** |
-| Power BI | **not built** (planned use declared as a dbt exposure) |
+| Source | OpenFEMA NFIP Redacted Policies v3 and Redacted Claims v3 |
+| Slice | Texas. Policies with effective date 2014 onward; claims with loss date 2015 onward |
+| Publish years | 2015 to 2025 |
+| Raw policy rows | 8,512,447 (data as of 2026-12-12) |
+| Raw claim rows | 151,282 (data as of 2026-11-16) |
+| Counties | 254 (Census 2020) plus `Unknown` |
 
-## Run (PowerShell, from the repository root)
+2014 is loaded so that terms running into 2015 are counted. 2026 is partial and not published.
 
-    python -m venv .venv
-    .venv\Scripts\python -m pip install -r requirements.txt
+## Architecture
 
-**Full refresh after seed column changes.** A local DuckDB file keeps a seed table's old columns, and `dbt build`
-then fails while loading that seed. After any seed gains, loses or renames a column, run once per target:
+Solid boxes are built. Dashed boxes are planned and do not exist.
 
-    .venv\Scripts\dbt build --full-refresh --project-dir dbt --profiles-dir dbt --target ci
-    .venv\Scripts\dbt build --full-refresh --project-dir dbt --profiles-dir dbt --target dev
+```mermaid
+flowchart LR
+    A[OpenFEMA API v3] --> B[Raw Parquet batches<br/>manifest and SHA-256]
+    B --> C[dbt staging]
+    C --> D[dbt intermediate]
+    D --> E[dbt marts<br/>DuckDB]
+    F[Seeds: counties,<br/>flood zones] --> C
+    F --> D
+    F --> E
+    E -.-> G[Power BI dashboard<br/>PLANNED]
+    B -.-> H[Snowflake<br/>PLANNED]
+    I[Airflow schedule<br/>PLANNED] -.-> A
 
-dbt models on the synthetic fixtures (needs no downloaded data):
+    classDef planned stroke-dasharray: 5 5;
+    class G,H,I planned;
+```
 
-    .venv\Scripts\dbt build --project-dir dbt --profiles-dir dbt --target ci
+## Model layers
 
-Everything for Gate 2 on the real batches: build, docs, lint, reconciliation and report
-(needs `data_raw/`):
+| layer | what it does | models |
+|---|---|---|
+| Staging | one row per raw row, typed, flagged, nothing removed | `stg_nfip__policies`, `stg_nfip__claims` |
+| Intermediate | earned premium by year, claim loss year, aggregates to county and zone | 5 models |
+| Marts | exposure and loss by grain, with dimensions | 4 aggregates, 5 dimensions |
 
-    .venv\Scripts\python scripts\run_gate2.py
+## Mart grains
 
-Everything for Gate 3 (staging and intermediate on both targets, tests, docs, lint, both reconciliations, report).
-Needs `data_raw/`, including the Gate 1A database `data_raw/gate1a.duckdb`:
+| mart | one row per | rows |
+|---|---|---|
+| `agg_county_year_exposure_loss` | county and publish year (full 254 county grid) | 2,805 |
+| `agg_county_zone_year_exposure_loss` | county, flood zone group and publish year | 8,021 |
+| `agg_state_year_exposure_loss` | publish year | 11 |
+| `agg_zone_year_exposure_loss` | flood zone group and publish year | 114 |
 
-    .venv\Scripts\python scripts\run_gate3.py
+Dimensions: county (255 rows), raw flood zone (61), zone group (11), month (156), year (11).
 
-Everything for Gate 4 (all models on both targets, tests, docs, lint, three reconciliations, report).
-Needs `data_raw/`, including `data_raw/gate1a.duckdb`:
+## Headline metric
 
-    .venv\Scripts\python scripts\run_gate4.py
+**Loss year paid to date loss ratio proxy:** net paid on claims whose loss date falls in a year, divided by the
+premium earned in that year. Premium is spread over each policy term day by day. Payments are as of the claims data
+date, so recent years can still grow. The canonical definition is in the
+[metric dictionary](docs/metric_dictionary.md#headline-metric-loss-year-paid-to-date-loss-ratio-proxy).
 
-View the dbt docs after that:
+## Key findings
 
-    .venv\Scripts\dbt docs serve --project-dir dbt --profiles-dir dbt
+All ratios are proxies, paid to date. Source: [Gate 4 report](docs/gate4_report.md).
 
-Extract a new claims batch (the API can return 503, then use `--resume RUN_ID`):
+**Harvey.** The 2017 state loss ratio proxy of 26.1 includes $9,052,743,323 net paid on claims dated August and
+September 2017 (92,690 claims). Excluding those claims it is 0.046. Never read 26.1 without both figures.
 
-    .venv\Scripts\python scripts\extract_openfema.py claims
-    .venv\Scripts\python scripts\canonical_batches.py
+**Flood zones, 2015 to 2025:**
 
-Regenerate the Day 0 and Gate 1A reports and profile CSVs twice and compare hashes:
+| zone group | premium share | net paid share | loss ratio | ex Harvey |
+|---|---|---|---|---|
+| X (outside the special flood hazard area) | 53.6% | 51.1% | 2.368 | 0.564 |
+| AE | 36.7% | 44.1% | 2.980 | 0.634 |
+| VE (coastal) | 4.8% | 0.1% | 0.069 | 0.040 |
 
-    .venv\Scripts\python scripts\verify_generation.py
+*Inference:* zone X takes about half of paid losses, so a zone label alone does not show where flood losses fall.
+The data does not show why VE ratios are low.
 
-Checks:
+**Suppression.** Ratios are hidden where a cell has under 50 earned unit years or under $25,000 earned premium.
 
-    .venv\Scripts\python tests\test_day0.py
-    .venv\Scripts\python tests\test_gate1a.py
-    .venv\Scripts\sqlfluff lint dbt\models dbt\macros
+| mart | suppressed rows | share of premium in them, by year |
+|---|---|---|
+| county x year | 1,072 (265 more rows have no data) | 0.217% to 0.433% |
+| zone x year | 36 of 114 | 0.001% to 0.017% |
+| county x zone x year | 4,806 of 8,021 | 0.848% to 1.641% |
 
-## Where to look
+Most county by zone cells are too thin to show a ratio, but they hold little premium.
 
-- Gate 4 report: `docs/gate4_report.md`
-- Gate 3 report: `docs/gate3_report.md`
-- Gate 2 report: `docs/gate2_report.md`
-- Gate 1A report: `docs/gate1a_report.md`
-- Day 0 report: `docs/day0_profile_report.md`
-- Metric dictionary: `docs/metric_dictionary.md`
-- Batches and the canonical choice: `docs/manifest.json` (Day 0 batch detail: `docs/day0_manifest.json`)
+## Built and planned
+
+| item | state |
+|---|---|
+| Extraction with manifest, checksums and resume | built |
+| dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
+| CI target on synthetic fixtures | built; runs locally, **no CI service is configured** |
+| Snowflake | planned: placeholder profile only, no account, adapter not installed |
+| Airflow | planned |
+| Power BI dashboard | planned: declared as a dbt exposure only |
+
+## Run it
+
+PowerShell, from the repository root. Python 3.12.0 was used.
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+### Local CI run (no downloaded data)
+
+```powershell
+.venv\Scripts\dbt build --project-dir dbt --profiles-dir dbt --target ci
+```
+
+This builds every model on the files in `dbt/fixtures/`. It proves the SQL and tests run, not that the numbers are
+right.
+
+### Full data run
+
+This needs the raw batches named in [docs/manifest.json](docs/manifest.json) under `data_raw/`. They are not in the
+repository.
+
+```powershell
+.venv\Scripts\python scripts\verify_generation.py
+```
+
+```powershell
+.venv\Scripts\python scripts\run_gate4.py
+```
+
+The first command builds the local databases, profile files and the Day 0 and Gate 1A reports. The second builds
+both dbt targets, runs tests, lint and reconciliation, and writes the Gate 4 report.
+
+**Limit:** a fresh clone cannot download the same batches again. OpenFEMA serves only the current data. Running on a
+newer extract needs the steps in the [runbook](docs/runbook.md#monthly-extract), and some checks are pinned to the
+current batches.
+
+### Full refresh after seed column changes
+
+A local DuckDB file keeps a seed table's old columns, and `dbt build` then fails while loading that seed. After any
+seed gains, loses or renames a column, run once per target:
+
+```powershell
+.venv\Scripts\dbt build --full-refresh --project-dir dbt --profiles-dir dbt --target ci
+```
+
+```powershell
+.venv\Scripts\dbt build --full-refresh --project-dir dbt --profiles-dir dbt --target dev
+```
+
+### View the dbt docs
+
+```powershell
+.venv\Scripts\dbt docs serve --project-dir dbt --profiles-dir dbt
+```
+
+## Documentation
+
+| document | for |
+|---|---|
+| [Owner guide](docs/owner_guide.md) | the project explained from first principles |
+| [Architecture](docs/architecture.md) | how the pipeline works |
+| [Model catalog](docs/model_catalog.md) | every source, seed and model |
+| [Metric dictionary](docs/metric_dictionary.md) | canonical metric definitions |
+| [Decision log](docs/decision_log.md) | what was chosen and why |
+| [Runbook](docs/runbook.md) | how to operate it |
+| [Interview walkthrough](docs/interview_walkthrough.md) | how to present it |
+| [Glossary](docs/glossary.md) | terms |
+| [Premium definitions](docs/premium_definitions.md) | source field wording and refund rules |
+
+Gate reports: [Day 0](docs/day0_profile_report.md), [Gate 1A](docs/gate1a_report.md),
+[Gate 2](docs/gate2_report.md), [Gate 3](docs/gate3_report.md), [Gate 4](docs/gate4_report.md).
 
 ## Limits
 
-- The loss ratio is a proxy, not an actuarial loss ratio. Earned premium is modelled from policy terms.
-- That cancelled premium is gross, and that premium includes ICC, are inferred, not FEMA definitions.
-- There is no stable policy identifier, so transaction overlap between rows cannot be proven.
-- Exposure is per policy row. Overlap between rows of the same policy cannot be detected or removed.
-- Insured units active counts a renewal within a year twice; it is not the suppression count.
-- County and zone on claims and policies come from different fields, so cell-level joins are approximate.
+- The loss ratio is a proxy. Earned premium is modelled from policy terms, not taken from insurer accounts.
+- That cancelled premium is gross, and that premium includes ICC, are inferences, not FEMA definitions.
+- There is no stable policy identifier, so overlap between rows of the same policy cannot be found or removed.
+- County and zone on claims and policies come from different fields, so cell level ratios are approximate.
 - The Harvey flag is a date window (August and September 2017), not a cause of loss.
-- Only the county-year mart has zero rows for counties without data; zone marts hold keys with data.
-- The state-year mart is not suppressed.
-- The 2017 loss ratio is a Harvey outlier; read it with the ex Harvey figure (`docs/metric_dictionary.md`).
-- 2025 is immature and 2024 developing paid to date. Unflagged years are not necessarily final.
-- The raw data is not in the repository. The `ci` target only proves the SQL runs.
-- Nothing has been tested on Snowflake; some staging SQL is DuckDB-specific.
+- 2025 is immature and 2024 is still developing. Older years are not necessarily final.
+- The state x year mart is not suppressed.
+- Nothing has been tested on Snowflake, and some staging SQL is DuckDB specific.
 
-Data source: OpenFEMA. FEMA and the Federal Government cannot vouch for the data
-or analyses derived from it after it has been retrieved from FEMA's website.
+## Data attribution
+
+Data source: [OpenFEMA](https://www.fema.gov/about/openfema), NFIP Redacted Policies v3 and Redacted Claims v3.
+FEMA and the Federal Government cannot vouch for the data or analyses derived from it after it has been retrieved
+from FEMA's website. See the [OpenFEMA terms](https://www.fema.gov/about/openfema/terms-conditions).
+County names come from the U.S. Census Bureau 2020 county code file.
