@@ -30,7 +30,7 @@ built. Nothing is published.
 Solid boxes are built. Dashed boxes are planned and do not exist.
 
 ```mermaid
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 400}}}%%
 flowchart LR
     A[OpenFEMA API v3] --> B[Raw Parquet<br/>batches, manifest<br/>and SHA-256]
     B --> C[dbt staging]
@@ -108,7 +108,7 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 | Extraction with manifest, checksums and resume | built |
 | dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
 | CI on synthetic fixtures | built and run locally; the GitHub Actions workflow **has not run on GitHub** |
-| Snowflake | planned: placeholder profile only, no account, adapter not installed |
+| Snowflake | planned: setup SQL, load and parity scripts and SQL port written; no account, nothing run on Snowflake |
 | Airflow | planned |
 | Power BI dashboard | planned: declared as a dbt exposure only |
 
@@ -237,6 +237,8 @@ seed gains, loses or renames a column, run once per target:
 | [Decision log](docs/decision_log.md) | what was chosen and why |
 | [Runbook](docs/runbook.md) | how to operate it |
 | [Snowflake trial checklist](docs/snowflake_trial_checklist.md) | planned trial design |
+| [Snowflake trial run plan](docs/snowflake_trial_plan.md) | planned order of work |
+| [Key pair login](docs/snowflake_key_pair.md) | planned Snowflake sign in |
 | [Interview walkthrough](docs/interview_walkthrough.md) | how to present it |
 | [Glossary](docs/glossary.md) | terms |
 | [Premium definitions](docs/premium_definitions.md) | source field wording and refund rules |
@@ -253,8 +255,8 @@ Gate reports: [Day 0](docs/day0_profile_report.md), [Gate 1A](docs/gate1a_report
 - The Harvey flag is a date window (August and September 2017), not a cause of loss.
 - 2025 is immature and 2024 is still developing. Older years are not necessarily final.
 - The state x year mart is not suppressed.
-- Nothing has been tested on Snowflake, and some staging SQL is DuckDB specific. See the
-  [trial checklist](docs/snowflake_trial_checklist.md).
+- Nothing has been tested on Snowflake. The SQL compiles for it offline, which does not prove that it runs. See the
+  [trial run plan](docs/snowflake_trial_plan.md).
 
 ## Data attribution
 

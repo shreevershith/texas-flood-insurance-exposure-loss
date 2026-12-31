@@ -11,14 +11,17 @@ tx_flood:
       type: duckdb
       path: dbt/target/ci.duckdb
       threads: 2
-    # Placeholder only: no account exists, dbt-snowflake is not installed and this target has never run.
+    # PLANNED: no Snowflake account exists and this target has never connected. Needs requirements-snowflake.txt.
+    # Key pair login for the service user. See docs/snowflake_key_pair.md. Every value comes from the environment.
     snowflake:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'PLACEHOLDER') }}"
-      user: "{{ env_var('SNOWFLAKE_USER', 'PLACEHOLDER') }}"
-      authenticator: externalbrowser
-      role: "{{ env_var('SNOWFLAKE_ROLE', 'PLACEHOLDER') }}"
-      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'PLACEHOLDER') }}"
-      database: "{{ env_var('SNOWFLAKE_DATABASE', 'PLACEHOLDER') }}"
-      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'PLACEHOLDER') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'TF_DBT_SVC') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'PLACEHOLDER') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_SNOWFLAKE_PASSPHRASE', '') }}"
+      role: TF_TRANSFORMER
+      warehouse: TF_TRANSFORM_WH
+      database: TEXAS_FLOOD
+      schema: STAGING
+      query_tag: "tx_flood:dbt"
       threads: 4

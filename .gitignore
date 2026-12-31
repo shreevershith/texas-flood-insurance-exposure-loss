@@ -29,3 +29,4 @@ data_profile/*
 dbt/target/
 dbt/logs/
 dbt/.user.yml
+*.p8

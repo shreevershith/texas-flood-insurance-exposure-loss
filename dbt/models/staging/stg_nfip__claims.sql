@@ -4,7 +4,7 @@ with source as (
     select
         *,
         {{ row_hash() }} as row_hash
-    from {{ source('nfip_raw', 'claims') }}
+    from {{ raw_batch('claims') }}
 
 ),
 

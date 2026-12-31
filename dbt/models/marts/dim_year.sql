@@ -1,7 +1,8 @@
 -- One row per publish year.
 with years as (
 
-    select unnest(range({{ var('publish_first_year') }}, {{ var('publish_last_year') }} + 1)) as year_number
+    select n as year_number
+    from ({{ int_range(var('publish_first_year'), var('publish_last_year')) }}) as r
 
 )
 

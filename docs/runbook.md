@@ -131,9 +131,9 @@ the Harvey paid amount. Other numbers in the docs are not checked automatically.
 
 ## Snowflake (PLANNED)
 
-Not approved, not built. Before any run: approve a trial, install the pinned `dbt-snowflake` adapter, set the
-`SNOWFLAKE_*` environment variables, adapt the DuckDB specific SQL, decide the
-[cost controls](architecture.md#cost-controls-for-snowflake-planned), and reconcile against the DuckDB totals.
+No account exists and nothing has run on Snowflake. Before any run, approve a trial. Then follow the
+[trial run plan](snowflake_trial_plan.md); the [cost controls](architecture.md#cost-controls-for-snowflake-planned)
+are part of its bootstrap step.
 
 ## Airflow (PLANNED)
 

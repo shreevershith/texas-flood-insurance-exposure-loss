@@ -29,7 +29,7 @@ select
     c.is_invalid_county,
     c.is_unknown_flood_zone,
     -- A date window, not a statement about the cause of each loss.
-    coalesce(c.loss_date between date '2017-08-01' and date '2017-09-30', false) as is_harvey_period,
+    coalesce(c.loss_date between cast('2017-08-01' as date) and cast('2017-09-30' as date), false) as is_harvey_period,
     coalesce(c.loss_year between {{ var('publish_first_year') }} and {{ var('publish_last_year') }}, false)
         as is_publish_year
 from claims as c

@@ -8,7 +8,7 @@ for choices are in the [decision log](decision_log.md). Anything marked **PLANNE
 Solid boxes are built. Dashed boxes are planned.
 
 ```mermaid
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 400}}}%%
 flowchart TD
     API[OpenFEMA API v3] -->|extract_openfema.py| RAW[data_raw/run_id/<br/>read-only<br/>Parquet pages]
     RAW --> MAN[docs/batches<br/>and manifest.json<br/>rows, SHA-256,<br/>vintage]
@@ -69,7 +69,7 @@ and the second one is canonical. The policy batch is described by `docs/day0_man
 |---|---|---|---|
 | `dev` | `data_raw/dbt_dev.duckdb` | canonical Parquet batches | built |
 | `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built, run locally; workflow not yet run on GitHub |
-| `snowflake` | none | none | **PLANNED**: placeholder profile, never run |
+| `snowflake` | `TEXAS_FLOOD` | raw tables loaded by `scripts/load_snowflake.py` | **PLANNED**: compiles offline, never connected |
 
 dbt reads raw files in place as external sources. No copy step loads them first.
 
@@ -187,7 +187,7 @@ Both earn nothing.
 ## Full outer join design and Unknown members
 
 ```mermaid
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 400}}}%%
 flowchart LR
     E[exposure aggregated<br/>to mart grain] --> J1{full outer join}
     L[losses aggregated<br/>to mart grain] --> J1
@@ -247,17 +247,17 @@ run.
 | control | state |
 |---|---|
 | Credentials in the repository | none. `dbt/profiles.yml` is ignored; `dbt/profiles.example.yml` holds DuckDB paths and `env_var` placeholders, with no password field |
-| Snowflake sign in | **PLANNED**: browser sign in (`externalbrowser`), values from environment variables |
+| Snowflake sign in | **PLANNED**: [key pair](snowflake_key_pair.md) for a service user; key outside the repository, values from environment variables |
 | Ignored by git | raw data, databases, Parquet, `.env`, keys, virtual environments, profile files |
 | Telemetry | dbt anonymous usage statistics are off |
 | API requests | carry a generic client name and no personal data |
 
 ## Cost controls for Snowflake (PLANNED)
 
-None of this exists. These are proposals to settle before a trial:
+Nothing exists on Snowflake. `sql_snowflake/00_bootstrap.sql` defines:
 
-- Smallest warehouse size, with auto suspend after a short idle time.
-- A resource monitor with a hard credit limit.
+- XSMALL warehouses with auto suspend after 60 seconds.
+- A resource monitor with a 20 credit quota.
 - Load only the canonical batches, once per vintage.
 - Keep development and CI on DuckDB so routine work uses no credits.
 
@@ -267,7 +267,7 @@ No scheduler exists, and switching the canonical batch is not automated today (s
 [runbook](runbook.md#monthly-extract)).
 
 ```mermaid
-%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 400}}}%%
 flowchart TD
     S[PLANNED:<br/>monthly schedule] -.-> X[PLANNED:<br/>extract new batch]
     X -.-> V[PLANNED:<br/>verify counts<br/>and checksums]

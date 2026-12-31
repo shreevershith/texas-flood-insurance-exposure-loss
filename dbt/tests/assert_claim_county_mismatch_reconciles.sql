@@ -10,7 +10,7 @@ with staged as (
 raw_count as (
 
     select count(*) as mismatches
-    from {{ source('nfip_raw', 'claims') }}
+    from {{ raw_batch('claims') }}
     where {{ county_from_geoid('censusGeoid') }} != cast(countycode as varchar)
 
 )

@@ -15,10 +15,11 @@ years as (
 
     select
         yr as exposure_year,
-        make_date(yr, 1, 1) as year_start,
-        make_date(yr + 1, 1, 1) as next_year_start
+        {{ date_of('yr', 1, 1) }} as year_start,
+        {{ date_of('yr + 1', 1, 1) }} as next_year_start
     from (
-        select unnest(range({{ var('exposure_first_year') }}, {{ var('exposure_last_year') }} + 1)) as yr
+        select n as yr
+        from ({{ int_range(var('exposure_first_year'), var('exposure_last_year')) }}) as r
     ) as calendar
 
 ),
@@ -57,14 +58,14 @@ select
     o.is_invalid_cancellation_date,
     o.is_invalid_county,
     o.is_unknown_flood_zone,
-    cast(round(o.total_premium_usd * o.in_force_days_in_year / o.term_days, 6) as decimal(18, 6))
+    cast(round(cast(o.total_premium_usd * o.in_force_days_in_year as double) / o.term_days, 6) as decimal(18, 6))
         as earned_premium_proxy,
     -- Sensitivity only. Formula B divides by the days actually in force instead of the scheduled term.
     cast(round(
-        o.total_premium_usd * o.in_force_days_in_year
+        cast(o.total_premium_usd * o.in_force_days_in_year as double)
         / {{ dbt.datediff('o.policy_effective_date', 'o.end_date', 'day') }}, 6
     ) as decimal(18, 6)) as earned_premium_proxy_b,
-    cast(round(o.policy_count * o.in_force_days_in_year / o.days_in_year, 8) as decimal(18, 8))
+    cast(round(cast(o.policy_count * o.in_force_days_in_year as double) / o.days_in_year, 8) as decimal(18, 8))
         as earned_unit_years,
     o.exposure_year between {{ var('publish_first_year') }} and {{ var('publish_last_year') }} as is_publish_year
 from overlap as o

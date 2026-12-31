@@ -5,6 +5,8 @@ version: 2
 # ("30 to 60 days" per its FAQ): warn after 60 days, error after 90.
 sources:
   - name: nfip_raw
+    # DuckDB ignores this and reads external_location.
+    schema: "{{ 'raw' if target.type == 'snowflake' else 'nfip_raw' }}"
     loaded_at_field: "cast(asOfDate as timestamp)"
     freshness:
       warn_after: {count: 60, period: day}
@@ -13,6 +15,12 @@ sources:
       - name: policies
         description: Canonical Texas NFIP policy batch (OpenFEMA NfipPolicies v3), effective 2014 onward.
         config:
+          # A Snowflake raw table can hold several batches; freshness is that of the canonical one.
+          freshness:
+            warn_after: {count: 60, period: day}
+            error_after: {count: 90, period: day}
+            filter: >-
+              {{ "load_batch_id = '" ~ var('policies_batch') ~ "'" if target.type == 'snowflake' else '1 = 1' }}
           meta:
             external_location: >-
               {{ "read_csv('dbt/fixtures/policies.csv', header=true, all_varchar=true)" if target.name == 'ci'
@@ -24,6 +32,12 @@ sources:
       - name: claims
         description: Canonical Texas NFIP claims batch (OpenFEMA NfipClaims v3), loss dates 2015 onward.
         config:
+          # A Snowflake raw table can hold several batches; freshness is that of the canonical one.
+          freshness:
+            warn_after: {count: 60, period: day}
+            error_after: {count: 90, period: day}
+            filter: >-
+              {{ "load_batch_id = '" ~ var('claims_batch') ~ "'" if target.type == 'snowflake' else '1 = 1' }}
           meta:
             external_location: >-
               {{ "read_csv('dbt/fixtures/claims.csv', header=true, all_varchar=true)" if target.name == 'ci'
