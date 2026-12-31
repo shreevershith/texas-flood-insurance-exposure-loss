@@ -67,7 +67,7 @@ and the second one is canonical. The policy batch is described by `docs/day0_man
 | target | database | data | state |
 |---|---|---|---|
 | `dev` | `data_raw/dbt_dev.duckdb` | canonical Parquet batches | built |
-| `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built, run locally |
+| `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built, run locally; workflow not yet run on GitHub |
 | `snowflake` | none | none | **PLANNED**: placeholder profile, never run |
 
 dbt reads raw files in place as external sources. No copy step loads them first.
@@ -244,7 +244,7 @@ run.
 
 | control | state |
 |---|---|
-| Credentials in the repository | none. `dbt/profiles.yml` holds DuckDB paths and `env_var` placeholders |
+| Credentials in the repository | none. `dbt/profiles.yml` is ignored; `dbt/profiles.example.yml` holds DuckDB paths and `env_var` placeholders, with no password field |
 | Snowflake sign in | **PLANNED**: browser sign in (`externalbrowser`), values from environment variables |
 | Ignored by git | raw data, databases, Parquet, `.env`, keys, virtual environments, profile files |
 | Telemetry | dbt anonymous usage statistics are off |

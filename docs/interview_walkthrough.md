@@ -81,8 +81,8 @@ They fail the build when a mart column is added, dropped or retyped. A downstrea
 ### Why test on fixtures?
 
 The fixtures are tiny synthetic rows, so anyone can run every model and test without the data. They show the SQL
-runs. Correctness on real data comes from the data tests and reconciliation on the dev target. No CI service runs it
-yet.
+runs. Correctness on real data comes from the data tests and reconciliation on the dev target. A GitHub Actions
+workflow is written for this; it has not run on GitHub yet.
 
 ### How would you control cost?
 
@@ -102,7 +102,7 @@ Journal page checksums from the first extract, and avoid pinning tests and scrip
 ## Claims not to make yet
 
 - Do not say it runs on Snowflake, is scheduled with Airflow or has a Power BI dashboard.
-- Do not say it has continuous integration. There is a `ci` target; no service runs it.
+- Do not say continuous integration passes on GitHub. The workflow has not run there yet.
 - Do not say it is in production or published, or that anyone uses it.
 - Do not call the ratio an actuarial or calendar year loss ratio.
 - Do not say premium is gross or includes ICC as a fact. Both are inferences.

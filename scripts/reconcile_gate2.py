@@ -8,7 +8,7 @@ import re
 
 import duckdb
 
-from load_duckdb import ROOT, parquet_glob
+from load_duckdb import ROOT, parquet_glob, require_built, require_raw
 
 DEV_DB = ROOT / "data_raw" / "dbt_dev.duckdb"
 OUT = ROOT / "docs" / "gate2_reconciliation.csv"
@@ -72,6 +72,8 @@ def metadata_problems(manifest):
 
 def reconcile():
     """Write the comparison CSV. Return its rows and a list of problems (empty when everything matches)."""
+    require_raw()
+    require_built(DEV_DB)
     manifest = json.loads((ROOT / "docs" / "manifest.json").read_text())
     problems = metadata_problems(manifest)
     rows = []

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import duckdb
 
-from load_duckdb import parquet_glob
+from load_duckdb import parquet_glob, require_raw
 from extract_openfema import DATASETS, ROOT, WORKERS, count, partitions, register, sha256, whole_filter
 
 MANIFEST = ROOT / "docs" / "manifest.json"
@@ -34,6 +34,7 @@ def claim_stats(con, glob):
 
 
 def main():
+    require_raw()
     manifest = json.loads(MANIFEST.read_text())
     day0 = load("docs/day0_manifest.json")
     run0 = day0["run_id"]

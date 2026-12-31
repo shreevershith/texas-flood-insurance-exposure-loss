@@ -106,7 +106,7 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 |---|---|
 | Extraction with manifest, checksums and resume | built |
 | dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
-| CI target on synthetic fixtures | built; runs locally, **no CI service is configured** |
+| CI on synthetic fixtures | built and run locally; the GitHub Actions workflow **has not run on GitHub** |
 | Snowflake | planned: placeholder profile only, no account, adapter not installed |
 | Airflow | planned |
 | Power BI dashboard | planned: declared as a dbt exposure only |
@@ -123,19 +123,76 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
+dbt reads `dbt/profiles.yml`, which is not committed. Create it from the template:
+
+```powershell
+Copy-Item dbt\profiles.example.yml dbt\profiles.yml
+```
+
+On macOS or Linux, use `cp` and the `.venv/bin/` paths.
+
 ### Local CI run (no downloaded data)
 
 ```powershell
 .venv\Scripts\dbt build --project-dir dbt --profiles-dir dbt --target ci
 ```
 
-This builds every model on the files in `dbt/fixtures/`. It proves the SQL and tests run, not that the numbers are
-right.
+This builds every model on the files in `dbt/fixtures/` and runs the data and unit tests. It needs committed files
+only. It proves the SQL and tests run, not that the numbers are right.
+
+```powershell
+.venv\Scripts\sqlfluff lint dbt\models dbt\macros
+```
+
+```powershell
+.venv\Scripts\python scripts\check_doc_links.py
+```
+
+On Windows, set `PYTHONUTF8` to 1 before you redirect `sqlfluff` output to a file or `NUL`. Without it, `sqlfluff`
+can fail with `UnicodeEncodeError` and exit 1 although the lint passed.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+```
+
+[The GitHub Actions workflow](.github/workflows/ci.yml) runs the same steps on push and pull request. It uses no
+secrets and downloads no FEMA data.
+
+### Precommit checks
+
+Run sqlfluff, yamllint and basic file checks before each commit. The first run downloads the hooks.
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+```
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+```powershell
+pre-commit install
+```
+
+```powershell
+pre-commit run --all-files
+```
+
+Commit from a shell where the environment is active, so the sqlfluff hook finds dbt. `dbt/profiles.yml` must exist.
 
 ### Full data run
 
 This needs the raw batches named in [docs/manifest.json](docs/manifest.json) under `data_raw/`. They are not in the
-repository.
+repository, and the scripts stop with a message that lists any missing folder. The steps run in this order:
+
+| step | script | makes |
+|---|---|---|
+| 1. extract (network) | `extract_openfema.py claims`, `extract_openfema.py policies` | raw batch and manifest entry |
+| 2. choose the canonical batch | `canonical_batches.py` | `canonical` in the manifest |
+| 3. build and profile | `verify_generation.py` | local databases, profile files, Day 0 and Gate 1A reports |
+| 4. build and check | `run_gate4.py` | dbt targets, tests, lint, reconciliation, Gate 4 report |
+
+Steps 1 and 2 made the current batches and are not rerun to reproduce them. With those batches present, run:
 
 ```powershell
 .venv\Scripts\python scripts\verify_generation.py
@@ -144,9 +201,6 @@ repository.
 ```powershell
 .venv\Scripts\python scripts\run_gate4.py
 ```
-
-The first command builds the local databases, profile files and the Day 0 and Gate 1A reports. The second builds
-both dbt targets, runs tests, lint and reconciliation, and writes the Gate 4 report.
 
 **Limit:** a fresh clone cannot download the same batches again. OpenFEMA serves only the current data. Running on a
 newer extract needs the steps in the [runbook](docs/runbook.md#monthly-extract), and some checks are pinned to the
@@ -181,6 +235,7 @@ seed gains, loses or renames a column, run once per target:
 | [Metric dictionary](docs/metric_dictionary.md) | canonical metric definitions |
 | [Decision log](docs/decision_log.md) | what was chosen and why |
 | [Runbook](docs/runbook.md) | how to operate it |
+| [Snowflake trial checklist](docs/snowflake_trial_checklist.md) | planned trial design |
 | [Interview walkthrough](docs/interview_walkthrough.md) | how to present it |
 | [Glossary](docs/glossary.md) | terms |
 | [Premium definitions](docs/premium_definitions.md) | source field wording and refund rules |
@@ -197,11 +252,19 @@ Gate reports: [Day 0](docs/day0_profile_report.md), [Gate 1A](docs/gate1a_report
 - The Harvey flag is a date window (August and September 2017), not a cause of loss.
 - 2025 is immature and 2024 is still developing. Older years are not necessarily final.
 - The state x year mart is not suppressed.
-- Nothing has been tested on Snowflake, and some staging SQL is DuckDB specific.
+- Nothing has been tested on Snowflake, and some staging SQL is DuckDB specific. See the
+  [trial checklist](docs/snowflake_trial_checklist.md).
 
 ## Data attribution
 
-Data source: [OpenFEMA](https://www.fema.gov/about/openfema), NFIP Redacted Policies v3 and Redacted Claims v3.
+Data source: [OpenFEMA](https://www.fema.gov/about/reports-and-data/openfema), NFIP Redacted Policies v3 and Redacted Claims v3.
 FEMA and the Federal Government cannot vouch for the data or analyses derived from it after it has been retrieved
 from FEMA's website. See the [OpenFEMA terms](https://www.fema.gov/about/openfema/terms-conditions).
-County names come from the U.S. Census Bureau 2020 county code file.
+County names come from the U.S. Census Bureau
+[2020 county code file](https://www2.census.gov/geo/docs/reference/codes2020/cou/st48_tx_cou2020.txt).
+Raw FEMA extracts are not in this repository.
+
+## License
+
+The code is under the [MIT license](LICENSE), copyright Shreevershith Kollabettu. The license does not cover FEMA or
+Census data, which keep their own terms.

@@ -1,0 +1,29 @@
+# Install and run: see "Precommit checks" in README.md.
+# Recorded data files are excluded: reports and hashes are compared byte for byte.
+exclude: ^(seeds/|docs/.*\.(json|csv|txt)$)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-json
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: detect-private-key
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--strict]
+  - repo: local
+    hooks:
+      # Uses the project environment, because the dbt templater needs dbt and the adapter.
+      - id: sqlfluff
+        name: sqlfluff lint
+        entry: sqlfluff lint
+        language: system
+        # One process at a time: the templater opens the ci DuckDB file, which allows one writer.
+        require_serial: true
+        files: ^dbt/(models|macros)/.*\.sql$

@@ -10,7 +10,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from extract_openfema import sha256  # noqa: E402
-from load_duckdb import DB  # noqa: E402
+from load_duckdb import DB, require_built, require_raw  # noqa: E402
 
 SECRET = re.compile(
     r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{30,}"
@@ -24,6 +24,8 @@ def check(label, ok):
 
 
 def main():
+    require_raw()
+    require_built(DB)
     manifest = json.loads((ROOT / "docs" / "day0_manifest.json").read_text())
     con = duckdb.connect(str(DB), read_only=True)
     results = []

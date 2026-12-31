@@ -1,0 +1,14 @@
+extends: default
+ignore: |
+  .venv/
+  dbt/target/
+  dbt/logs/
+rules:
+  # dbt test definitions read better on one line; the SQL limit is enforced by sqlfluff.
+  line-length: disable
+  document-start: disable
+  truthy:
+    check-keys: false
+  braces:
+    max-spaces-inside: 1
+  new-lines: disable

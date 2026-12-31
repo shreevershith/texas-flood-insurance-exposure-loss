@@ -13,6 +13,7 @@ data_raw/*
 *.pem
 *.key
 secrets*
+# local dbt profile; dbt/profiles.example.yml is the committed template
 profiles.yml
 # virtual environments
 .venv/
@@ -25,7 +26,6 @@ __pycache__/
 data_profile/*
 !data_profile/.gitkeep
 # dbt
-!dbt/profiles.yml
 dbt/target/
 dbt/logs/
 dbt/.user.yml

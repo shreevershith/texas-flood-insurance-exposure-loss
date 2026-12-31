@@ -8,9 +8,9 @@ import json
 import duckdb
 import yaml
 
-from load_duckdb import ROOT
+from load_duckdb import ROOT, require_built, require_raw
 from reconcile_gate2 import DEV_DB, reconcile as reconcile_staging
-from reconcile_gate3 import reconcile as reconcile_intermediate
+from reconcile_gate3 import GATE1A_DB, reconcile as reconcile_intermediate
 from run_gate2 import TARGET, build, dbt, md, results, run
 
 # test: (gate that added it, tied to a known quality issue: yes / partly / no, why it is expected)
@@ -42,6 +42,8 @@ def money(value):
 
 
 def main():
+    require_raw()
+    require_built(GATE1A_DB)
     project = yaml.safe_load((ROOT / "dbt" / "dbt_project.yml").read_text(encoding="utf-8"))["vars"]
     first, last = project["publish_first_year"], project["publish_last_year"]
     ci_tests, ci = build("ci", select=[])

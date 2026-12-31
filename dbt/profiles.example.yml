@@ -1,4 +1,5 @@
-# No credentials belong in this file. DuckDB paths are relative to the repository root.
+# Template. Copy to dbt/profiles.yml, which git ignores.
+# No credentials belong in either file. DuckDB paths are examples, relative to the repository root.
 tx_flood:
   target: dev
   outputs:

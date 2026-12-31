@@ -2,7 +2,7 @@
 import csv
 import json
 
-from load_duckdb import ROOT
+from load_duckdb import ROOT, require_built
 
 DIR = ROOT / "data_profile" / "gate1a"
 AS_IS = ("year", "eff_year", "loss_year", "reason_code")
@@ -50,6 +50,7 @@ def scenario(rule, formula):
 
 
 def build():
+    require_built(DIR / "suppression_scenarios.csv")
     m = json.loads((ROOT / "docs" / "manifest.json").read_text())
     cmp, pre, can = m["claims_batch_comparison"], m["pre2014_reconciliation"], m["canonical"]
     batch = {(b["run_id"], b["dataset"]): b for b in m["batches"]}

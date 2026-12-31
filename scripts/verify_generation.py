@@ -3,6 +3,7 @@ import subprocess
 import sys
 
 from extract_openfema import ROOT, sha256
+from load_duckdb import require_raw
 
 STEPS = ["build_seeds", "load_duckdb", "profile_day0", "report_day0", "load_gate1a", "profile_gate1a", "report_gate1a"]
 
@@ -21,6 +22,7 @@ def generate():
 
 
 def main():
+    require_raw()
     first, second = generate(), generate()
     names = sorted(first.keys() | second.keys())
     different = [k for k in names if first.get(k) != second.get(k)]

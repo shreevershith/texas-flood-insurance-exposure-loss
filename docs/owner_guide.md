@@ -1,6 +1,7 @@
 # Owner guide
 
-For Shreevershith. The project in plain language, from the ground up. Terms are in the [glossary](glossary.md).
+The project in plain language, from the ground up. Written by Shreevershith Kollabettu as a learning project and
+reference. Terms are in the [glossary](glossary.md).
 Exact rules are in the [metric dictionary](metric_dictionary.md).
 
 ## 1. What the project does
@@ -10,7 +11,7 @@ policies and one of claims. This project takes the Texas rows and answers: in ea
 much premium was earned, how much was paid, and how do they compare?
 
 The pipeline downloads the data, keeps the downloaded files unchanged, cleans and flags them, summarises them into
-tables, and tests those tables. It runs on your machine with DuckDB and dbt. It does not use Snowflake, Airflow or
+tables, and tests those tables. It runs on one computer with DuckDB and dbt. It does not use Snowflake, Airflow or
 Power BI yet.
 
 **Self check**
@@ -20,7 +21,7 @@ Power BI yet.
 
 ## 2. Grain
 
-Grain means "what one row stands for". Get it wrong and you count things twice.
+Grain means "what one row stands for". Getting it wrong counts things twice.
 
 | table | one row is | example row means |
 |---|---|---|
@@ -166,7 +167,7 @@ Suppression does not remove all volatility. A catastrophe year gives very high r
 ## 10. Freshness and asOfDate
 
 `asOfDate` is the date a record was created or last updated in FEMA's source system. The newest one in a batch says
-how current the data is. Download time does not: you can download old data today.
+how current the data is. Download time does not: old data can be downloaded today.
 
 Policies are as of 2026-12-12 and claims as of 2026-11-16. The build warns when the newest date is more than 60 days
 old and fails past 90.

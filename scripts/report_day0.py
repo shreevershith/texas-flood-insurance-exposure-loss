@@ -5,9 +5,10 @@ import os
 
 import duckdb
 
-from load_duckdb import DB, ROOT
+from load_duckdb import DB, ROOT, require_built
 
 os.chdir(ROOT)
+require_built(DB, "data_profile/claim_geoid_county_match.csv")
 db = duckdb.connect(str(DB), read_only=True)
 def q(sql): return db.execute(sql).fetchone()
 def n(sql): return f"{q(sql)[0]:,}"

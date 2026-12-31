@@ -3,12 +3,13 @@ import json
 
 import duckdb
 
-from load_duckdb import ROOT, parquet_glob
+from load_duckdb import ROOT, parquet_glob, require_raw
 
 DB = ROOT / "data_raw" / "gate1a.duckdb"
 
 
 def main():
+    require_raw()
     canonical = json.loads((ROOT / "docs" / "manifest.json").read_text())["canonical"]
     policy_files = [parquet_glob(canonical["policies"], "policies")]
     if "policies_pre2014" in canonical:

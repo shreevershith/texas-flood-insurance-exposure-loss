@@ -9,7 +9,7 @@ import json
 
 import duckdb
 
-from load_duckdb import ROOT, parquet_glob
+from load_duckdb import ROOT, parquet_glob, require_built, require_raw
 from reconcile_gate2 import DEV_DB, compare
 
 OUT = ROOT / "docs" / "gate3_reconciliation.csv"
@@ -47,6 +47,8 @@ def raw_exposure(policies):
 
 
 def reconcile():
+    require_raw()
+    require_built(DEV_DB, GATE1A_DB)
     canonical = json.loads((ROOT / "docs" / "manifest.json").read_text())["canonical"]
     policies, claims = (f"read_parquet('{parquet_glob(canonical[d], d)}', union_by_name=true)"
                         for d in ("policies", "claims"))

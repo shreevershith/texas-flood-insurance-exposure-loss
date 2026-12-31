@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import duckdb
 
 from extract_openfema import DATASETS, PAGE, ROOT, WORKERS, count, partitions
+from load_duckdb import require_raw
 
 
 def utc(ts):
@@ -44,6 +45,7 @@ def resume_incident(raw, files):
 
 
 def main():
+    require_raw()
     path = ROOT / "docs" / "day0_manifest.json"
     manifest = json.loads(path.read_text())
     claims = manifest["datasets"]["claims"]

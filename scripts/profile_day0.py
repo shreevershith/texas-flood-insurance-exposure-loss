@@ -9,7 +9,7 @@ from pathlib import Path
 
 import duckdb
 
-from load_duckdb import DB
+from load_duckdb import DB, require_built
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data_profile"
@@ -31,6 +31,7 @@ def run(db, sql_dir, out):
 
 
 def main():
+    require_built(DB)
     run(DB, ROOT / "sql_profile", OUT)
 
 

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from canonical_batches import pages  # noqa: E402
 from extract_openfema import sha256  # noqa: E402
+from load_duckdb import require_built, require_raw  # noqa: E402
 from load_gate1a import DB  # noqa: E402
 
 FAILED = []
@@ -22,6 +23,8 @@ def check(name, ok):
 
 
 def main():
+    require_raw()
+    require_built(DB, "data_profile/gate1a/county_validation.csv")
     manifest = json.loads((ROOT / "docs" / "manifest.json").read_text())
     canonical = manifest["canonical"]
     for batch in manifest["batches"]:
