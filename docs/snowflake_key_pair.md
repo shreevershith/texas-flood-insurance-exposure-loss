@@ -1,6 +1,6 @@
 # Key pair login for the dbt service user
 
-**PLANNED: no Snowflake account exists and none of these steps has been run against one.**
+**Used for the live Snowflake build on 2026-12-31.** Private keys stay outside the repository.
 
 The service user `TF_DBT_SVC` has no password. dbt and `scripts/load_snowflake.py` sign in with a private key.
 Snowflake holds only the matching public key.

@@ -1,4 +1,4 @@
-"""PLANNED Snowflake raw load of the canonical batches. It has never run against a Snowflake account.
+"""Snowflake raw load of the canonical batches. Gate 6 live load passed on 2026-12-31.
 
 PUT the batch to an internal stage, COPY INTO a typed raw table, stamp batch id, extract time, source file and row
 hash, then check counts and totals against the local files. A batch already loaded with the manifest row count is
@@ -54,8 +54,9 @@ def columns(glob):
 
 
 def totals_sql(dataset):
-    """Row count, sum of id and one amount total: the same select on the local files and on Snowflake."""
-    return f"select count(*), sum(id), sum({CHECK_COLUMN[dataset]}::decimal(38, 2))"
+    """Row count, sum of id, one amount total and asOfDate range: same select locally and on Snowflake."""
+    return (f"select count(*), sum(id), sum({CHECK_COLUMN[dataset]}::decimal(38, 2)), "
+            "min(asOfDate), max(asOfDate)")
 
 
 def local_totals(glob, dataset):
@@ -125,9 +126,9 @@ def load_batch(cur, info, glob, expected):
             raise
         log_files(cur, info)
 
-    rows, id_sum, check_sum = cur.execute(
+    rows, id_sum, check_sum, min_as_of, max_as_of = cur.execute(
         f"{totals_sql(dataset)} from {table} where load_batch_id = '{run}'").fetchone()
-    matches = (rows, id_sum, check_sum) == expected and rows == info["rows"]
+    matches = (rows, id_sum, check_sum, min_as_of, max_as_of) == expected and rows == info["rows"]
     status = ("loaded" if action == "load" else "already loaded") if matches else "MISMATCH"
     cur.execute(f"insert into {DB}.admin.load_audit values (current_timestamp(), %s, %s, %s, %s, %s, %s, %s)",
                 (dataset, run, info["rows"], rows, id_sum, check_sum, status))
@@ -166,7 +167,8 @@ def connect(role, warehouse, schema, query_tag):
         private_key_file=os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"],
         private_key_file_pwd=os.environ.get("DBT_ENV_SECRET_SNOWFLAKE_PASSPHRASE") or None,
         role=role, warehouse=warehouse, database=DB, schema=schema,
-        session_parameters={"QUERY_TAG": query_tag})
+        # Parquet asOfDate is midnight UTC. A US session timezone shifts the NTZ copy to the prior day.
+        session_parameters={"QUERY_TAG": query_tag, "TIMEZONE": "UTC"})
 
 
 def main():

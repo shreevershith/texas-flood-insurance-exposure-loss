@@ -1,6 +1,6 @@
 # Snowflake trial run plan
 
-**Snowflake is PLANNED in this project until a live build passes. No account or trial exists.** Creating the account
+**Snowflake live build passed on 2026-12-31.** See [Gate 6 report](gate6_report.md). Creating the account
 needs explicit approval, because the 30 day clock starts at sign up.
 
 ## Limits (official pages, accessed 2026-12-30)

@@ -129,10 +129,10 @@ Not tested. Adding earlier years would need:
 `run_gate4.py` writes the report, then fails if the docs no longer show the Harvey and period headline ratios and
 the Harvey paid amount. Other numbers in the docs are not checked automatically.
 
-## Snowflake (PLANNED)
+## Snowflake
 
 No account exists and nothing has run on Snowflake. Before any run, approve a trial. Then follow the
-[trial run plan](snowflake_trial_plan.md); the [cost controls](architecture.md#cost-controls-for-snowflake-planned)
+[trial run plan](snowflake_trial_plan.md); the [cost controls](architecture.md#cost-controls-for-snowflake)
 are part of its bootstrap step.
 
 ## Airflow (PLANNED)

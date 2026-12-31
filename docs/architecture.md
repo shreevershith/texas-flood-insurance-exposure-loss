@@ -21,10 +21,10 @@ flowchart TD
     FIX[dbt/fixtures CSV] -->|ci target| STG
     MART --> REP[gate4_report.md<br/>and reconciliation]
     MART -.-> BI[Power BI<br/>PLANNED]
-    RAW -.-> SNOW[Snowflake<br/>PLANNED]
+    RAW --> SNOW[Snowflake<br/>live build]
 
     classDef planned stroke-dasharray: 5 5;
-    class BI,SNOW planned;
+    class BI planned;
 ```
 
 ## Source systems
@@ -69,7 +69,7 @@ and the second one is canonical. The policy batch is described by `docs/day0_man
 |---|---|---|---|
 | `dev` | `data_raw/dbt_dev.duckdb` | canonical Parquet batches | built |
 | `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built, run locally; workflow not yet run on GitHub |
-| `snowflake` | `TEXAS_FLOOD` | raw tables loaded by `scripts/load_snowflake.py` | **PLANNED**: compiles offline, never connected |
+| `snowflake` | `TEXAS_FLOOD` | raw tables loaded by `scripts/load_snowflake.py` | built and parity checked; see [Gate 6 report](gate6_report.md) |
 
 dbt reads raw files in place as external sources. No copy step loads them first.
 
@@ -252,12 +252,12 @@ run.
 | control | state |
 |---|---|
 | Credentials in the repository | none. `dbt/profiles.yml` is ignored; `dbt/profiles.example.yml` holds DuckDB paths and `env_var` placeholders, with no password field |
-| Snowflake sign in | **PLANNED**: [key pair](snowflake_key_pair.md) for a service user; key outside the repository, values from environment variables |
+| Snowflake sign in | [key pair](snowflake_key_pair.md) for a service user; key outside the repository, values from environment variables |
 | Ignored by git | raw data, databases, Parquet, `.env`, keys, virtual environments, profile files |
 | Telemetry | dbt anonymous usage statistics are off |
 | API requests | carry a generic client name and no personal data |
 
-## Cost controls for Snowflake (PLANNED)
+## Cost controls for Snowflake
 
 Nothing exists on Snowflake. `sql_snowflake/00_bootstrap.sql` defines:
 

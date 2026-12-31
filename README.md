@@ -40,11 +40,11 @@ flowchart LR
     F --> D
     F --> E
     E -.-> G[Power BI<br/>dashboard<br/>PLANNED]
-    B -.-> H[Snowflake<br/>PLANNED]
+    B --> H[Snowflake<br/>live build]
     I[Airflow schedule<br/>PLANNED] -.-> A
 
     classDef planned stroke-dasharray: 5 5;
-    class G,H,I planned;
+    class G,I planned;
 ```
 
 ## Model layers
@@ -108,7 +108,7 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 | Extraction with manifest, checksums and resume | built |
 | dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
 | CI on synthetic fixtures | built and run locally; the GitHub Actions workflow **has not run on GitHub** |
-| Snowflake | planned: setup SQL, load and parity scripts and SQL port written; no account, nothing run on Snowflake |
+| Snowflake | built: raw load, dbt build, unit tests, freshness, and 9 of 9 parity passed; see [Gate 6 report](docs/gate6_report.md) |
 | Airflow | planned |
 | Power BI dashboard | planned: declared as a dbt exposure only |
 
@@ -236,9 +236,9 @@ seed gains, loses or renames a column, run once per target:
 | [Metric dictionary](docs/metric_dictionary.md) | canonical metric definitions |
 | [Decision log](docs/decision_log.md) | what was chosen and why |
 | [Runbook](docs/runbook.md) | how to operate it |
-| [Snowflake trial checklist](docs/snowflake_trial_checklist.md) | planned trial design |
-| [Snowflake trial run plan](docs/snowflake_trial_plan.md) | planned order of work |
-| [Key pair login](docs/snowflake_key_pair.md) | planned Snowflake sign in |
+| [Snowflake trial checklist](docs/snowflake_trial_checklist.md) | trial design and live checks |
+| [Snowflake trial run plan](docs/snowflake_trial_plan.md) | order of work used for live build |
+| [Key pair login](docs/snowflake_key_pair.md) | Snowflake service user sign in |
 | [Interview walkthrough](docs/interview_walkthrough.md) | how to present it |
 | [Glossary](docs/glossary.md) | terms |
 | [Premium definitions](docs/premium_definitions.md) | source field wording and refund rules |

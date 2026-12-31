@@ -1,6 +1,6 @@
 # Snowflake trial checklist
 
-**Everything in this document is PLANNED. No Snowflake account or trial exists, and nothing has run on Snowflake.** Starting the trial needs explicit approval, because the 30 day clock starts at sign up.
+**Snowflake live build passed on 2026-12-31.** See [Gate 6 report](gate6_report.md) for measured load, dbt, parity, and credit results.
 
 ## 1. Trial facts (official pages, accessed 2026-12-30)
 
@@ -17,10 +17,10 @@
 | at the end | the account is suspended; unused balance expires | [Trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account) |
 | cancelling | only through Snowflake Support, not the web interface | [Trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account) |
 
-Recommendation (PLANNED): Standard Edition, because nothing in this design needs an Enterprise feature; an AWS US region;
+Choice used: Standard Edition, because nothing in this design needs an Enterprise feature; an AWS US region;
 no credit card, so no Cortex. The project has no AI step.
 
-## 2. Design (PLANNED)
+## 2. Design
 
 | topic | where it lives |
 |---|---|

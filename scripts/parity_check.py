@@ -1,6 +1,6 @@
 """Compare the nine marts and dimensions of a DuckDB build with another build.
 
-The other side is a second DuckDB file, or the Snowflake marts (PLANNED, never run). Per table: row count, a hash of
+The other side is a second DuckDB file, or the Snowflake marts. Per table: row count, a hash of
 the grain keys, totals of the additive measures, and every column row by row. Counts, text, dates and flags must be
 equal; dollars and unit years may differ by 0.01 and ratios by 0.000001. Exit code 1 means a difference.
 

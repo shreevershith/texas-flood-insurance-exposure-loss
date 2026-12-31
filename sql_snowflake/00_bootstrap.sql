@@ -24,13 +24,13 @@ grant role tf_transformer to user tf_dbt_svc;
 -- 2. Warehouses, database and schemas.
 use role sysadmin;
 
-create warehouse if not exists tf_load_wh initially_suspended = true;
-create warehouse if not exists tf_transform_wh initially_suspended = true;
-create warehouse if not exists tf_bi_wh initially_suspended = true;
+create warehouse if not exists tf_load_wh warehouse_type = standard initially_suspended = true;
+create warehouse if not exists tf_transform_wh warehouse_type = standard initially_suspended = true;
+create warehouse if not exists tf_bi_wh warehouse_type = standard initially_suspended = true;
 
-alter warehouse tf_load_wh set warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true;
-alter warehouse tf_transform_wh set warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true;
-alter warehouse tf_bi_wh set warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true;
+alter warehouse tf_load_wh set warehouse_type = standard warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true;
+alter warehouse tf_transform_wh set warehouse_type = standard warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true;
+alter warehouse tf_bi_wh set warehouse_type = standard warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true;
 
 create database if not exists texas_flood;
 create schema if not exists texas_flood.raw;

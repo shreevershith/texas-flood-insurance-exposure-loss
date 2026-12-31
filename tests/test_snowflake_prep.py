@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from load_snowflake import load_action, statements  # noqa: E402
+from load_snowflake import load_action, statements, totals_sql  # noqa: E402
 from parity_check import MART_KEYS, compare, compare_table, read_duckdb, report  # noqa: E402
 from run_gate4 import MARTS  # noqa: E402
 
@@ -61,6 +61,9 @@ class Load(unittest.TestCase):
         self.assertEqual(load_action(10, 10), "skip")
         with self.assertRaises(SystemExit):
             load_action(9, 10)
+
+    def test_totals_check_as_of_range(self):
+        self.assertIn("min(asOfDate), max(asOfDate)", totals_sql("claims"))
 
     def test_row_hash_excludes_id(self):
         info = {"dataset": "claims", "run": "r1", "extract_at": "2026-01-01T00:00:00+00:00"}
