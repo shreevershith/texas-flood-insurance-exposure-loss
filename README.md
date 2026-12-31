@@ -30,15 +30,16 @@ built. Nothing is published.
 Solid boxes are built. Dashed boxes are planned and do not exist.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    A[OpenFEMA API v3] --> B[Raw Parquet batches<br/>manifest and SHA-256]
+    A[OpenFEMA API v3] --> B[Raw Parquet<br/>batches, manifest<br/>and SHA-256]
     B --> C[dbt staging]
     C --> D[dbt intermediate]
     D --> E[dbt marts<br/>DuckDB]
     F[Seeds: counties,<br/>flood zones] --> C
     F --> D
     F --> E
-    E -.-> G[Power BI dashboard<br/>PLANNED]
+    E -.-> G[Power BI<br/>dashboard<br/>PLANNED]
     B -.-> H[Snowflake<br/>PLANNED]
     I[Airflow schedule<br/>PLANNED] -.-> A
 

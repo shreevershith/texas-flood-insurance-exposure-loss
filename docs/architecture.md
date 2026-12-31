@@ -8,9 +8,10 @@ for choices are in the [decision log](decision_log.md). Anything marked **PLANNE
 Solid boxes are built. Dashed boxes are planned.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    API[OpenFEMA API v3] -->|extract_openfema.py| RAW[data_raw/run_id/<br/>read-only Parquet pages]
-    RAW --> MAN[docs/batches and manifest.json<br/>rows, SHA-256, vintage]
+    API[OpenFEMA API v3] -->|extract_openfema.py| RAW[data_raw/run_id/<br/>read-only<br/>Parquet pages]
+    RAW --> MAN[docs/batches<br/>and manifest.json<br/>rows, SHA-256,<br/>vintage]
     RAW --> STG[staging]
     SEED[seeds: tx_county,<br/>flood_zone_map] --> STG
     STG --> INT[intermediate]
@@ -18,9 +19,9 @@ flowchart TD
     INT --> MART[marts]
     SEED --> MART
     FIX[dbt/fixtures CSV] -->|ci target| STG
-    MART --> REP[gate4_report.md and reconciliation]
-    MART -.-> BI[Power BI PLANNED]
-    RAW -.-> SNOW[Snowflake PLANNED]
+    MART --> REP[gate4_report.md<br/>and reconciliation]
+    MART -.-> BI[Power BI<br/>PLANNED]
+    RAW -.-> SNOW[Snowflake<br/>PLANNED]
 
     classDef planned stroke-dasharray: 5 5;
     class BI,SNOW planned;
@@ -186,6 +187,7 @@ Both earn nothing.
 ## Full outer join design and Unknown members
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     E[exposure aggregated<br/>to mart grain] --> J1{full outer join}
     L[losses aggregated<br/>to mart grain] --> J1
@@ -265,14 +267,15 @@ No scheduler exists, and switching the canonical batch is not automated today (s
 [runbook](runbook.md#monthly-extract)).
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    S[PLANNED: monthly schedule] -.-> X[PLANNED: extract new batch]
-    X -.-> V[PLANNED: verify counts and checksums]
-    V -.-> F[PLANNED: check asOfDate freshness]
-    F -.-> B[PLANNED: build and test]
-    B -.-> D{PLANNED: passes?}
-    D -.->|yes| P[PLANNED: name batch canonical]
-    D -.->|no| K[PLANNED: keep previous batch]
+    S[PLANNED:<br/>monthly schedule] -.-> X[PLANNED:<br/>extract new batch]
+    X -.-> V[PLANNED:<br/>verify counts<br/>and checksums]
+    V -.-> F[PLANNED:<br/>check asOfDate<br/>freshness]
+    F -.-> B[PLANNED:<br/>build and test]
+    B -.-> D{PLANNED:<br/>passes?}
+    D -.->|yes| P[PLANNED:<br/>name batch<br/>canonical]
+    D -.->|no| K[PLANNED:<br/>keep previous<br/>batch]
 
     classDef planned stroke-dasharray: 5 5;
     class S,X,V,F,B,D,P,K planned;
