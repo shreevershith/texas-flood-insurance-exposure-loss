@@ -1,0 +1,4 @@
+expression SnowflakeServer = "REPLACE_WITH_SNOWFLAKE_SERVER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression SnowflakeWarehouse = "TF_BI_WH" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression SnowflakeDatabase = "TEXAS_FLOOD" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression SnowflakeRole = "TF_READER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

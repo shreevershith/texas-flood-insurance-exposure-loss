@@ -1,0 +1,141 @@
+table FactCountyZoneYear
+	lineageTag: factcountyzoneyear
+	measure 'CountyZoneYear Earned Premium Proxy A' = SUM(FactCountyZoneYear[earned_premium_proxy_a_usd])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Earned Premium Proxy B' = SUM(FactCountyZoneYear[earned_premium_proxy_b_usd])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Earned Unit Years' = SUM(FactCountyZoneYear[earned_unit_years])
+		formatString: #,##0
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Claim Count' = SUM(FactCountyZoneYear[claim_count])
+		formatString: #,##0
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Net Paid Incl ICC' = SUM(FactCountyZoneYear[total_net_paid_incl_icc_usd])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Net Paid Excl ICC' = SUM(FactCountyZoneYear[total_net_paid_excl_icc_usd])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Net ICC Paid' = SUM(FactCountyZoneYear[net_icc_paid_usd])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Harvey Net Paid' = SUM(FactCountyZoneYear[harvey_net_paid_usd])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Loss Ratio Proxy' = DIVIDE([CountyZoneYear Net Paid Incl ICC],[CountyZoneYear Earned Premium Proxy A])
+		formatString: 0.000
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Loss Ratio Excl ICC' = DIVIDE([CountyZoneYear Net Paid Excl ICC],[CountyZoneYear Earned Premium Proxy A])
+		formatString: 0.000
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Loss Ratio Excl Harvey' = DIVIDE([CountyZoneYear Net Paid Incl ICC]-[CountyZoneYear Harvey Net Paid],[CountyZoneYear Earned Premium Proxy A])
+		formatString: 0.000
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Loss Ratio Formula B' = DIVIDE([CountyZoneYear Net Paid Incl ICC],[CountyZoneYear Earned Premium Proxy B])
+		formatString: 0.000
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Claim Frequency Per 100 Unit Years' = DIVIDE(100*[CountyZoneYear Claim Count],[CountyZoneYear Earned Unit Years])
+		formatString: 0.000
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Avg Net Paid Per Claim' = DIVIDE([CountyZoneYear Net Paid Incl ICC],[CountyZoneYear Claim Count])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	measure 'CountyZoneYear Net Paid Per Unit Year' = DIVIDE([CountyZoneYear Net Paid Incl ICC],[CountyZoneYear Earned Unit Years])
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+	column county_fips
+		dataType: string
+		summarizeBy: none
+		sourceColumn: COUNTY_FIPS
+	column flood_zone_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FLOOD_ZONE_GROUP
+	column risk_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RISK_BAND
+	column calendar_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: CALENDAR_YEAR
+	column earned_unit_years
+		dataType: double
+		summarizeBy: none
+		sourceColumn: EARNED_UNIT_YEARS
+	column earned_premium_proxy_a_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: EARNED_PREMIUM_PROXY_A_USD
+	column earned_premium_proxy_b_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: EARNED_PREMIUM_PROXY_B_USD
+	column claim_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: CLAIM_COUNT
+	column net_building_paid_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: NET_BUILDING_PAID_USD
+	column net_contents_paid_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: NET_CONTENTS_PAID_USD
+	column net_icc_paid_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: NET_ICC_PAID_USD
+	column total_net_paid_incl_icc_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: TOTAL_NET_PAID_INCL_ICC_USD
+	column total_net_paid_excl_icc_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: TOTAL_NET_PAID_EXCL_ICC_USD
+	column harvey_claim_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: HARVEY_CLAIM_COUNT
+	column harvey_net_paid_usd
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: HARVEY_NET_PAID_USD
+	column is_suppressed
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_SUPPRESSED
+	column suppression_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SUPPRESSION_REASON
+	column is_immature_paid_to_date
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_IMMATURE_PAID_TO_DATE
+	column is_developing_paid_to_date
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_DEVELOPING_PAID_TO_DATE
+	column claims_max_as_of_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: CLAIMS_MAX_AS_OF_DATE
+	column policies_max_as_of_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: POLICIES_MAX_AS_OF_DATE
+	partition FactCountyZoneYear = m
+		mode: import
+		source =
+			let
+				Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				Database = Source{[Name=SnowflakeDatabase]}[Data],
+				Schema = Database{[Name="MARTS"]}[Data],
+				Table = Schema{[Name="AGG_COUNTY_ZONE_YEAR_EXPOSURE_LOSS"]}[Data]
+			in
+				Table

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual3",
+  "position": {
+    "x": 640,
+    "y": 80,
+    "z": 2,
+    "height": 180,
+    "width": 280
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Net Paid Incl ICC"
+                }
+              },
+              "queryRef": "Net Paid Incl ICC"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net Paid Incl ICC'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

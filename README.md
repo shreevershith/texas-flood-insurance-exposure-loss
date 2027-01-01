@@ -10,7 +10,7 @@ $9,052,743,323 of the $11,789,094,256 paid.
 The ratio is a proxy built from public data. It is not an actuarial loss ratio.
 
 **Status:** local DuckDB pipeline, Snowflake live build and local Airflow monthly DAG are built, with claims vintage history, aggregate
-snapshots, environment separation and slim CI. Power BI is planned. Nothing is published.
+snapshots, environment separation and slim CI. Power BI Project files are built and Desktop refresh is pending verification. Nothing is published.
 
 ## Data
 
@@ -39,7 +39,7 @@ flowchart LR
     F[Seeds: counties,<br/>flood zones] --> C
     F --> D
     F --> E
-    E -.-> G[Power BI<br/>dashboard<br/>PLANNED]
+    E --> G[Power BI<br/>PBIP model<br/>Desktop verify]
     B --> H[Snowflake<br/>live build]
     I[Airflow monthly<br/>local DAG] --> A
 
@@ -110,7 +110,7 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 | CI on synthetic fixtures | built; full build on main, slim state selection on pull requests |
 | Snowflake | built: raw load, dbt build, unit tests, freshness, 9 of 9 parity, vintage history and snapshots; see [Gate 6](docs/gate6_report.md) and [Gate 7](docs/gate7_report.md) reports |
 | Airflow | built locally: monthly DAG, quarantine, candidate build, parity gate, publish marker; see [Gate 8 report](docs/gate8_report.md) |
-| Power BI dashboard | planned: declared as a dbt exposure only |
+| Power BI dashboard | PBIP and TMDL semantic model built; Desktop refresh and screenshot pending; see [Gate 9 report](docs/gate9_report.md) |
 
 ## Run it
 

@@ -1,0 +1,28 @@
+table DimYear
+	lineageTag: dimyear
+	column calendar_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: CALENDAR_YEAR
+	column is_harvey_year
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_PUBLISH_YEAR
+	column is_immature_paid_to_date
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_IMMATURE_PAID_TO_DATE
+	column is_developing_paid_to_date
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_DEVELOPING_PAID_TO_DATE
+	partition DimYear = m
+		mode: import
+		source =
+			let
+				Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				Database = Source{[Name=SnowflakeDatabase]}[Data],
+				Schema = Database{[Name="MARTS"]}[Data],
+				Table = Schema{[Name="DIM_YEAR"]}[Data]
+			in
+				Table

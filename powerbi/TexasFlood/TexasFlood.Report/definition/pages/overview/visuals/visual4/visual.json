@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual4",
+  "position": {
+    "x": 940,
+    "y": 80,
+    "z": 3,
+    "height": 180,
+    "width": 280
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Earned Premium Proxy A"
+                }
+              },
+              "queryRef": "Earned Premium Proxy A"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Earned Premium Proxy A'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

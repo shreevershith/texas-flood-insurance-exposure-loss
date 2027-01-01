@@ -181,7 +181,7 @@ Every dimension and mart has an enforced contract.
 
 ## Aggregate marts
 
-Downstream for all four is the `texas_flood_dashboard` exposure, which is **planned** and not built.
+Downstream for all four is the `texas_flood_dashboard` exposure. PBIP and TMDL files are built and Desktop refresh is pending verification.
 
 ### `agg_county_year_exposure_loss`
 

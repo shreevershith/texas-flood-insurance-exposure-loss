@@ -1,0 +1,32 @@
+table DimFloodZone
+	lineageTag: dimfloodzone
+	column rated_flood_zone
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RATED_FLOOD_ZONE
+	column flood_zone_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FLOOD_ZONE_GROUP
+	column risk_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RISK_BAND
+	column is_special_flood_hazard_area
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_SPECIAL_FLOOD_HAZARD_AREA
+	column official_meaning
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OFFICIAL_MEANING
+	partition DimFloodZone = m
+		mode: import
+		source =
+			let
+				Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				Database = Source{[Name=SnowflakeDatabase]}[Data],
+				Schema = Database{[Name="MARTS"]}[Data],
+				Table = Schema{[Name="DIM_FLOOD_ZONE"]}[Data]
+			in
+				Table

@@ -21,7 +21,7 @@ loss ratio proxy is 2.481, but 0.576 without claims from August and September 20
 5. **Trust.** Contracts on all 9 marts, 9 unit tests, no test errors, and 0 differences in reconciliation.
 6. **Finding.** The 2017 state ratio proxy of 26.1 includes $9,052,743,323 paid on claims dated August and September
    2017. Excluding those claims it is 0.046.
-7. **Snowflake.** Live load and dbt build passed with 9 of 9 parity. Orchestration and a dashboard are planned, not built.
+7. **Snowflake and BI.** Live load and dbt build passed with 9 of 9 parity. Airflow DAG is built locally. Power BI PBIP files are built and Desktop refresh is pending verification.
 
 ## 10 minutes
 
@@ -101,7 +101,7 @@ Journal page checksums from the first extract, and avoid pinning tests and scrip
 
 ## Claims not to make yet
 
-- Snowflake live build and local Airflow DAG are built. Do not say it has a Power BI dashboard.
+- Snowflake live build and local Airflow DAG are built. Power BI PBIP and TMDL files are built, but Desktop refresh and screenshot are not verified, so do not say it has a refreshed Power BI dashboard yet.
 - GitHub CI passes on the pushed Gate 7 commits. Gate 8 CI proves after push.
 - Do not say it is in production or published, or that anyone uses it.
 - Do not call the ratio an actuarial or calendar year loss ratio.

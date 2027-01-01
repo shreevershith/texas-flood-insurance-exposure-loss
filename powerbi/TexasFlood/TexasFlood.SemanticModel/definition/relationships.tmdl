@@ -1,0 +1,35 @@
+relationship FactStateYear_Year
+	fromColumn: FactStateYear.calendar_year
+	toColumn: DimYear.calendar_year
+
+relationship FactCountyYear_Year
+	fromColumn: FactCountyYear.calendar_year
+	toColumn: DimYear.calendar_year
+
+relationship FactCountyZoneYear_Year
+	fromColumn: FactCountyZoneYear.calendar_year
+	toColumn: DimYear.calendar_year
+
+relationship FactZoneYear_Year
+	fromColumn: FactZoneYear.calendar_year
+	toColumn: DimYear.calendar_year
+
+relationship FactCountyYear_County
+	fromColumn: FactCountyYear.county_fips
+	toColumn: DimCounty.county_fips
+
+relationship FactCountyZoneYear_County
+	fromColumn: FactCountyZoneYear.county_fips
+	toColumn: DimCounty.county_fips
+
+relationship FactCountyZoneYear_ZoneGroup
+	fromColumn: FactCountyZoneYear.flood_zone_group
+	toColumn: DimZoneGroup.flood_zone_group
+
+relationship FactZoneYear_ZoneGroup
+	fromColumn: FactZoneYear.flood_zone_group
+	toColumn: DimZoneGroup.flood_zone_group
+
+relationship DimFloodZone_ZoneGroup
+	fromColumn: DimFloodZone.flood_zone_group
+	toColumn: DimZoneGroup.flood_zone_group

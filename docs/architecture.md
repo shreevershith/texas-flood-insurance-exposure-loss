@@ -20,7 +20,7 @@ flowchart TD
     SEED --> MART
     FIX[dbt/fixtures CSV] -->|ci target| STG
     MART --> REP[gate4_report.md<br/>and reconciliation]
-    MART -.-> BI[Power BI<br/>PLANNED]
+    MART --> BI[Power BI<br/>PBIP model<br/>Desktop verify]
     RAW --> SNOW[Snowflake<br/>live build]
 
     classDef planned stroke-dasharray: 5 5;

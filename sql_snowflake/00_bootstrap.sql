@@ -88,7 +88,7 @@ grant usage, create table, create view on schema texas_flood.staging to role tf_
 grant usage, create table, create view on schema texas_flood.intermediate to role tf_transformer;
 grant usage, create table, create view on schema texas_flood.marts to role tf_transformer;
 grant usage, create table, create view on schema texas_flood.snapshots to role tf_transformer;
-grant usage, create table, create view on schema texas_flood.semantic to role tf_transformer;
+grant usage, create table, create view, create semantic view on schema texas_flood.semantic to role tf_transformer;
 
 -- Reader: marts and the semantic layer only. Future grants cover the tables dbt replaces.
 grant usage on schema texas_flood.marts to role tf_reader;
@@ -111,7 +111,7 @@ grant usage, create table, create view on schema texas_flood_dev.staging to role
 grant usage, create table, create view on schema texas_flood_dev.intermediate to role tf_transformer;
 grant usage, create table, create view on schema texas_flood_dev.marts to role tf_transformer;
 grant usage, create table, create view on schema texas_flood_dev.snapshots to role tf_transformer;
-grant usage, create table, create view on schema texas_flood_dev.semantic to role tf_transformer;
+grant usage, create table, create view, create semantic view on schema texas_flood_dev.semantic to role tf_transformer;
 grant usage on schema texas_flood_dev.marts to role tf_reader;
 grant usage on schema texas_flood_dev.snapshots to role tf_reader;
 grant usage on schema texas_flood_dev.semantic to role tf_reader;

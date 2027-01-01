@@ -1,0 +1,41 @@
+# MetricFlow definitions mirroring docs/metric_dictionary.md.
+# Kept outside dbt model paths until a MetricFlow time spine is added and validated.
+semantic_models:
+  - name: county_year_exposure_loss
+    model: ref('agg_county_year_exposure_loss')
+    defaults:
+      agg_time_dimension: calendar_year_start
+    entities:
+      - name: county_year
+        type: primary
+        expr: county_fips || '-' || calendar_year::varchar
+      - name: county
+        type: foreign
+        expr: county_fips
+    dimensions:
+      - name: calendar_year_start
+        type: time
+        expr: make_date(calendar_year, 1, 1)
+        type_params: {time_granularity: year}
+      - name: is_suppressed
+        type: categorical
+      - name: suppression_reason
+        type: categorical
+    measures:
+      - {name: earned_premium_proxy_a, agg: sum, expr: earned_premium_proxy_a_usd}
+      - {name: earned_premium_proxy_b, agg: sum, expr: earned_premium_proxy_b_usd}
+      - {name: earned_unit_years, agg: sum}
+      - {name: claim_count, agg: sum}
+      - {name: net_paid_incl_icc, agg: sum, expr: total_net_paid_incl_icc_usd}
+      - {name: net_paid_excl_icc, agg: sum, expr: total_net_paid_excl_icc_usd}
+      - {name: harvey_net_paid, agg: sum, expr: harvey_net_paid_usd}
+metrics:
+  - name: loss_ratio_proxy
+    type: ratio
+    type_params: {numerator: net_paid_incl_icc, denominator: earned_premium_proxy_a}
+  - name: loss_ratio_excl_icc
+    type: ratio
+    type_params: {numerator: net_paid_excl_icc, denominator: earned_premium_proxy_a}
+  - name: loss_ratio_formula_b
+    type: ratio
+    type_params: {numerator: net_paid_incl_icc, denominator: earned_premium_proxy_b}

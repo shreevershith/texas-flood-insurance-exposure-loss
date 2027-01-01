@@ -1,0 +1,20 @@
+table DimCounty
+	lineageTag: dimcounty
+	column county_fips
+		dataType: string
+		summarizeBy: none
+		sourceColumn: COUNTY_FIPS
+	column county_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: COUNTY_NAME
+	partition DimCounty = m
+		mode: import
+		source =
+			let
+				Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				Database = Source{[Name=SnowflakeDatabase]}[Data],
+				Schema = Database{[Name="MARTS"]}[Data],
+				Table = Schema{[Name="DIM_COUNTY"]}[Data]
+			in
+				Table
