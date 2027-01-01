@@ -8,6 +8,7 @@ require-dbt-version: ">=1.12.0,<2.0.0"
 model-paths: ["models"]
 macro-paths: ["macros"]
 seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
 test-paths: ["tests"]
 target-path: target
 log-path: logs
@@ -17,6 +18,8 @@ flags:
   send_anonymous_usage_stats: false
 
 vars:
+  # Environment label for docs and run metadata. Targets enforce separation; see profiles.example.yml.
+  environment: "dev"
   # Canonical raw batches. scripts/reconcile_gate2.py checks them against docs/manifest.json.
   policies_batch: "20261231T014602Z"
   claims_batch: "20261231T023714Z"
@@ -56,3 +59,7 @@ seeds:
       +column_types: {county_fips: varchar, county_name: varchar}
     flood_zone_map:
       +column_types: {rated_flood_zone: varchar, zone_group: varchar, risk_band: varchar, is_special_flood_hazard_area: boolean, official_description: varchar}
+
+snapshots:
+  tx_flood:
+    +target_schema: snapshots

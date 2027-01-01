@@ -68,8 +68,10 @@ and the second one is canonical. The policy batch is described by `docs/day0_man
 | target | database | data | state |
 |---|---|---|---|
 | `dev` | `data_raw/dbt_dev.duckdb` | canonical Parquet batches | built |
-| `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built, run locally; workflow not yet run on GitHub |
-| `snowflake` | `TEXAS_FLOOD` | raw tables loaded by `scripts/load_snowflake.py` | built and parity checked; see [Gate 6 report](gate6_report.md) |
+| `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built; slim state selection on pull requests |
+| `snowflake_dev` | `TEXAS_FLOOD_DEV` | dev Snowflake data | configured; bootstrap admin run pending |
+| `snowflake_prod` | `TEXAS_FLOOD` | live raw tables and marts | built; Gate 6 and Gate 7 verified |
+| `snowflake` | `TEXAS_FLOOD` | raw tables loaded by `scripts/load_snowflake.py` | alias of prod; built and parity checked; see [Gate 6 report](gate6_report.md) |
 
 dbt reads raw files in place as external sources. No copy step loads them first.
 
@@ -259,12 +261,25 @@ run.
 
 ## Cost controls for Snowflake
 
-Nothing exists on Snowflake. `sql_snowflake/00_bootstrap.sql` defines:
+Live on Snowflake since Gate 6. `sql_snowflake/00_bootstrap.sql` defines:
 
 - XSMALL warehouses with auto suspend after 60 seconds.
 - A resource monitor with a 20 credit quota.
 - Load only the canonical batches, once per vintage.
 - Keep development and CI on DuckDB so routine work uses no credits.
+
+## Claims vintages, snapshots and restatements
+
+Raw batches are immutable and named by extract time. Each claims vintage is compared with the latest prior
+vintage by claim id and row hash in `int_claim_vintage_history`, an incremental merge that records insert,
+update, no_op and delete tombstone rows. `int_claim_current_from_vintages` rebuilds the current claim set and
+a singular test proves it equals staging. Loader replay of one manifest batch is idempotent. Added source
+columns append, removed columns load as null, and type changes stop the load for a quarantine decision.
+
+Aggregate history uses dbt snapshots `snap_agg_state_year` and `snap_agg_county_year` with check strategy on
+premium, claim count, paid, ratio and asOf dates. `int_state_year_restatement_history` shows each published
+version and its delta from the previous version. Measured Gate 7 results are in the
+[Gate 7 report](gate7_report.md).
 
 ## Monthly vintage flow (PLANNED)
 

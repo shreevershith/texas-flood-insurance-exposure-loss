@@ -5,7 +5,12 @@ hash, then check counts and totals against the local files. A batch already load
 skipped; any other row count stops the script.
 
     python scripts/load_snowflake.py --dry-run   # local checks and the SQL, no connection
-    python scripts/load_snowflake.py             # needs the environment in docs/snowflake_key_pair.md
+    python scripts/load_snowflake.py             # canonical batches; needs docs/snowflake_key_pair.md env
+    python scripts/load_snowflake.py --dataset claims --batch-id <RUN_ID>  # replay or backfill one manifest batch
+
+Replay is idempotent: a batch already present with the manifest row count is skipped. Schema drift is
+append-only for added columns, removed columns stay and load as null, and a type change stops the load
+as a quarantine decision instead of guessing a conversion.
 """
 import argparse
 import os
@@ -32,10 +37,10 @@ create table if not exists {DB}.admin.load_file_log (
     expected_rows bigint, loaded_rows bigint, status varchar, last_load_time timestamp_ltz)"""
 
 
-def batch_info(dataset):
-    """The canonical batch of one dataset: manifest entry, per-file records and extract time."""
+def batch_info(dataset, run=None):
+    """One manifest batch of a dataset: canonical by default, or an explicit replay/backfill batch."""
     manifest = load(MANIFEST)
-    run = manifest["canonical"][dataset]
+    run = run or manifest["canonical"][dataset]
     entry = next(b for b in manifest["batches"] if b["run_id"] == run and b["dataset"] == dataset)
     document = load(entry["manifest"])
     detail = document["datasets"][dataset] if "datasets" in document else document
@@ -74,6 +79,47 @@ def load_action(found, expected):
                      "Nothing was changed. Find out why before deleting the batch and loading again.")
 
 
+# Snowflake information_schema type names mapped to the loader type vocabulary.
+SNOWFLAKE_TYPES = {"NUMBER": "bigint", "FLOAT": "double", "TEXT": "varchar", "BOOLEAN": "boolean",
+                   "DATE": "date", "TIMESTAMP_NTZ": "timestamp_ntz", "TIMESTAMP_TZ": "timestamp_ntz",
+                   "TIMESTAMP_LTZ": "timestamp_ntz"}
+
+
+def schema_drift(existing, incoming):
+    """Compare existing raw table columns with an incoming batch.
+
+    existing is information_schema (name, data_type) pairs; incoming is the
+    (name, loader type) pairs from columns(). Load stamp columns are ignored.
+    Added columns append, removed columns stay, type changes quarantine.
+    """
+    have = {name.lower(): SNOWFLAKE_TYPES.get(kind.upper(), kind.lower())
+            for name, kind in existing if not name.lower().startswith("load_")}
+    want = {name.lower(): kind for name, kind in incoming}
+    added = [(name, kind) for name, kind in incoming if name.lower() not in have]
+    removed = sorted(set(have) - set(want))
+    type_changes = {name: (have[name], want[name]) for name in sorted(set(have) & set(want))
+                    if have[name] != want[name]}
+    return {"added": added, "removed": removed, "type_changes": type_changes}
+
+
+def apply_schema_drift(cur, table, cols):
+    """Append new source columns to a raw table; stop on a type change."""
+    schema, name = table.split(".")[-2:]
+    existing = cur.execute(
+        "select column_name, data_type from information_schema.columns "
+        "where table_schema = %s and table_name = %s", (schema.upper(), name.upper())).fetchall()
+    drift = schema_drift(existing, cols)
+    if drift["type_changes"]:
+        raise SystemExit(f"Schema type change quarantined for {table}: {drift['type_changes']}. "
+                         "Nothing was loaded. Decide the conversion before replaying this batch.")
+    for column, kind in drift["added"]:
+        cur.execute(f"alter table {table} add column if not exists {column} {kind}")
+        print(f"{table}: appended new source column {column} {kind}")
+    if drift["removed"]:
+        print(f"{table}: source columns absent in this batch stay and load as null: {drift['removed']}")
+    return drift
+
+
 def statements(info, cols):
     """The SQL for one batch: table, upload, and the copy and stamp that run in one transaction."""
     table = f"{DB}.raw.{info['dataset']}"
@@ -109,6 +155,7 @@ def load_batch(cur, info, glob, expected):
     table = f"{DB}.raw.{dataset}"
     sql = statements(info, columns(glob))
     cur.execute(sql["create"])
+    apply_schema_drift(cur, table, columns(glob))
     count = f"select count(*) from {table} where load_batch_id = '{run}'"
     action = load_action(cur.execute(count).fetchone()[0], info["rows"])
     if action == "load":
@@ -174,11 +221,16 @@ def connect(role, warehouse, schema, query_tag):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="check the local files and print the SQL")
+    parser.add_argument("--dataset", choices=("policies", "claims"),
+                        help="load one dataset only, for replay or backfill")
+    parser.add_argument("--batch-id", help="manifest batch to replay or backfill; needs --dataset")
     args = parser.parse_args()
+    if args.batch_id and not args.dataset:
+        parser.error("--batch-id needs --dataset")
     require_raw()
     batches = []
-    for dataset in ("policies", "claims"):
-        info = batch_info(dataset)
+    for dataset in ((args.dataset,) if args.dataset else ("policies", "claims")):
+        info = batch_info(dataset, args.batch_id)
         glob = pages(info["run"], dataset, info["detail"])  # SHA-256 of every file, before anything is uploaded
         expected = local_totals(glob, dataset)
         if expected[0] != info["rows"]:

@@ -9,8 +9,8 @@ $9,052,743,323 of the $11,789,094,256 paid.
 
 The ratio is a proxy built from public data. It is not an actuarial loss ratio.
 
-**Status:** the local pipeline (extraction, DuckDB, dbt marts) is built. Snowflake, Airflow and Power BI are not
-built. Nothing is published.
+**Status:** local DuckDB pipeline and Snowflake live build are built, with claims vintage history, aggregate
+snapshots, environment separation and slim CI. Airflow and Power BI are planned. Nothing is published.
 
 ## Data
 
@@ -52,7 +52,7 @@ flowchart LR
 | layer | what it does | models |
 |---|---|---|
 | Staging | one row per raw row, typed, flagged, nothing removed | `stg_nfip__policies`, `stg_nfip__claims` |
-| Intermediate | earned premium by year, claim loss year, aggregates to county and zone | 5 models |
+| Intermediate | earned premium by year, claim loss year, vintage history, restatement history, aggregates | 8 models |
 | Marts | exposure and loss by grain, with dimensions | 4 aggregates, 5 dimensions |
 
 ## Mart grains
@@ -107,8 +107,8 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 |---|---|
 | Extraction with manifest, checksums and resume | built |
 | dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
-| CI on synthetic fixtures | built and run locally; the GitHub Actions workflow **has not run on GitHub** |
-| Snowflake | built: raw load, dbt build, unit tests, freshness, and 9 of 9 parity passed; see [Gate 6 report](docs/gate6_report.md) |
+| CI on synthetic fixtures | built; full build on main, slim state selection on pull requests |
+| Snowflake | built: raw load, dbt build, unit tests, freshness, 9 of 9 parity, vintage history and snapshots; see [Gate 6](docs/gate6_report.md) and [Gate 7](docs/gate7_report.md) reports |
 | Airflow | planned |
 | Power BI dashboard | planned: declared as a dbt exposure only |
 
@@ -244,7 +244,8 @@ seed gains, loses or renames a column, run once per target:
 | [Premium definitions](docs/premium_definitions.md) | source field wording and refund rules |
 
 Gate reports: [Day 0](docs/day0_profile_report.md), [Gate 1A](docs/gate1a_report.md),
-[Gate 2](docs/gate2_report.md), [Gate 3](docs/gate3_report.md), [Gate 4](docs/gate4_report.md).
+[Gate 2](docs/gate2_report.md), [Gate 3](docs/gate3_report.md), [Gate 4](docs/gate4_report.md),
+[Gate 6](docs/gate6_report.md), [Gate 7](docs/gate7_report.md).
 
 ## Limits
 
@@ -255,8 +256,7 @@ Gate reports: [Day 0](docs/day0_profile_report.md), [Gate 1A](docs/gate1a_report
 - The Harvey flag is a date window (August and September 2017), not a cause of loss.
 - 2025 is immature and 2024 is still developing. Older years are not necessarily final.
 - The state x year mart is not suppressed.
-- Nothing has been tested on Snowflake. The SQL compiles for it offline, which does not prove that it runs. See the
-  [trial run plan](docs/snowflake_trial_plan.md).
+- Only one real claims vintage has been observed in Snowflake. Update and delete paths are fixture tested until a second real vintage lands. See the [Gate 7 report](docs/gate7_report.md).
 
 ## Data attribution
 

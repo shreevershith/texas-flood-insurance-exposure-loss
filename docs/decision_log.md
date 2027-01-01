@@ -121,4 +121,24 @@ Dates are UTC. Metric wording is canonical in the [metric dictionary](metric_dic
 - **Options:** start on Snowflake; build and check locally first.
 - **Evidence:** a trial is time limited and costs credits; the logic can be built and tested locally.
 - **Rule:** no Snowflake trial until the local gates are approved.
-- **Status:** active. The trial has not been approved.
+- **Status:** superseded by Gate 6 live build on 2026-12-31.
+
+## 14. Claims vintage merge and aggregate snapshots
+
+- **Date:** 2026-12-31
+- **Options:** overwrite current claims each vintage; keep every raw batch and record claim level changes.
+- **Evidence:** OpenFEMA restates paid amounts by vintage, and the headline ratio must show which publication
+  a number came from.
+- **Rule:** immutable raw batches, incremental claim vintage history by id and row hash with delete
+  tombstones, current set rebuilt from history, aggregate dbt snapshots with restatement deltas.
+- **Status:** active
+
+## 15. Environment separation and slim CI
+
+- **Date:** 2026-12-31
+- **Options:** one Snowflake database for all work; separate dev and prod databases with fixture CI.
+- **Evidence:** prod holds the verified Gate 6 publication. Routine development must not overwrite it, and
+  pull request CI must stay secret free.
+- **Rule:** `dev` and `ci` on DuckDB, `snowflake_dev` on `TEXAS_FLOOD_DEV`, `snowflake_prod` on
+  `TEXAS_FLOOD`, slim CI by cached manifest state selection with full build fallback.
+- **Status:** active

@@ -113,6 +113,41 @@ models:
       - name: term_start_units
         data_tests: [not_null]
 
+  - name: int_claim_vintage_history
+    description: One row per claim per observed claims vintage, plus delete tombstones.
+    data_tests:
+      - unique_combination:
+          name: grain_claim_vintage
+          arguments: {columns: [claim_record_id, vintage_batch_id]}
+    columns:
+      - name: claim_record_id
+        data_tests: [not_null]
+      - name: vintage_batch_id
+        data_tests: [not_null]
+      - name: change_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['insert', 'update', 'no_op', 'delete']}
+      - name: is_tombstone
+        data_tests: [not_null]
+  - name: int_claim_current_from_vintages
+    description: Current claim set rebuilt from vintage history, tombstones removed.
+    columns:
+      - name: claim_record_id
+        data_tests: [unique, not_null]
+  - name: int_state_year_restatement_history
+    description: Published versions of the state year mart with restatement deltas.
+    data_tests:
+      - unique_combination:
+          name: grain_state_year_version
+          arguments: {columns: [calendar_year, version_number]}
+    columns:
+      - name: calendar_year
+        data_tests: [not_null]
+      - name: version_number
+        data_tests: [not_null]
+
 unit_tests:
   - name: formula_b_uses_days_actually_in_force
     description: A policy cancelled mid year earns its whole premium under Formula B and part of it under Formula A.

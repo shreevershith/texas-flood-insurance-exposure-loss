@@ -1,5 +1,12 @@
 # Template. Copy to dbt/profiles.yml, which git ignores.
 # No credentials belong in either file. DuckDB paths are examples, relative to the repository root.
+#
+# Environment separation:
+#   dev            local DuckDB on canonical raw batches
+#   ci             local DuckDB on synthetic fixtures, no secrets, slim CI state selection
+#   snowflake_dev  Snowflake TEXAS_FLOOD_DEV database, same schema names as prod
+#   snowflake_prod Snowflake TEXAS_FLOOD database, the live Gate 6 build
+#   snowflake      alias of snowflake_prod for existing commands
 tx_flood:
   target: dev
   outputs:
@@ -11,8 +18,32 @@ tx_flood:
       type: duckdb
       path: dbt/target/ci.duckdb
       threads: 2
-    # Snowflake target used for Gate 6 live build. Needs requirements-snowflake.txt.
+    # Snowflake targets. Needs requirements-snowflake.txt.
     # Key pair login for the service user. See docs/snowflake_key_pair.md. Every value comes from the environment.
+    snowflake_dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'PLACEHOLDER') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'TF_DBT_SVC') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'PLACEHOLDER') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_SNOWFLAKE_PASSPHRASE', '') }}"
+      role: TF_TRANSFORMER
+      warehouse: TF_TRANSFORM_WH
+      database: "{{ env_var('SNOWFLAKE_DEV_DATABASE', 'TEXAS_FLOOD_DEV') }}"
+      schema: STAGING
+      query_tag: "tx_flood:dbt:dev"
+      threads: 4
+    snowflake_prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'PLACEHOLDER') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'TF_DBT_SVC') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'PLACEHOLDER') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_SNOWFLAKE_PASSPHRASE', '') }}"
+      role: TF_TRANSFORMER
+      warehouse: TF_TRANSFORM_WH
+      database: "{{ env_var('SNOWFLAKE_PROD_DATABASE', 'TEXAS_FLOOD') }}"
+      schema: STAGING
+      query_tag: "tx_flood:dbt:prod"
+      threads: 4
     snowflake:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'PLACEHOLDER') }}"
@@ -21,7 +52,7 @@ tx_flood:
       private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_SNOWFLAKE_PASSPHRASE', '') }}"
       role: TF_TRANSFORMER
       warehouse: TF_TRANSFORM_WH
-      database: TEXAS_FLOOD
+      database: "{{ env_var('SNOWFLAKE_PROD_DATABASE', 'TEXAS_FLOOD') }}"
       schema: STAGING
       query_tag: "tx_flood:dbt"
       threads: 4

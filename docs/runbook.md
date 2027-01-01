@@ -112,7 +112,7 @@ batch, point `docs/manifest.json`, the dbt variables and `_sources.yml` at it. T
 
 ## Backfill
 
-Not tested. Adding earlier years would need:
+Claims vintage backfill is fixture tested and loader replay is idempotent. Adding earlier years is not tested. Adding earlier years would need:
 
 1. A new `start_year` for the dataset in `scripts/extract_openfema.py`, and a new batch.
 2. New `exposure_first_year` and `publish_first_year` in `dbt/dbt_project.yml`.
@@ -131,9 +131,11 @@ the Harvey paid amount. Other numbers in the docs are not checked automatically.
 
 ## Snowflake
 
-No account exists and nothing has run on Snowflake. Before any run, approve a trial. Then follow the
-[trial run plan](snowflake_trial_plan.md); the [cost controls](architecture.md#cost-controls-for-snowflake)
-are part of its bootstrap step.
+Prod target `snowflake_prod` builds `TEXAS_FLOOD`. Dev target `snowflake_dev` builds `TEXAS_FLOOD_DEV`
+after the bootstrap admin section has been run once in Snowsight. Replay or backfill one manifest batch
+with `scripts/load_snowflake.py --dataset claims --batch-id <RUN_ID>`. A batch already loaded with the
+manifest row count is skipped. Schema type changes stop the load for a quarantine decision. See the
+[Gate 7 report](gate7_report.md) and [cost controls](architecture.md#cost-controls-for-snowflake).
 
 ## Airflow (PLANNED)
 
