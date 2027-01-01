@@ -9,8 +9,8 @@ $9,052,743,323 of the $11,789,094,256 paid.
 
 The ratio is a proxy built from public data. It is not an actuarial loss ratio.
 
-**Status:** local DuckDB pipeline and Snowflake live build are built, with claims vintage history, aggregate
-snapshots, environment separation and slim CI. Airflow and Power BI are planned. Nothing is published.
+**Status:** local DuckDB pipeline, Snowflake live build and local Airflow monthly DAG are built, with claims vintage history, aggregate
+snapshots, environment separation and slim CI. Power BI is planned. Nothing is published.
 
 ## Data
 
@@ -41,10 +41,10 @@ flowchart LR
     F --> E
     E -.-> G[Power BI<br/>dashboard<br/>PLANNED]
     B --> H[Snowflake<br/>live build]
-    I[Airflow schedule<br/>PLANNED] -.-> A
+    I[Airflow monthly<br/>local DAG] --> A
 
     classDef planned stroke-dasharray: 5 5;
-    class G,I planned;
+    class G planned;
 ```
 
 ## Model layers
@@ -109,7 +109,7 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 | dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
 | CI on synthetic fixtures | built; full build on main, slim state selection on pull requests |
 | Snowflake | built: raw load, dbt build, unit tests, freshness, 9 of 9 parity, vintage history and snapshots; see [Gate 6](docs/gate6_report.md) and [Gate 7](docs/gate7_report.md) reports |
-| Airflow | planned |
+| Airflow | built locally: monthly DAG, quarantine, candidate build, parity gate, publish marker; see [Gate 8 report](docs/gate8_report.md) |
 | Power BI dashboard | planned: declared as a dbt exposure only |
 
 ## Run it
@@ -245,7 +245,7 @@ seed gains, loses or renames a column, run once per target:
 
 Gate reports: [Day 0](docs/day0_profile_report.md), [Gate 1A](docs/gate1a_report.md),
 [Gate 2](docs/gate2_report.md), [Gate 3](docs/gate3_report.md), [Gate 4](docs/gate4_report.md),
-[Gate 6](docs/gate6_report.md), [Gate 7](docs/gate7_report.md).
+[Gate 6](docs/gate6_report.md), [Gate 7](docs/gate7_report.md), [Gate 8](docs/gate8_report.md).
 
 ## Limits
 

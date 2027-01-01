@@ -142,3 +142,14 @@ Dates are UTC. Metric wording is canonical in the [metric dictionary](metric_dic
 - **Rule:** `dev` and `ci` on DuckDB, `snowflake_dev` on `TEXAS_FLOOD_DEV`, `snowflake_prod` on
   `TEXAS_FLOOD`, slim CI by cached manifest state selection with full build fallback.
 - **Status:** active
+
+## 16. Local Airflow monthly orchestration
+
+- **Date:** 2026-12-31
+- **Options:** managed Airflow; local Airflow; manual monthly runs.
+- **Evidence:** the project is local and portfolio scale, Snowflake credits are bounded, and publish must
+  never happen before verification and candidate checks pass.
+- **Rule:** local Airflow in a separate venv, monthly schedule with catchup off, deterministic batch ids,
+  quarantine on verification failure, Snowflake dev candidate before prod publish, publish marker after prod
+  checks, canonical pointer promotion by reviewed commit.
+- **Status:** active

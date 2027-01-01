@@ -4,7 +4,7 @@ How to operate the local pipeline. PowerShell, from the repository root. Steps m
 
 ## Monthly extract
 
-Scheduling is **PLANNED** (Airflow). Today you run it by hand.
+Scheduling is local Airflow. Manual extract remains available for replay and incident work.
 
 1. Extract each dataset. Each run creates a new batch.
 
@@ -88,11 +88,13 @@ Never remove rows or loosen a test to make a build pass.
 
 ## Quarantine handling
 
-**There is no quarantine table.** No row is moved aside. Problem rows stay in every layer with flags such as
-`is_invalid_term_dates`, `is_invalid_county` and `is_county_mismatch`. To review them, filter the staging models on
-the flag. A separate quarantine step is **PLANNED** only if a later decision asks for it.
+Problem rows stay in every layer with flags such as `is_invalid_term_dates`, `is_invalid_county` and
+`is_county_mismatch`. To review them, filter the staging models on the flag.
 
-A bad batch is handled as a whole: it is simply not named canonical.
+A bad batch is quarantined as a whole by Airflow. Verification failure writes
+`data_quarantine/<logical_batch>/<dataset>.json` with the reason and stops before load or publish. The
+previous canonical publication stays in place. Fix the cause, then replay the same logical date or batch id.
+Do not edit raw files or journal checksums.
 
 ## Replay
 
@@ -137,7 +139,44 @@ with `scripts/load_snowflake.py --dataset claims --batch-id <RUN_ID>`. A batch a
 manifest row count is skipped. Schema type changes stop the load for a quarantine decision. See the
 [Gate 7 report](gate7_report.md) and [cost controls](architecture.md#cost-controls-for-snowflake).
 
-## Airflow (PLANNED)
+## Airflow
 
-Not built. The intended flow is in
-[architecture](architecture.md#monthly-vintage-flow-planned).
+Local only. Install in a separate venv:
+
+```bash
+python3 -m venv .venv-airflow
+.venv-airflow/bin/python -m pip install -r requirements-airflow.txt \
+  --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.12.txt
+export AIRFLOW_HOME="$PWD/airflow_home"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/airflow/dags"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+export AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+export AIRFLOW__DATABASE__SQL_ALCHEMY_CONN="sqlite:///$PWD/airflow_home/airflow.db"
+export TEXAS_FLOOD_REPO_ROOT="$PWD"
+.venv-airflow/bin/airflow db migrate
+```
+
+Test mode never extracts, loads or publishes:
+
+```bash
+.venv-airflow/bin/airflow dags test texas_flood_monthly 2027-01-02 --conf '{"mode":"test"}'
+```
+
+Replay canonical batches without publish:
+
+```bash
+.venv-airflow/bin/airflow dags trigger texas_flood_monthly \
+  --conf '{"mode":"replay","policies_batch_id":"20261231T014602Z","claims_batch_id":"20261231T023714Z","publish":false}'
+```
+
+Backfill one logical date without publish:
+
+```bash
+.venv-airflow/bin/airflow dags backfill texas_flood_monthly -s 2027-02-02 -e 2027-02-02 \
+  --conf '{"mode":"backfill","publish":false}'
+```
+
+Incident order: read the failed task log, check `data_quarantine/` for the batch reason, confirm Snowflake
+prod still shows the previous publish marker, fix the cause, then clear only the failed task or replay the
+same logical date. Never force publish a quarantined batch. Set `TF_AIRFLOW_ALERT_WEBHOOK_URL` only in the
+environment when a webhook alert is wanted. See the [Gate 8 report](gate8_report.md).

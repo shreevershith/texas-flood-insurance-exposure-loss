@@ -1,0 +1,5 @@
+# Local Airflow only. Install in a separate venv so dbt and Airflow dependencies stay apart.
+#   python3 -m venv .venv-airflow
+#   .venv-airflow/bin/python -m pip install -r requirements-airflow.txt \
+#     --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.12.txt
+apache-airflow==2.11.0

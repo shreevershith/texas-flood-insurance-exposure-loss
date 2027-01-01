@@ -20,7 +20,9 @@ import duckdb
 from canonical_batches import MANIFEST, load, pages
 from load_duckdb import ROOT, require_raw
 
-DB = "TEXAS_FLOOD"
+DB = os.environ.get("TF_SNOWFLAKE_DATABASE", "TEXAS_FLOOD")
+if not DB.replace("_", "").isalnum():
+    raise SystemExit("TF_SNOWFLAKE_DATABASE must be a plain Snowflake database identifier")
 STAGE = f"{DB}.raw.nfip_stage"
 TYPES = {"BOOLEAN": "boolean", "INTEGER": "integer", "BIGINT": "bigint", "DOUBLE": "double",
          "VARCHAR": "varchar", "DATE": "date", "TIMESTAMP": "timestamp_ntz"}
@@ -213,7 +215,7 @@ def connect(role, warehouse, schema, query_tag):
         account=os.environ["SNOWFLAKE_ACCOUNT"], user=os.environ.get("SNOWFLAKE_USER", "TF_DBT_SVC"),
         private_key_file=os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"],
         private_key_file_pwd=os.environ.get("DBT_ENV_SECRET_SNOWFLAKE_PASSPHRASE") or None,
-        role=role, warehouse=warehouse, database=DB, schema=schema,
+        role=role, warehouse=warehouse, database=os.environ.get("TF_SNOWFLAKE_DATABASE", DB), schema=schema,
         # Parquet asOfDate is midnight UTC. A US session timezone shifts the NTZ copy to the prior day.
         session_parameters={"QUERY_TAG": query_tag, "TIMEZONE": "UTC"})
 

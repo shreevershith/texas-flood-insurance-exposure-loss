@@ -188,13 +188,18 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("dataset", choices=DATASETS)
     args.add_argument("--resume", metavar="RUN_ID")
+    args.add_argument("--run-id", metavar="RUN_ID", help="deterministic batch id for scheduled or backfill runs")
     args = args.parse_args()
     name, cfg = args.dataset, DATASETS[args.dataset]
     started = datetime.now(timezone.utc)
-    run = args.resume or started.strftime("%Y%m%dT%H%M%SZ")
+    if args.resume and args.run_id and args.resume != args.run_id:
+        args.error("--resume and --run-id must match when both are set")
+    run = args.resume or args.run_id or started.strftime("%Y%m%dT%H%M%SZ")
+    if not __import__("re").match(r"^\d{8}T\d{6}Z$", run):
+        args.error("run id must look like 20270101T000000Z")
     entity = cfg["entity"]
     outdir = ROOT / "data_raw" / run / name
-    outdir.mkdir(parents=True, exist_ok=bool(args.resume))
+    outdir.mkdir(parents=True, exist_ok=bool(args.resume or args.run_id))
     journal = outdir.parent / f"{name}.journal.jsonl"
     known = {}
     if journal.exists():

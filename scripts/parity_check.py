@@ -48,11 +48,13 @@ def read_duckdb(path):
     return read
 
 
-def read_snowflake():
+def read_snowflake(database="TEXAS_FLOOD"):
+    import os
+    os.environ["TF_SNOWFLAKE_DATABASE"] = database
     cur = connect("TF_TRANSFORMER", "TF_TRANSFORM_WH", "MARTS", "tx_flood:parity").cursor()
 
     def read(table):
-        cur.execute(f"select * from TEXAS_FLOOD.MARTS.{table}")
+        cur.execute(f"select * from {database}.MARTS.{table}")
         return [d[0].lower() for d in cur.description], cur.fetchall()
 
     return read
@@ -163,11 +165,12 @@ def main():
     parser.add_argument("reference", help="DuckDB file of the reference build")
     parser.add_argument("--against", required=True, help="another DuckDB file, or the word snowflake")
     parser.add_argument("--report", default="data_profile/parity_report.md", help="report file, from the repo root")
+    parser.add_argument("--snowflake-database", default="TEXAS_FLOOD", help="database for --against snowflake")
     args = parser.parse_args()
     reference = ROOT / args.reference
     other = None if args.against == "snowflake" else ROOT / args.against
     require_built(*[p for p in (reference, other) if p])
-    results = compare(read_duckdb(reference), read_duckdb(other) if other else read_snowflake())
+    results = compare(read_duckdb(reference), read_duckdb(other) if other else read_snowflake(args.snowflake_database))
     out = Path(ROOT / args.report)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(report(results, args.reference, args.against), encoding="utf-8", newline="\n")

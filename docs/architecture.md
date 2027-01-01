@@ -69,7 +69,7 @@ and the second one is canonical. The policy batch is described by `docs/day0_man
 |---|---|---|---|
 | `dev` | `data_raw/dbt_dev.duckdb` | canonical Parquet batches | built |
 | `ci` | `dbt/target/ci.duckdb` | synthetic CSV files in `dbt/fixtures/` | built; slim state selection on pull requests |
-| `snowflake_dev` | `TEXAS_FLOOD_DEV` | dev Snowflake data | configured; bootstrap admin run pending |
+| `snowflake_dev` | `TEXAS_FLOOD_DEV` | dev Snowflake data | configured; bootstrap admin run completed |
 | `snowflake_prod` | `TEXAS_FLOOD` | live raw tables and marts | built; Gate 6 and Gate 7 verified |
 | `snowflake` | `TEXAS_FLOOD` | raw tables loaded by `scripts/load_snowflake.py` | alias of prod; built and parity checked; see [Gate 6 report](gate6_report.md) |
 
@@ -281,22 +281,22 @@ premium, claim count, paid, ratio and asOf dates. `int_state_year_restatement_hi
 version and its delta from the previous version. Measured Gate 7 results are in the
 [Gate 7 report](gate7_report.md).
 
-## Monthly vintage flow (PLANNED)
+## Monthly vintage flow
 
-No scheduler exists, and switching the canonical batch is not automated today (see the
-[runbook](runbook.md#monthly-extract)).
+Local Airflow DAG `texas_flood_monthly` runs monthly with catchup off and one active run. It extracts
+deterministic batch ids, verifies counts, checksums and freshness, quarantines bad batches, builds a
+Snowflake dev candidate, runs the parity gate, and only then loads and builds prod and writes a publish
+marker. Canonical pointer promotion stays a reviewed commit. Measured Gate 8 results are in the
+[Gate 8 report](gate8_report.md). Operating steps are in the [runbook](runbook.md#airflow).
 
 ```mermaid
 %%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 400}}}%%
 flowchart TD
-    S[PLANNED:<br/>monthly schedule] -.-> X[PLANNED:<br/>extract new batch]
-    X -.-> V[PLANNED:<br/>verify counts<br/>and checksums]
-    V -.-> F[PLANNED:<br/>check asOfDate<br/>freshness]
-    F -.-> B[PLANNED:<br/>build and test]
-    B -.-> D{PLANNED:<br/>passes?}
-    D -.->|yes| P[PLANNED:<br/>name batch<br/>canonical]
-    D -.->|no| K[PLANNED:<br/>keep previous<br/>batch]
-
-    classDef planned stroke-dasharray: 5 5;
-    class S,X,V,F,B,D,P,K planned;
+    S[monthly schedule] --> X[extract new batch]
+    X --> V[verify counts<br/>and checksums]
+    V --> F[check asOfDate<br/>freshness]
+    F --> B[candidate build<br/>and test]
+    B --> D{passes?}
+    D -->|yes| P[prod build and<br/>publish marker]
+    D -->|no| K[quarantine batch<br/>keep previous]
 ```

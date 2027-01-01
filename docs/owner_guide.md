@@ -11,8 +11,7 @@ policies and one of claims. This project takes the Texas rows and answers: in ea
 much premium was earned, how much was paid, and how do they compare?
 
 The pipeline downloads the data, keeps the downloaded files unchanged, cleans and flags them, summarises them into
-tables, and tests those tables. It runs on one computer with DuckDB and dbt. It does not use Snowflake, Airflow or
-Power BI yet.
+tables, and tests those tables. It runs locally with DuckDB, dbt, Snowflake and Airflow. Power BI is planned.
 
 **Self check**
 

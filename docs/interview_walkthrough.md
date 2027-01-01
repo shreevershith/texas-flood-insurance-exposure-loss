@@ -101,12 +101,12 @@ Journal page checksums from the first extract, and avoid pinning tests and scrip
 
 ## Claims not to make yet
 
-- Do not say it runs on Snowflake, is scheduled with Airflow or has a Power BI dashboard.
-- Do not say continuous integration passes on GitHub. The workflow has not run there yet.
+- Snowflake live build and local Airflow DAG are built. Do not say it has a Power BI dashboard.
+- GitHub CI passes on the pushed Gate 7 commits. Gate 8 CI proves after push.
 - Do not say it is in production or published, or that anyone uses it.
 - Do not call the ratio an actuarial or calendar year loss ratio.
 - Do not say premium is gross or includes ICC as a fact. Both are inferences.
 - Do not say Harvey caused a specific amount. The figure is claims in a date window.
 - Do not say duplicates were removed or proven to be real.
-- Do not say a monthly refresh works end to end. Adopting a new batch is manual.
+- Do not say a full monthly refresh has run end to end. Airflow test mode is measured; first scheduled monthly run is still ahead.
 - Do not quote county by zone ratios as precise. The county and zone fields differ between the two files.
