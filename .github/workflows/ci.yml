@@ -1,4 +1,7 @@
 # Builds and tests the project on the synthetic fixtures. It uses no secrets and downloads no FEMA data.
+# Slim CI: pull requests restore the manifest and fixture database cached from main and build only
+# state:modified+ nodes. Pushes to main always run the full build and refresh that cache. A cache miss
+# falls back to the full build, so slim selection can never skip work silently.
 name: ci
 
 on:
@@ -27,8 +30,40 @@ jobs:
       - name: Check documentation links
         run: python scripts/check_doc_links.py
       - name: Lint SQL
-        run: sqlfluff lint dbt/models dbt/macros
+        run: sqlfluff lint dbt/models dbt/macros dbt/snapshots
+      - name: Restore slim CI state from main
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .ci-state
+            dbt/target/ci.duckdb
+          key: ci-state-main-${{ github.sha }}
+          restore-keys: |
+            ci-state-main-
       - name: Build models and run data tests on fixtures
-        run: dbt build --exclude-resource-type unit_test --project-dir dbt --profiles-dir dbt --target ci
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] && [ -f .ci-state/manifest.json ] && [ -f dbt/target/ci.duckdb ]; then
+            echo "Slim CI: building state:modified+ against cached main state"
+            dbt build --exclude-resource-type unit_test --select state:modified+ --state ../.ci-state --defer --project-dir dbt --profiles-dir dbt --target ci
+          else
+            echo "Full CI build"
+            dbt build --exclude-resource-type unit_test --project-dir dbt --profiles-dir dbt --target ci
+          fi
       - name: Run unit tests
         run: dbt test --select test_type:unit --project-dir dbt --profiles-dir dbt --target ci
+      - name: Run Gate 7 vintage fixture tests
+        run: python -m unittest tests.test_gate7_vintage -v
+      - name: Save slim CI state for pull requests
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p .ci-state
+          cp dbt/target/manifest.json .ci-state/manifest.json
+      - name: Cache slim CI state
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .ci-state
+            dbt/target/ci.duckdb
+          key: ci-state-main-${{ github.sha }}
