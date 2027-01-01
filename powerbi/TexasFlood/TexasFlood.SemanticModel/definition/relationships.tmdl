@@ -1,44 +1,35 @@
 relationship FactStateYear_Year
-	lineageTag: 3de8c1b6-b66e-52c6-87aa-a08240e17d84
 	fromColumn: FactStateYear.calendar_year
 	toColumn: DimYear.calendar_year
 
 relationship FactCountyYear_Year
-	lineageTag: 076dafb6-acb0-5998-b278-ad0da9951440
 	fromColumn: FactCountyYear.calendar_year
 	toColumn: DimYear.calendar_year
 
 relationship FactCountyZoneYear_Year
-	lineageTag: 14507496-5a37-5a82-a8f7-6abe1b94e759
 	fromColumn: FactCountyZoneYear.calendar_year
 	toColumn: DimYear.calendar_year
 
 relationship FactZoneYear_Year
-	lineageTag: 704e8871-3c8a-532a-ab13-d53bd59d8333
 	fromColumn: FactZoneYear.calendar_year
 	toColumn: DimYear.calendar_year
 
 relationship FactCountyYear_County
-	lineageTag: 2e49eced-6802-5d69-93ba-cdc499c24e0d
 	fromColumn: FactCountyYear.county_fips
 	toColumn: DimCounty.county_fips
 
 relationship FactCountyZoneYear_County
-	lineageTag: 7db4041a-78a8-5f21-b798-ffe8cafcf74a
 	fromColumn: FactCountyZoneYear.county_fips
 	toColumn: DimCounty.county_fips
 
 relationship FactCountyZoneYear_ZoneGroup
-	lineageTag: 3331e61e-c6fb-584e-9213-f23862e9a98d
 	fromColumn: FactCountyZoneYear.flood_zone_group
 	toColumn: DimZoneGroup.flood_zone_group
 
 relationship FactZoneYear_ZoneGroup
-	lineageTag: 7398ab61-d27e-533e-854e-9c7ecc2dd334
 	fromColumn: FactZoneYear.flood_zone_group
 	toColumn: DimZoneGroup.flood_zone_group
 
 relationship DimFloodZone_ZoneGroup
-	lineageTag: a9a8da52-157d-5adb-bb83-8cdc74a0357b
 	fromColumn: DimFloodZone.flood_zone_group
 	toColumn: DimZoneGroup.flood_zone_group
