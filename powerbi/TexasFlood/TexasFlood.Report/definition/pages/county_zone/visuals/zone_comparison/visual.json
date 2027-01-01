@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "zone_comparison",
+  "position": {
+    "x": 656,
+    "y": 100,
+    "z": 11,
+    "height": 300,
+    "width": 592
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimZoneGroup"
+                    }
+                  },
+                  "Property": "flood_zone_group"
+                }
+              },
+              "queryRef": "DimZoneGroup.flood_zone_group",
+              "nativeQueryRef": "flood_zone_group"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactZoneYear"
+                    }
+                  },
+                  "Property": "ZoneYear Loss Ratio Excl Harvey"
+                }
+              },
+              "queryRef": "FactZoneYear.ZoneYear Loss Ratio Excl Harvey",
+              "nativeQueryRef": "ZoneYear Loss Ratio Excl Harvey"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Flood zone groups: loss ratio proxy excl Harvey period (selected years)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

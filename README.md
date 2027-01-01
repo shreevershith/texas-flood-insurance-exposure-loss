@@ -109,7 +109,7 @@ Most county by zone cells are too thin to show a ratio, but they hold little pre
 | dbt staging, intermediate and marts on DuckDB, with tests and contracts | built |
 | CI on synthetic fixtures | built; full build on main, slim state selection on pull requests |
 | Snowflake | built: raw load, dbt build, unit tests, freshness, 9 of 9 parity, vintage history and snapshots; see [Gate 6](docs/gate6_report.md) and [Gate 7](docs/gate7_report.md) reports |
-| Airflow | built locally: monthly DAG, quarantine, candidate build, parity gate, publish marker; see [Gate 8 report](docs/gate8_report.md) |
+| Airflow | built locally and full monthly publish run completed: extract, quarantine, candidate build, parity gate 9 of 9, prod publish marker; see [Gate 8 report](docs/gate8_report.md) |
 | Power BI dashboard | PBIP and TMDL semantic model built; Desktop refresh and screenshot pending; see [Gate 9 report](docs/gate9_report.md) |
 
 ## Run it

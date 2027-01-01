@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "county_ranking",
+  "position": {
+    "x": 32,
+    "y": 100,
+    "z": 10,
+    "height": 300,
+    "width": 592
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCounty"
+                    }
+                  },
+                  "Property": "county_name"
+                }
+              },
+              "queryRef": "DimCounty.county_name",
+              "nativeQueryRef": "county_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCountyYear"
+                    }
+                  },
+                  "Property": "CountyYear Net Paid Excl Harvey"
+                }
+              },
+              "queryRef": "FactCountyYear.CountyYear Net Paid Excl Harvey",
+              "nativeQueryRef": "CountyYear Net Paid Excl Harvey"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactCountyYear"
+                  }
+                },
+                "Property": "CountyYear Net Paid Excl Harvey"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Counties ranked by net paid excl Harvey period (selected years)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

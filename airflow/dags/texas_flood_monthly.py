@@ -155,15 +155,14 @@ def load_dataset(dataset, database_key, **context):
     return {"dataset": dataset, "batch_id": plan[f"{dataset}_batch_id"], "database": plan[database_key]}
 
 
-def dbt_command(*args, target_key=None, vars_from_plan=True, **context):
+def dbt_command(command_args, target_key=None, vars_from_plan=True, **context):
     plan = plan_from(context)
-    command = [DBT, *args, "--project-dir", "dbt", "--profiles-dir", "dbt"]
-    if target_key:
-        command += ["--target", plan[target_key]]
+    command = [DBT, *command_args, "--project-dir", "dbt", "--profiles-dir", "dbt"]
+    command += ["--target", plan[target_key] if target_key else "dev"]
     if vars_from_plan:
         command += ["--vars", dbt_vars(plan)]
     run_command(command)
-    return {"command": command[1], "target": plan[target_key] if target_key else None}
+    return {"command": command_args[0], "target": plan[target_key] if target_key else None}
 
 
 def parity_gate(**context):
@@ -173,19 +172,11 @@ def parity_gate(**context):
                      "--against", "dbt/target/ci.duckdb",
                      "--report", "data_profile/airflow_parity_test.md"])
     else:
-        # Candidate marts must match the DuckDB reference when it exists. Without local raw
-        # reference data, dbt tests and reconciliation singular tests are the gate and the
-        # report says so instead of pretending parity ran.
-        reference = REPO_ROOT / "data_raw" / "dbt_dev.duckdb"
-        if reference.exists():
-            run_command([PYTHON, "scripts/parity_check.py", "data_raw/dbt_dev.duckdb",
-                         "--against", "snowflake", "--snowflake-database", plan["candidate_database"],
-                         "--report", "data_profile/airflow_parity_candidate.md"])
-        else:
-            print(json.dumps({"event": "texas_flood_parity_reference_missing",
-                              "candidate_database": plan["candidate_database"],
-                              "gate": "dbt build tests and singular reconciliation already passed"},
-                             sort_keys=True))
+        # dbt_reference_build built the same batches on DuckDB earlier in this run.
+        # Candidate Snowflake marts must match that reference table by table.
+        run_command([PYTHON, "scripts/parity_check.py", "data_raw/dbt_dev.duckdb",
+                     "--against", "snowflake", "--snowflake-database", plan["candidate_database"],
+                     "--report", "data_profile/airflow_parity_candidate.md"])
     return {"status": "pass", "mode": plan["mode"]}
 
 
@@ -272,6 +263,9 @@ with DAG(
         execution_timeout=timedelta(minutes=15),
     )
 
+    dbt_reference_build = PythonOperator(task_id="dbt_reference_build", python_callable=dbt_command,
+                                         op_kwargs={"command_args": ["build"], "target_key": None},
+                                         execution_timeout=timedelta(hours=2))
     load_dev_policies = PythonOperator(task_id="load_dev_policies", python_callable=load_dataset,
                                        op_kwargs={"dataset": "policies", "database_key": "candidate_database"},
                                        execution_timeout=timedelta(hours=2))
@@ -279,17 +273,17 @@ with DAG(
                                      op_kwargs={"dataset": "claims", "database_key": "candidate_database"},
                                      execution_timeout=timedelta(minutes=30))
     dbt_dev_seed = PythonOperator(task_id="dbt_dev_seed", python_callable=dbt_command,
-                                  op_args=["seed"], op_kwargs={"target_key": "candidate_target"},
+                                  op_kwargs={"command_args": ["seed"], "target_key": "candidate_target"},
                                   execution_timeout=timedelta(minutes=15))
     dbt_dev_build = PythonOperator(task_id="dbt_dev_build", python_callable=dbt_command,
-                                   op_args=["build"], op_kwargs={"target_key": "candidate_target"},
+                                   op_kwargs={"command_args": ["build"], "target_key": "candidate_target"},
                                    execution_timeout=timedelta(hours=2))
     dbt_dev_freshness = PythonOperator(task_id="dbt_dev_freshness", python_callable=dbt_command,
-                                       op_args=["source", "freshness"],
-                                       op_kwargs={"target_key": "candidate_target"},
+                                       op_kwargs={"command_args": ["source", "freshness"],
+                                       "target_key": "candidate_target"},
                                        execution_timeout=timedelta(minutes=15))
     dbt_dev_snapshot = PythonOperator(task_id="dbt_dev_snapshot", python_callable=dbt_command,
-                                      op_args=["snapshot"], op_kwargs={"target_key": "candidate_target"},
+                                      op_kwargs={"command_args": ["snapshot"], "target_key": "candidate_target"},
                                       execution_timeout=timedelta(minutes=30))
     parity = PythonOperator(task_id="parity_gate", python_callable=parity_gate,
                             trigger_rule=TriggerRule.NONE_FAILED_MIN_ONE_SUCCESS,
@@ -304,17 +298,17 @@ with DAG(
                                       op_kwargs={"dataset": "claims", "database_key": "prod_database"},
                                       execution_timeout=timedelta(minutes=30))
     dbt_prod_seed = PythonOperator(task_id="dbt_prod_seed", python_callable=dbt_command,
-                                   op_args=["seed"], op_kwargs={"target_key": "prod_target"},
+                                   op_kwargs={"command_args": ["seed"], "target_key": "prod_target"},
                                    execution_timeout=timedelta(minutes=15))
     dbt_prod_build = PythonOperator(task_id="dbt_prod_build", python_callable=dbt_command,
-                                    op_args=["build"], op_kwargs={"target_key": "prod_target"},
+                                    op_kwargs={"command_args": ["build"], "target_key": "prod_target"},
                                     execution_timeout=timedelta(hours=2))
     dbt_prod_freshness = PythonOperator(task_id="dbt_prod_freshness", python_callable=dbt_command,
-                                        op_args=["source", "freshness"],
-                                        op_kwargs={"target_key": "prod_target"},
+                                        op_kwargs={"command_args": ["source", "freshness"],
+                                        "target_key": "prod_target"},
                                         execution_timeout=timedelta(minutes=15))
     dbt_prod_snapshot = PythonOperator(task_id="dbt_prod_snapshot", python_callable=dbt_command,
-                                       op_args=["snapshot"], op_kwargs={"target_key": "prod_target"},
+                                       op_kwargs={"command_args": ["snapshot"], "target_key": "prod_target"},
                                        execution_timeout=timedelta(minutes=30))
     publish_task = PythonOperator(task_id="publish_marker", python_callable=publish,
                                   execution_timeout=timedelta(minutes=5))
@@ -327,7 +321,7 @@ with DAG(
     branch >> [extract_policies, test_verify]
     extract_policies >> extract_claims >> verify
     test_verify >> test_dbt >> test_unit >> parity
-    verify >> load_dev_policies >> load_dev_claims >> dbt_dev_seed >> dbt_dev_build
+    verify >> dbt_reference_build >> load_dev_policies >> load_dev_claims >> dbt_dev_seed >> dbt_dev_build
     dbt_dev_build >> dbt_dev_freshness >> dbt_dev_snapshot >> parity
     parity >> publish_branch
     publish_branch >> load_prod_policies >> load_prod_claims >> dbt_prod_seed >> dbt_prod_build

@@ -1,7 +1,7 @@
 {
  "canonical": {
-  "policies": "20261231T014602Z",
-  "claims": "20261231T023714Z"
+  "policies": "20270102T000000Z",
+  "claims": "20270102T000000Z"
  },
  "batches": [
   {
@@ -32,6 +32,30 @@
    "run_id": "20261231T014602Z",
    "dataset": "claims",
    "manifest": "docs/day0_manifest.json",
+   "rows": 151282,
+   "api_count_before": 151282,
+   "api_count_after": 151282,
+   "file_count": 153,
+   "max_asOfDate": "2026-11-16 00:00:00",
+   "dataset_last_refresh_before": "2026-11-16T19:24:11.425Z",
+   "dataset_last_refresh_after": "2026-11-16T19:24:11.425Z"
+  },
+  {
+   "run_id": "20270102T000000Z",
+   "dataset": "policies",
+   "manifest": "docs/batches/20270102T000000Z_policies.json",
+   "rows": 8512447,
+   "api_count_before": 8512447,
+   "api_count_after": 8512447,
+   "file_count": 926,
+   "max_asOfDate": "2026-12-12 00:00:00",
+   "dataset_last_refresh_before": "2026-12-30T18:41:17.010Z",
+   "dataset_last_refresh_after": "2026-12-30T18:41:17.010Z"
+  },
+  {
+   "run_id": "20270102T000000Z",
+   "dataset": "claims",
+   "manifest": "docs/batches/20270102T000000Z_claims.json",
    "rows": 151282,
    "api_count_before": 151282,
    "api_count_after": 151282,

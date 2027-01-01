@@ -115,7 +115,7 @@ class DagStructure(unittest.TestCase):
         self.assertEqual(str(dag.schedule_interval), "0 6 2 * *")
         task_ids = {t.task_id for t in dag.tasks}
         for expected in ("resolve_plan", "extract_policies", "extract_claims", "verify_batches",
-                         "load_dev_policies", "dbt_dev_build", "dbt_dev_freshness",
+                         "dbt_reference_build", "load_dev_policies", "dbt_dev_build", "dbt_dev_freshness",
                          "dbt_dev_snapshot", "parity_gate", "load_prod_policies",
                          "dbt_prod_build", "publish_marker", "final_report"):
             self.assertIn(expected, task_ids)

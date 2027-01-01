@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "state_year_table",
+  "position": {
+    "x": 656,
+    "y": 100,
+    "z": 10,
+    "height": 524,
+    "width": 592
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimYear"
+                    }
+                  },
+                  "Property": "calendar_year"
+                }
+              },
+              "queryRef": "DimYear.calendar_year",
+              "nativeQueryRef": "calendar_year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Earned Premium Proxy A"
+                }
+              },
+              "queryRef": "FactStateYear.Earned Premium Proxy A",
+              "nativeQueryRef": "Earned Premium Proxy A"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Claim Count"
+                }
+              },
+              "queryRef": "FactStateYear.Claim Count",
+              "nativeQueryRef": "Claim Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Net Paid Incl ICC"
+                }
+              },
+              "queryRef": "FactStateYear.Net Paid Incl ICC",
+              "nativeQueryRef": "Net Paid Incl ICC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Harvey Net Paid"
+                }
+              },
+              "queryRef": "FactStateYear.Harvey Net Paid",
+              "nativeQueryRef": "Harvey Net Paid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Loss Ratio Proxy"
+                }
+              },
+              "queryRef": "FactStateYear.Loss Ratio Proxy",
+              "nativeQueryRef": "Loss Ratio Proxy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStateYear"
+                    }
+                  },
+                  "Property": "Loss Ratio Excl Harvey"
+                }
+              },
+              "queryRef": "FactStateYear.Loss Ratio Excl Harvey",
+              "nativeQueryRef": "Loss Ratio Excl Harvey"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'State year detail (the parity table behind the charts)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

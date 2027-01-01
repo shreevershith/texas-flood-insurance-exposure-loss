@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "county_table",
+  "position": {
+    "x": 32,
+    "y": 416,
+    "z": 12,
+    "height": 208,
+    "width": 800
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCounty"
+                    }
+                  },
+                  "Property": "county_name"
+                }
+              },
+              "queryRef": "DimCounty.county_name",
+              "nativeQueryRef": "county_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCountyYear"
+                    }
+                  },
+                  "Property": "CountyYear Earned Premium Proxy A"
+                }
+              },
+              "queryRef": "FactCountyYear.CountyYear Earned Premium Proxy A",
+              "nativeQueryRef": "CountyYear Earned Premium Proxy A"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCountyYear"
+                    }
+                  },
+                  "Property": "CountyYear Claim Count"
+                }
+              },
+              "queryRef": "FactCountyYear.CountyYear Claim Count",
+              "nativeQueryRef": "CountyYear Claim Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCountyYear"
+                    }
+                  },
+                  "Property": "CountyYear Net Paid Excl Harvey"
+                }
+              },
+              "queryRef": "FactCountyYear.CountyYear Net Paid Excl Harvey",
+              "nativeQueryRef": "CountyYear Net Paid Excl Harvey"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCountyYear"
+                    }
+                  },
+                  "Property": "CountyYear Loss Ratio Excl Harvey"
+                }
+              },
+              "queryRef": "FactCountyYear.CountyYear Loss Ratio Excl Harvey",
+              "nativeQueryRef": "CountyYear Loss Ratio Excl Harvey"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCountyYear"
+                    }
+                  },
+                  "Property": "CountyYear Loss Ratio Proxy"
+                }
+              },
+              "queryRef": "FactCountyYear.CountyYear Loss Ratio Proxy",
+              "nativeQueryRef": "CountyYear Loss Ratio Proxy"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'County detail (check suppression before quoting a small county ratio)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

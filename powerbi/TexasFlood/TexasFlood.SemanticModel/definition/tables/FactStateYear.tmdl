@@ -24,6 +24,10 @@ table FactStateYear
 	measure 'Harvey Net Paid' = SUM(FactStateYear[harvey_net_paid_usd])
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
+	measure 'Net Paid Excl Harvey' = [Net Paid Incl ICC] - [Harvey Net Paid]
+		formatString: "$#,##0"
+		displayFolder: Canonical metrics
+		description: Net paid including ICC less Harvey period (Aug-Sep 2017) net paid. Companion to the ex Harvey loss ratio proxy.
 	measure 'Loss Ratio Proxy' = DIVIDE([Net Paid Incl ICC],[Earned Premium Proxy A])
 		formatString: 0.000
 		displayFolder: Canonical metrics

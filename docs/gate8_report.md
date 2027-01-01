@@ -4,7 +4,7 @@ Date: 2026-12-31
 
 ## Result
 
-Local Airflow monthly DAG built and test-run. Power BI remains planned.
+Local Airflow monthly DAG built, test-run, and full monthly publish run completed on 2026-12-31 Chicago time for logical date 2027-01-02.
 
 Airflow runs locally in a separate virtual environment. No managed Airflow and no paid service are used.
 
@@ -18,7 +18,7 @@ DAG `texas_flood_monthly` in `airflow/dags/texas_flood_monthly.py`:
 - Extract policies then claims with `scripts/extract_openfema.py --run-id <batch>`, resuming the same batch folder after a partial extract.
 - Verify manifest rows, API counts before and after, dataset refresh stamp, file count, freshness age, journal SHA-256 checksums and stray files. Failure writes `data_quarantine/<logical_batch>/<dataset>.json` and stops the run before load or publish.
 - Load candidate batches to Snowflake dev database, then dbt seed, build, source freshness and snapshot on `snowflake_dev` with candidate batch vars.
-- Parity gate compares candidate Snowflake marts with the DuckDB reference when `data_raw/dbt_dev.duckdb` exists. When it does not, the gate logs that dbt tests and singular reconciliation are the gate instead of claiming parity ran.
+- A DuckDB reference build runs the same fresh batches before candidate load. Parity gate compares candidate Snowflake marts with that same-batch DuckDB reference.
 - Publish branch only after verify, candidate build, freshness, snapshot and parity gate. It loads prod batches idempotently, runs dbt seed, build, freshness and snapshot on `snowflake_prod`, then writes an atomic publish marker under `data_profile/airflow_publish/`.
 - Canonical pointer promotion in `docs/manifest.json` and dbt vars stays a reviewed commit after the publish marker, because Gate 1A checks are pinned to the current canonical batches.
 - Retries: 3 retries, 5 minute delay, exponential backoff, 1 hour max retry delay. Task execution timeouts range from 5 minutes to 6 hours by task.
@@ -64,9 +64,15 @@ airflow dags backfill texas_flood_monthly -s 2027-02-02 -e 2027-02-02 \
 
 Measured result: exit 0, dry run rendered for 2027-02-02.
 
+## Full monthly publish run
+
+Logical date 2027-01-02, batch `20270102T000000Z` for policies and claims. Fresh OpenFEMA extract verified policies 8,512,447 rows in 926 files, max asOfDate 2026-12-12, and claims 151,282 rows in 153 files, max asOfDate 2026-11-16. Counts and refresh stamps matched the prior canonical batches, so headline values did not change.
+
+DuckDB reference build PASS 164, WARN 8, ERROR 0, NO-OP 1, TOTAL 173. Snowflake dev load, seed PASS 3, build PASS 164, WARN 8, ERROR 0, freshness pass, snapshot PASS 2. Parity gate 9 of 9 tables match candidate Snowflake against same-batch DuckDB reference.
+
+Prod load completed after one retry on policies. Prod seed PASS 3, build PASS 164, WARN 8, ERROR 0, freshness pass, snapshot PASS 2. Publish marker written at 2027-01-01T05:42:06Z. Canonical pointers in `docs/manifest.json` and dbt vars were promoted to `20270102T000000Z` in the reviewed commit that carries this report.
+
 ## Limits
 
-- A full monthly extract, Snowflake dev load, candidate build and prod publish were not run in Gate 8. That would re-extract OpenFEMA and touch Snowflake prod. The DAG path is built and test mode is measured. First scheduled monthly run is the first full proof.
-- Only one real claims vintage has been observed, as in Gate 7.
-- Canonical batch promotion remains a reviewed commit after publish marker.
+- The January logical date run used the same OpenFEMA refresh stamps as the December canonical batches, so it proves the full path and a second loaded batch id, not changed source data.
 - Local SQLite metadata and SequentialExecutor are for local operation. A team deployment would need a real metadata database and executor, which are out of scope for this local project.

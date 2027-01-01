@@ -60,8 +60,8 @@ class SchemaDrift(unittest.TestCase):
         self.assertEqual(drift["type_changes"], {"amount": ("double", "varchar")})
 
     def test_loader_drift_ignores_load_columns_and_snowflake_type_names(self):
-        existing = [("ID", "NUMBER"), ("ASOFDATE", "TIMESTAMP_NTZ"), ("LOAD_BATCH_ID", "TEXT")]
-        incoming = [("id", "bigint"), ("asOfDate", "timestamp_ntz"), ("extra", "varchar")]
+        existing = [("ID", "NUMBER"), ("POLICYCOUNT", "NUMBER"), ("ASOFDATE", "TIMESTAMP_NTZ"), ("LOAD_BATCH_ID", "TEXT")]
+        incoming = [("id", "bigint"), ("policyCount", "integer"), ("asOfDate", "timestamp_ntz"), ("extra", "varchar")]
         drift = loader_schema_drift(existing, incoming)
         self.assertEqual(drift["added"], [("extra", "varchar")])
         self.assertEqual(drift["removed"], [])

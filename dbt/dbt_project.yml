@@ -21,8 +21,8 @@ vars:
   # Environment label for docs and run metadata. Targets enforce separation; see profiles.example.yml.
   environment: "dev"
   # Canonical raw batches. scripts/reconcile_gate2.py checks them against docs/manifest.json.
-  policies_batch: "20261231T014602Z"
-  claims_batch: "20261231T023714Z"
+  policies_batch: "20270102T000000Z"
+  claims_batch: "20270102T000000Z"
   exposure_first_year: 2014
   exposure_last_year: 2026
   publish_first_year: 2015

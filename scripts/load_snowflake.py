@@ -18,7 +18,7 @@ import os
 import duckdb
 
 from canonical_batches import MANIFEST, load, pages
-from load_duckdb import ROOT, require_raw
+from load_duckdb import ROOT
 
 DB = os.environ.get("TF_SNOWFLAKE_DATABASE", "TEXAS_FLOOD")
 if not DB.replace("_", "").isalnum():
@@ -94,9 +94,11 @@ def schema_drift(existing, incoming):
     (name, loader type) pairs from columns(). Load stamp columns are ignored.
     Added columns append, removed columns stay, type changes quarantine.
     """
-    have = {name.lower(): SNOWFLAKE_TYPES.get(kind.upper(), kind.lower())
+    # Snowflake reports integer and bigint columns both as NUMBER.
+    norm = lambda kind: "bigint" if kind in ("integer", "bigint") else kind
+    have = {name.lower(): norm(SNOWFLAKE_TYPES.get(kind.upper(), kind.lower()))
             for name, kind in existing if not name.lower().startswith("load_")}
-    want = {name.lower(): kind for name, kind in incoming}
+    want = {name.lower(): norm(kind) for name, kind in incoming}
     added = [(name, kind) for name, kind in incoming if name.lower() not in have]
     removed = sorted(set(have) - set(want))
     type_changes = {name: (have[name], want[name]) for name in sorted(set(have) & set(want))
@@ -136,7 +138,11 @@ def statements(info, cols):
     load_extract_at timestamp_tz,
     load_source_file varchar,
     load_row_hash varchar)""",
-        "put": f"put 'file://{folder}/*.parquet' {prefix} auto_compress = false overwrite = false",
+        # One PUT per month partition. A single PUT of every page can exceed the
+        # connector S3 upload deadline on a slow link; each month stays well under it.
+        "puts": [f"put 'file://{folder}/{month}*.parquet' {prefix} "
+                 "auto_compress = false overwrite = false parallel = 16"
+                 for month in sorted({f["file"][:7] for f in info["files"]})],
         # force: a batch is loaded only when the table holds none of its rows, so load history must not skip files.
         "copy": f"""copy into {table}
 from {prefix}/
@@ -161,7 +167,8 @@ def load_batch(cur, info, glob, expected):
     count = f"select count(*) from {table} where load_batch_id = '{run}'"
     action = load_action(cur.execute(count).fetchone()[0], info["rows"])
     if action == "load":
-        cur.execute(sql["put"])
+        for put in sql["puts"]:
+            cur.execute(put)
         cur.execute("begin")
         try:
             cur.execute(sql["copy"])
@@ -229,7 +236,8 @@ def main():
     args = parser.parse_args()
     if args.batch_id and not args.dataset:
         parser.error("--batch-id needs --dataset")
-    require_raw()
+    # Only the requested batches must be on disk. A monthly run loads its fresh
+    # batches without needing every historical batch in the manifest locally.
     batches = []
     for dataset in ((args.dataset,) if args.dataset else ("policies", "claims")):
         info = batch_info(dataset, args.batch_id)
@@ -243,7 +251,8 @@ def main():
         print(SETUP + ";")
         for info, glob, _ in batches:
             print(f"\n-- {info['dataset']} {info['run']}: {len(info['files'])} files, {info['rows']} rows expected")
-            print(";\n".join(statements(info, columns(glob)).values()) + ";")
+            sql = statements(info, columns(glob))
+            print(";\n".join([sql["create"], *sql["puts"], sql["copy"], sql["stamp"]]) + ";")
         return
 
     with connect("TF_LOADER", "TF_LOAD_WH", "RAW", "tx_flood:load") as con:
