@@ -110,19 +110,19 @@ with incoming as (
     select * from tombstones
 {% else %}
 
-select
-    claim_record_id,
-    vintage_batch_id,
-    row_hash,
-    as_of_at,
-    loss_date,
-    county_fips,
-    rated_flood_zone,
-    net_building_paid_usd,
-    net_contents_paid_usd,
-    net_icc_paid_usd,
-    total_net_paid_usd,
-    'insert' as change_type,
-    false as is_tombstone
-from incoming
+    select
+        claim_record_id,
+        vintage_batch_id,
+        row_hash,
+        as_of_at,
+        loss_date,
+        county_fips,
+        rated_flood_zone,
+        net_building_paid_usd,
+        net_contents_paid_usd,
+        net_icc_paid_usd,
+        total_net_paid_usd,
+        'insert' as change_type,
+        false as is_tombstone
+    from incoming
 {% endif %}
