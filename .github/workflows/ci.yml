@@ -54,6 +54,8 @@ jobs:
         run: dbt test --select test_type:unit --project-dir dbt --profiles-dir dbt --target ci
       - name: Run Gate 7 vintage fixture tests
         run: python -m unittest tests.test_gate7_vintage -v
+    - name: Run Gate 8 Airflow rule tests
+        run: python -m unittest tests.test_gate8_airflow -v
       - name: Save slim CI state for pull requests
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
