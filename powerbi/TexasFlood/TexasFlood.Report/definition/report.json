@@ -7,9 +7,63 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "TexasFloodTheme",
+      "name": "TexasFloodTheme.json",
       "reportVersionAtImport": "5.59",
       "type": "RegisteredResources"
     }
-  }
+  },
+  "filterConfig": {
+    "filters": []
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "useEnhancedTooltips": true,
+    "defaultDrillFilterOtherVisuals": true
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "TexasFloodTheme.json",
+          "path": "TexasFloodTheme.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ]
 }

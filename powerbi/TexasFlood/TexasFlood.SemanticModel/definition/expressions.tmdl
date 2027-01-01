@@ -1,4 +1,12 @@
 expression SnowflakeServer = "REPLACE_WITH_SNOWFLAKE_SERVER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 74e6c06b-a671-5c85-ad07-587140edb35b
+	annotation PBI_ResultType = Text
 expression SnowflakeWarehouse = "TF_BI_WH" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0565abbc-9825-50a0-90d1-1841c09c9efd
+	annotation PBI_ResultType = Text
 expression SnowflakeDatabase = "TEXAS_FLOOD" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c2abde2c-de8b-5389-af09-c2fd2a9bc3b5
+	annotation PBI_ResultType = Text
 expression SnowflakeRole = "TF_READER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7306f2bd-6b35-5abd-87e2-618f4f1cf150
+	annotation PBI_ResultType = Text

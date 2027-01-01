@@ -1,127 +1,162 @@
 table FactCountyYear
-	lineageTag: factcountyyear
+	lineageTag: 897c00be-5588-5aec-bf93-a22c53fb8bf1
 	measure 'CountyYear Earned Premium Proxy A' = SUM(FactCountyYear[earned_premium_proxy_a_usd])
+		lineageTag: 02a29666-cb7e-59e7-a440-03ec6da538be
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Earned Premium Proxy B' = SUM(FactCountyYear[earned_premium_proxy_b_usd])
+		lineageTag: b12f47dd-0e4e-53ba-b90c-b1e6fea0a6b5
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Earned Unit Years' = SUM(FactCountyYear[earned_unit_years])
+		lineageTag: 297a7b61-ace6-52a6-a48c-e201831e81e1
 		formatString: #,##0
 		displayFolder: Canonical metrics
 	measure 'CountyYear Claim Count' = SUM(FactCountyYear[claim_count])
+		lineageTag: 9af2fb86-3a2f-56ef-9f46-3d00daabf610
 		formatString: #,##0
 		displayFolder: Canonical metrics
 	measure 'CountyYear Net Paid Incl ICC' = SUM(FactCountyYear[total_net_paid_incl_icc_usd])
+		lineageTag: f87839f4-f158-5121-a64b-36c1de343aa3
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Net Paid Excl ICC' = SUM(FactCountyYear[total_net_paid_excl_icc_usd])
+		lineageTag: 7bb9a99c-9804-5887-b454-9b11434b8f2b
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Net ICC Paid' = SUM(FactCountyYear[net_icc_paid_usd])
+		lineageTag: 07a0b4ee-d4ec-5ade-8244-1b4c2b184552
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Harvey Net Paid' = SUM(FactCountyYear[harvey_net_paid_usd])
+		lineageTag: ceaf4b4a-1e30-59c0-a0c9-cf87fb174258
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Net Paid Excl Harvey' = [CountyYear Net Paid Incl ICC] - [CountyYear Harvey Net Paid]
+		lineageTag: bef2278c-0460-50c6-97c4-9204c94bafc9
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 		description: Net paid including ICC less Harvey period (Aug-Sep 2017) net paid. Companion to the ex Harvey loss ratio proxy.
 	measure 'CountyYear Loss Ratio Proxy' = DIVIDE([CountyYear Net Paid Incl ICC],[CountyYear Earned Premium Proxy A])
+		lineageTag: 225b5962-b05e-58b6-84f6-c58dac89966d
 		formatString: 0.000
 		displayFolder: Canonical metrics
 	measure 'CountyYear Loss Ratio Excl ICC' = DIVIDE([CountyYear Net Paid Excl ICC],[CountyYear Earned Premium Proxy A])
+		lineageTag: 2314f7bf-3580-5544-a1aa-2fa844645905
 		formatString: 0.000
 		displayFolder: Canonical metrics
 	measure 'CountyYear Loss Ratio Excl Harvey' = DIVIDE([CountyYear Net Paid Incl ICC]-[CountyYear Harvey Net Paid],[CountyYear Earned Premium Proxy A])
+		lineageTag: c7216c73-49db-537c-ac57-b932074427f3
 		formatString: 0.000
 		displayFolder: Canonical metrics
 	measure 'CountyYear Loss Ratio Formula B' = DIVIDE([CountyYear Net Paid Incl ICC],[CountyYear Earned Premium Proxy B])
+		lineageTag: 478be0d0-2a15-51df-8cc9-e5d08972644f
 		formatString: 0.000
 		displayFolder: Canonical metrics
 	measure 'CountyYear Claim Frequency Per 100 Unit Years' = DIVIDE(100*[CountyYear Claim Count],[CountyYear Earned Unit Years])
+		lineageTag: 91cb06d7-a188-5446-ae72-cac053689028
 		formatString: 0.000
 		displayFolder: Canonical metrics
 	measure 'CountyYear Avg Net Paid Per Claim' = DIVIDE([CountyYear Net Paid Incl ICC],[CountyYear Claim Count])
+		lineageTag: 66e5dbee-493f-5cd1-9987-b0e0a2ee85d8
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	measure 'CountyYear Net Paid Per Unit Year' = DIVIDE([CountyYear Net Paid Incl ICC],[CountyYear Earned Unit Years])
+		lineageTag: 222552b9-a8c3-52c1-bd1d-b293c7b21800
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
 	column county_fips
+		lineageTag: 9b3f470d-3da2-53fc-a68b-5a0f6a5082e6
 		dataType: string
 		summarizeBy: none
 		sourceColumn: COUNTY_FIPS
 	column calendar_year
+		lineageTag: f38f3a0b-096d-5adf-aff7-35be37ef2440
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: CALENDAR_YEAR
 	column earned_unit_years
+		lineageTag: 7da4a96a-a7d3-5c96-b278-c54d4cdc90f5
 		dataType: double
 		summarizeBy: none
 		sourceColumn: EARNED_UNIT_YEARS
 	column earned_premium_proxy_a_usd
+		lineageTag: e012751a-a5d7-5a31-8a97-416c25503afb
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: EARNED_PREMIUM_PROXY_A_USD
 	column earned_premium_proxy_b_usd
+		lineageTag: 6dac9f7c-73ab-5264-aa12-0bc237c91f28
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: EARNED_PREMIUM_PROXY_B_USD
 	column claim_count
+		lineageTag: 0f5ca228-a8e3-5af3-9e18-2235d3f92e5e
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: CLAIM_COUNT
 	column net_building_paid_usd
+		lineageTag: a14b06ec-c1c9-5521-8872-b7adf82b5d97
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: NET_BUILDING_PAID_USD
 	column net_contents_paid_usd
+		lineageTag: 7bb10c73-14be-5ddb-bc74-9c0fa99d65c0
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: NET_CONTENTS_PAID_USD
 	column net_icc_paid_usd
+		lineageTag: bf50d892-5466-5579-8a12-f98237ae2dad
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: NET_ICC_PAID_USD
 	column total_net_paid_incl_icc_usd
+		lineageTag: 8a20de3d-bf2e-551b-ba01-d9a88645ac24
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: TOTAL_NET_PAID_INCL_ICC_USD
 	column total_net_paid_excl_icc_usd
+		lineageTag: 486ba5ea-3f59-57e9-a464-71f69230a3e0
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: TOTAL_NET_PAID_EXCL_ICC_USD
 	column harvey_claim_count
+		lineageTag: 50f80d1d-caf0-5339-8a56-032cc0412694
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: HARVEY_CLAIM_COUNT
 	column harvey_net_paid_usd
+		lineageTag: ed6d707a-fbfb-53d8-a3b1-31fc76800abf
 		dataType: decimal
 		summarizeBy: none
 		sourceColumn: HARVEY_NET_PAID_USD
 	column is_suppressed
+		lineageTag: 93d509d9-c1f2-5f63-a887-db1204dfa6d1
 		dataType: boolean
 		summarizeBy: none
 		sourceColumn: IS_SUPPRESSED
 	column suppression_reason
+		lineageTag: 295e3c27-413f-50b5-a0b5-5260ecf8c288
 		dataType: string
 		summarizeBy: none
 		sourceColumn: SUPPRESSION_REASON
 	column is_immature_paid_to_date
+		lineageTag: 7aba2f9b-9ef4-57fa-9532-391479a53ad4
 		dataType: boolean
 		summarizeBy: none
 		sourceColumn: IS_IMMATURE_PAID_TO_DATE
 	column is_developing_paid_to_date
+		lineageTag: eeba5e84-375b-5a49-a2fe-fa45417e9685
 		dataType: boolean
 		summarizeBy: none
 		sourceColumn: IS_DEVELOPING_PAID_TO_DATE
 	column claims_max_as_of_date
+		lineageTag: f77038d3-466f-55a2-835e-309242bab598
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: CLAIMS_MAX_AS_OF_DATE
 	column policies_max_as_of_date
+		lineageTag: 1a0a1ab4-4d91-5010-9216-1c162f971b19
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: POLICIES_MAX_AS_OF_DATE

@@ -105,6 +105,8 @@ class Gate9(unittest.TestCase):
             {".tmdl", ".json", ".pbip", ".pbir", ".pbism", ".platform", ".csv", ".md"})
         self.assertIn("Loss Ratio Proxy", text)
         self.assertIn("SnowflakeServer", text)
+        # GUID lineage tags can contain account-shaped segments by chance.
+        text = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "", text, flags=re.I)
         self.assertNotRegex(text.lower(), r"\b[a-z]{3}\d{5}\b")
         self.assertNotRegex(text.lower(), r"\b[a-z]{6}-[a-z]{3}\d{5}\b")
         for extra in ("docs/gate9_report.md", "scripts/build_powerbi_preview.py"):
@@ -167,7 +169,7 @@ class Gate9(unittest.TestCase):
                         self.assertIn(prop, fields[entity][kind],
                                       f"{v['name']}: {entity}.{prop}")
                 # Data visuals carry a human title, not a raw measure name.
-                title = v["visual"]["objects"]["title"][0]["properties"]["text"]
+                title = v["visual"]["visualContainerObjects"]["title"][0]["properties"]["text"]
                 title_text = title["expr"]["Literal"]["Value"].strip("'")
                 self.assertGreaterEqual(len(title_text.split()), 2, v["name"])
         # The redesign actually uses cards, slicers, charts, a table, text.
@@ -187,13 +189,53 @@ class Gate9(unittest.TestCase):
         report = json.loads((REPORT / "definition/report.json").read_text())
         custom = report["themeCollection"]["customTheme"]
         self.assertEqual(custom["type"], "RegisteredResources")
+        self.assertEqual(custom["name"], "TexasFloodTheme.json")
         theme_path = (REPORT / "StaticResources/RegisteredResources"
-                      / f"{custom['name']}.json")
+                      / custom["name"])
         theme = json.loads(theme_path.read_text())
-        self.assertEqual(theme["name"], custom["name"])
+        self.assertEqual(theme["name"], "TexasFloodTheme")
+        packages = {pkg["name"]: pkg for pkg in report["resourcePackages"]}
+        self.assertEqual(packages["SharedResources"]["items"][0]["type"], "BaseTheme")
+        self.assertEqual(packages["RegisteredResources"]["items"][0]["name"], "TexasFloodTheme.json")
+        self.assertEqual(packages["RegisteredResources"]["items"][0]["type"], "CustomTheme")
         self.assertGreaterEqual(len(theme["dataColors"]), 6)
         self.assertIn("textClasses", theme)
         self.assertIn("visualStyles", theme)
+
+    def test_pbip_required_metadata_and_guid_lineage(self):
+        project = ROOT / "powerbi/TexasFlood"
+        required = [
+            "TexasFlood.pbip",
+            "TexasFlood.Report/.platform",
+            "TexasFlood.Report/definition.pbir",
+            "TexasFlood.Report/definition/version.json",
+            "TexasFlood.Report/definition/report.json",
+            "TexasFlood.Report/definition/pages/pages.json",
+            "TexasFlood.SemanticModel/.platform",
+            "TexasFlood.SemanticModel/definition.pbism",
+            "TexasFlood.SemanticModel/definition/database.tmdl",
+            "TexasFlood.SemanticModel/definition/model.tmdl",
+            "TexasFlood.SemanticModel/definition/expressions.tmdl",
+            "TexasFlood.SemanticModel/definition/relationships.tmdl",
+        ]
+        for rel in required:
+            self.assertTrue((project / rel).exists(), rel)
+        pbism = json.loads((project / "TexasFlood.SemanticModel/definition.pbism").read_text())
+        self.assertIn("$schema", pbism)
+        self.assertTrue(pbism["settings"]["qnaEnabled"])
+        guid = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        tags = []
+        for path in (project / "TexasFlood.SemanticModel/definition").rglob("*.tmdl"):
+            tags += re.findall(r"lineageTag: (\S+)", path.read_text())
+        self.assertGreater(len(tags), 100)
+        self.assertTrue(all(guid.match(t) for t in tags), tags)
+        self.assertEqual(len(tags), len(set(tags)))
+        _, visuals = report_visuals()
+        for page_visuals in visuals.values():
+            for v in page_visuals:
+                self.assertNotIn("title", v["visual"].get("objects", {}), v["name"])
+                if v["visual"]["visualType"] == "textbox":
+                    self.assertEqual(v["visual"]["query"], {"queryState": {}})
 
     def test_preview_is_labeled_and_sized(self):
         script = (ROOT / "scripts/build_powerbi_preview.py").read_text()

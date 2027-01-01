@@ -1,22 +1,27 @@
 table DimFloodZone
-	lineageTag: dimfloodzone
+	lineageTag: 91f4acee-7c85-5257-b9af-741d3621cea5
 	column rated_flood_zone
+		lineageTag: 2926cd4a-38fd-551e-9818-f7eab084ad7a
 		dataType: string
 		summarizeBy: none
 		sourceColumn: RATED_FLOOD_ZONE
 	column flood_zone_group
+		lineageTag: 4e1b53c6-3f6e-5766-b180-6eede5f74e5e
 		dataType: string
 		summarizeBy: none
 		sourceColumn: FLOOD_ZONE_GROUP
 	column risk_band
+		lineageTag: 15637d14-2c7c-5619-99d9-cefb83f0451a
 		dataType: string
 		summarizeBy: none
 		sourceColumn: RISK_BAND
 	column is_special_flood_hazard_area
+		lineageTag: 1dc91313-6903-552b-a911-bdb90cce3c41
 		dataType: boolean
 		summarizeBy: none
 		sourceColumn: IS_SPECIAL_FLOOD_HAZARD_AREA
 	column official_meaning
+		lineageTag: c034fc78-bbf3-52c5-b1af-9b9f7013e92d
 		dataType: string
 		summarizeBy: none
 		sourceColumn: OFFICIAL_MEANING

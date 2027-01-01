@@ -1,18 +1,22 @@
 table DimYear
-	lineageTag: dimyear
+	lineageTag: d121ba44-5db4-56c2-8abf-8b45065934c4
 	column calendar_year
+		lineageTag: 7e30363f-636c-5070-875e-7046ee1b43e4
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: CALENDAR_YEAR
 	column is_harvey_year
+		lineageTag: 6d491f23-8c6a-5436-8b2c-ad6754b578f6
 		dataType: boolean
 		summarizeBy: none
-		sourceColumn: IS_PUBLISH_YEAR
+		sourceColumn: IS_HARVEY_YEAR
 	column is_immature_paid_to_date
+		lineageTag: e0843b1d-72d0-5d72-9b57-e8e1205d3d4a
 		dataType: boolean
 		summarizeBy: none
 		sourceColumn: IS_IMMATURE_PAID_TO_DATE
 	column is_developing_paid_to_date
+		lineageTag: de7cf00d-eb97-5f9b-9ed1-6317ef3a88b4
 		dataType: boolean
 		summarizeBy: none
 		sourceColumn: IS_DEVELOPING_PAID_TO_DATE

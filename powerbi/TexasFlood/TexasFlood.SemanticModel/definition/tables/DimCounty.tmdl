@@ -1,10 +1,12 @@
 table DimCounty
-	lineageTag: dimcounty
+	lineageTag: 07a1f415-e010-598f-83ac-e5c538db0867
 	column county_fips
+		lineageTag: a4f3e87b-b1c0-502a-9893-058353b84ea7
 		dataType: string
 		summarizeBy: none
 		sourceColumn: COUNTY_FIPS
 	column county_name
+		lineageTag: d56958d3-a10a-5f72-9b91-5cd51c9a0ced
 		dataType: string
 		summarizeBy: none
 		sourceColumn: COUNTY_NAME

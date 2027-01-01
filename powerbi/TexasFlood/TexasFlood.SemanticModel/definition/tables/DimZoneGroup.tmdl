@@ -1,14 +1,17 @@
 table DimZoneGroup
-	lineageTag: dimzonegroup
+	lineageTag: 0300bbb3-f109-545f-b07b-22a2d78c5266
 	column flood_zone_group
+		lineageTag: 33950bd5-7a35-5d2c-9e61-24dce9ea10ef
 		dataType: string
 		summarizeBy: none
 		sourceColumn: FLOOD_ZONE_GROUP
 	column risk_band
+		lineageTag: f9ad6665-dccc-5cae-a82a-ba757f36d000
 		dataType: string
 		summarizeBy: none
 		sourceColumn: RISK_BAND
 	column official_meaning
+		lineageTag: f96ae016-583f-54f2-92a0-3ef6fe60bf8e
 		dataType: string
 		summarizeBy: none
 		sourceColumn: OFFICIAL_MEANING

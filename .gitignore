@@ -38,3 +38,7 @@ dbt/.user.yml
 .venv-airflow/
 airflow_home/
 data_quarantine/
+
+# Power BI Desktop local cache and settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
