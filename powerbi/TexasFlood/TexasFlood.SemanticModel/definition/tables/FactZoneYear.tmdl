@@ -36,7 +36,6 @@ table FactZoneYear
 		lineageTag: f7a135ef-1fca-5318-b4f9-4d04f9759954
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
-		description: Net paid including ICC less Harvey period (Aug-Sep 2017) net paid. Companion to the ex Harvey loss ratio proxy.
 	measure 'ZoneYear Loss Ratio Proxy' = DIVIDE([ZoneYear Net Paid Incl ICC],[ZoneYear Earned Premium Proxy A])
 		lineageTag: ec7e65cb-ef72-5196-9ee0-13a19fee0353
 		formatString: 0.000

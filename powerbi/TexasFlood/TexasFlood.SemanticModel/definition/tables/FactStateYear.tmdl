@@ -36,7 +36,6 @@ table FactStateYear
 		lineageTag: 7c778899-6d77-56bd-8b86-85cd55e76750
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
-		description: Net paid including ICC less Harvey period (Aug-Sep 2017) net paid. Companion to the ex Harvey loss ratio proxy.
 	measure 'Loss Ratio Proxy' = DIVIDE([Net Paid Incl ICC],[Earned Premium Proxy A])
 		lineageTag: 038f03ad-fc33-5972-85e0-91563af353c8
 		formatString: 0.000

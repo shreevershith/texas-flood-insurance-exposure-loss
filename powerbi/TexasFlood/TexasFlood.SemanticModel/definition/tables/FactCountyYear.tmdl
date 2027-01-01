@@ -36,7 +36,6 @@ table FactCountyYear
 		lineageTag: bef2278c-0460-50c6-97c4-9204c94bafc9
 		formatString: "$#,##0"
 		displayFolder: Canonical metrics
-		description: Net paid including ICC less Harvey period (Aug-Sep 2017) net paid. Companion to the ex Harvey loss ratio proxy.
 	measure 'CountyYear Loss Ratio Proxy' = DIVIDE([CountyYear Net Paid Incl ICC],[CountyYear Earned Premium Proxy A])
 		lineageTag: 225b5962-b05e-58b6-84f6-c58dac89966d
 		formatString: 0.000
